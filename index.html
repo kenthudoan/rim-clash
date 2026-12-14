@@ -9,8 +9,8 @@
 <link rel="icon" href="assets/logo.svg">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/icon192.png">
-<link rel="stylesheet" href="style.css?rr=3.0.3-099994f190a0">
-<link rel="stylesheet" href="battle.css?rr=3.0.3-099994f190a0">
+<link rel="stylesheet" href="style.css?rr=3.0.3-8999f5fc5eba">
+<link rel="stylesheet" href="battle.css?rr=3.0.3-8999f5fc5eba">
 </head>
 <body>
  <aside id="opening" role="status">
@@ -24,6 +24,8 @@
    const hint=boot.querySelector('small');
    const retry=boot.querySelector('button');
    const timer=setTimeout(()=>{hint.textContent='Mạng chậm, đang tải…';retry.hidden=false},13000);
+   const fontSample='Đặng Thị Bích — Thất bại, Chiến thắng, Tôi, Bạn';
+   const fontReady=document.fonts?Promise.all(['500','700','900','italic 700','italic 900'].map(w=>document.fonts.load(w+' 18px "Rim Barlow"',fontSample))).then(sets=>sets.every(f=>f.length&&f.every(face=>face.status==='loaded'))).catch(()=>false):Promise.resolve(false);
    let loaded=0;
    function advance(e){
     if(e.target.tagName==='SCRIPT'&&e.target.src)
@@ -35,7 +37,8 @@
    }
    document.addEventListener('load',advance,true);
    document.addEventListener('error',failed,true);
-   window.finishOpening=()=>{
+   window.finishOpening=async()=>{
+    if(!await fontReady){clearTimeout(timer);hint.textContent='Không tải được font tiếng Việt. Hãy tải lại game.';retry.hidden=false;return}
     clearTimeout(timer);boot.remove();
     document.removeEventListener('load',advance,true);
     document.removeEventListener('error',failed,true);
@@ -115,30 +118,30 @@
 <dialog id="modal"><div id="sheet"></div></dialog>
 <div id="notice" role="status"></div>
 <script data-qr="vendor/qrcode.js"></script>
-<script src="src/rooms.js?rr=3.0.3-099994f190a0"></script>
-<script src="src/players.js?rr=3.0.3-099994f190a0"></script>
-<script src="src/motion.js?rr=3.0.3-099994f190a0"></script>
-<script src="src/signatures.js?rr=3.0.3-099994f190a0"></script>
-<script src="src/hoops.js?rr=3.0.3-099994f190a0"></script>
-<script src="src/relay.js?rr=3.0.3-099994f190a0"></script>
-<script src="src/ai.js?rr=3.0.3-099994f190a0"></script>
-<script src="src/input.js?rr=3.0.3-099994f190a0"></script>
-<script src="src/sync.js?rr=3.0.3-099994f190a0"></script>
-<script src="src/athletes.js?rr=3.0.3-099994f190a0"></script>
-<script src="src/art.js?rr=3.0.3-099994f190a0"></script>
-<script src="src/music.js?rr=3.0.3-099994f190a0"></script>
-<script src="src/audio.js?rr=3.0.3-099994f190a0"></script>
-<script src="src/arena.js?rr=3.0.3-099994f190a0"></script>
-<script src="src/courtshow.js?rr=3.0.3-099994f190a0"></script>
-<script src="src/flair.js?rr=3.0.3-099994f190a0"></script>
-<script src="src/render.js?rr=3.0.3-099994f190a0"></script>
-<script src="src/showcase.js?rr=3.0.3-099994f190a0"></script>
-<script src="src/lobby.js?rr=3.0.3-099994f190a0"></script>
-<script src="src/jukebox.js?rr=3.0.3-099994f190a0"></script>
-<script src="src/scoreboard.js?rr=3.0.3-099994f190a0"></script>
-<script data-room="src/teams.js?rr=3.0.3-099994f190a0"></script>
-<script src="src/layout.js?rr=3.0.3-099994f190a0"></script>
-<script src="src/game.js?rr=3.0.3-099994f190a0"></script>
+<script src="src/rooms.js?rr=3.0.3-8999f5fc5eba"></script>
+<script src="src/players.js?rr=3.0.3-8999f5fc5eba"></script>
+<script src="src/motion.js?rr=3.0.3-8999f5fc5eba"></script>
+<script src="src/signatures.js?rr=3.0.3-8999f5fc5eba"></script>
+<script src="src/hoops.js?rr=3.0.3-8999f5fc5eba"></script>
+<script src="src/relay.js?rr=3.0.3-8999f5fc5eba"></script>
+<script src="src/ai.js?rr=3.0.3-8999f5fc5eba"></script>
+<script src="src/input.js?rr=3.0.3-8999f5fc5eba"></script>
+<script src="src/sync.js?rr=3.0.3-8999f5fc5eba"></script>
+<script src="src/athletes.js?rr=3.0.3-8999f5fc5eba"></script>
+<script src="src/art.js?rr=3.0.3-8999f5fc5eba"></script>
+<script src="src/music.js?rr=3.0.3-8999f5fc5eba"></script>
+<script src="src/audio.js?rr=3.0.3-8999f5fc5eba"></script>
+<script src="src/arena.js?rr=3.0.3-8999f5fc5eba"></script>
+<script src="src/courtshow.js?rr=3.0.3-8999f5fc5eba"></script>
+<script src="src/flair.js?rr=3.0.3-8999f5fc5eba"></script>
+<script src="src/render.js?rr=3.0.3-8999f5fc5eba"></script>
+<script src="src/showcase.js?rr=3.0.3-8999f5fc5eba"></script>
+<script src="src/lobby.js?rr=3.0.3-8999f5fc5eba"></script>
+<script src="src/jukebox.js?rr=3.0.3-8999f5fc5eba"></script>
+<script src="src/scoreboard.js?rr=3.0.3-8999f5fc5eba"></script>
+<script data-room="src/teams.js?rr=3.0.3-8999f5fc5eba"></script>
+<script src="src/layout.js?rr=3.0.3-8999f5fc5eba"></script>
+<script src="src/game.js?rr=3.0.3-8999f5fc5eba"></script>
 <script>
 // Ask the live site, not the offline inventory. Never interrupt a game or
 // connected room. A short-lived shared probe covers launch and room entry.

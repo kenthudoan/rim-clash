@@ -5,3 +5,4 @@
 *.mp3 binary
 vendor/*.js -text
 tools/ws/** -text
+*.ttf binary

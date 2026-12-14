@@ -24,6 +24,7 @@ for(const name of gameFiles){
  const src=read(name);
  record(fingerprint,name,sum(['src/rooms.js','src/teams.js'].includes(name)?src.replace(revision,'const revision = BUILD;'):src))
 }
+for(const name of fs.readdirSync(path.join(root,'assets')).filter(f=>f.endsWith('.ttf')).sort())record(fingerprint,'assets/'+name,sum(fs.readFileSync(path.join(root,'assets',name))));
 const build=version+'-'+fingerprint.digest('hex').slice(0,12);
 function update(name,next){
  if(fs.existsSync(path.join(root,name))&&read(name)===next)return;
@@ -42,12 +43,12 @@ update('version.json',JSON.stringify({build})+'\n');
 console.log('Game build',build);
 const files=['index.html','play.html','start.html','manifest.webmanifest','style.css','battle.css',
  ...['src','vendor','assets'].flatMap(d=>fs.readdirSync(path.join(root,d))
-  .filter(f=>/\.(?:js|svg|webp|png|mp3)$/.test(f)).map(f=>d+'/'+f))].sort();
+  .filter(f=>/\.(?:js|svg|webp|png|mp3|ttf)$/.test(f)).map(f=>d+'/'+f))].sort();
 const hash=crypto.createHash('sha256');
 const sums=[];
 for(const f of [...files,'sw.js']){
  const bytes=fs.readFileSync(path.join(root,f));
- const data=/\.(?:png|webp|mp3)$/.test(f)?bytes:bytes.toString().replaceAll('\r\n','\n');
+ const data=/\.(?:png|webp|mp3|ttf)$/.test(f)?bytes:bytes.toString().replaceAll('\r\n','\n');
  const digest=sum(data);record(hash,f,digest);
  if(f!=='sw.js')sums.push(digest);
 }

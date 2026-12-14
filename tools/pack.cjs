@@ -6,7 +6,7 @@ const out=path.resolve(process.argv[2]||path.join(root,'dist','Rim-Rush-VI.html'
 if(!out.endsWith('.html')||out===path.join(root,'index.html'))throw Error('Choose a separate .html output');
 const read=name=>fs.readFileSync(path.join(root,name.split('?')[0]),'utf8').replaceAll('\r\n','\n');
 const base64=name=>fs.readFileSync(path.join(root,name)).toString('base64');
-const inline=name=>'data:image/'+(name.endsWith('svg')?'svg+xml':'webp')+';base64,'+base64(name);
+const inline=name=>'data:'+(name.endsWith('.ttf')?'font/ttf':name.endsWith('.svg')?'image/svg+xml':name.endsWith('.png')?'image/png':'image/webp')+';base64,'+base64(name);
 const sheets=fs.readdirSync(path.join(root,'assets')).filter(f=>f.endsWith('.webp')&&!/^(?:mini|picks|opening)/.test(f));
 const images=Object.fromEntries(sheets.map(f=>[path.parse(f).name,base64('assets/'+f)]));
 const songs=fs.readdirSync(path.join(root,'assets')).filter(f=>/^music\d+\.mp3$/.test(f)).sort((a,b)=>parseInt(a.slice(5))-parseInt(b.slice(5))).map(f=>base64('assets/'+f));
@@ -14,7 +14,7 @@ const script=source=>'<script>\n'+source.replace(/<\/script/gi,'<\\/script')+'\n
 const loader=script('window.rimStands="'+base64('assets/stands.mp3')+'";window.rimSongs='+JSON.stringify(songs)+';window.rimArt=Object.fromEntries(Object.entries('+JSON.stringify(images)+').map(([k,b])=>[k,URL.createObjectURL(new Blob([Uint8Array.from(atob(b),s=>s.charCodeAt(0))],{type:"image/webp"}))]));');
 // Use the same blobs for CSS and the asynchronous button decode checks.
 const iconStyles=script('for(const k of ["skills","ultimate","heat"]){document.documentElement.style.setProperty("--art-"+k,"url("+window.rimArt[k]+")")}');
-const licenses=['peerjs','qrcode'].map(key=>read('vendor/'+key+'.LICENSE')).join('\n');
+const licenses=[...['peerjs','qrcode'].map(key=>read('vendor/'+key+'.LICENSE')),read('assets/Barlow-OFL.txt')].join('\n');
 const html=read('index.html').replace('<script data-room=', '<script src=').replace('<script data-qr=', '<script src=').replace(/<link rel="(?:preload|manifest|apple-touch-icon)".*\n/g,'')
  .replace(/(src|href)="(assets\/[^"]+)"/g,(_,a,n)=>a+'="'+inline(n)+'"')
  .replace(/<link rel="stylesheet" href="(.+?)">/g,(_,n)=>'<style>\n'+read(n).replace('url(assets/c0.webp)','none')

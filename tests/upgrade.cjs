@@ -7,7 +7,7 @@ const {PeerServer}=require('peer');
 const root=path.resolve(__dirname,'..'),previous=process.argv[2];
 const current=require('../version.json').build;
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css',
- '.svg':'image/svg+xml','.mp3':'audio/mpeg','.webp':'image/webp','.png':'image/png',
+ '.svg':'image/svg+xml','.ttf':'font/ttf','.mp3':'audio/mpeg','.webp':'image/webp','.png':'image/png',
  '.json':'application/json','.webmanifest':'application/manifest+json'};
 const vintage={
  'index.html':`<title>2.x</title><script>navigator.serviceWorker.register('sw.js')</script>`,

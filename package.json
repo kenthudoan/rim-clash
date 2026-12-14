@@ -9,11 +9,11 @@
   "scripts": {
     "start": "node tests/preview.cjs",
     "lan": "node tools/lan.cjs --wifi",
-    "test": "node --test tests/localization.cjs tests/hoops.cjs tests/pace.cjs tests/sync.cjs tests/lan.cjs tests/rules.cjs tests/relay.cjs && node tools/build-cache.cjs --check",
+    "test": "node --test tests/fonts.cjs tests/localization.cjs tests/hoops.cjs tests/pace.cjs tests/sync.cjs tests/lan.cjs tests/rules.cjs tests/relay.cjs && node tools/build-cache.cjs --check",
     "test:drills": "node tests/drills.cjs",
     "test:startup": "node tests/boot.cjs && node tests/stream.cjs",
     "test:upgrade": "node tests/upgrade.cjs",
-    "test:layout": "node tests/layout.cjs && node tests/localization-ui.cjs",
+    "test:layout": "node tests/layout.cjs && node tests/localization-ui.cjs && node tests/fonts-ui.cjs",
     "test:touch": "node tests/controls.cjs && node tests/mobile.cjs && node tests/insets.cjs && node tests/roster.cjs && node tests/practice.cjs && node tests/offline.cjs",
     "test:show": "node tests/showcase.cjs && node tests/render.cjs && node tests/music.cjs && node tests/music.cjs --basic && node tests/effects.cjs",
     "test:rooms": "node tests/rooms.cjs && node tests/network.cjs && node tests/duel.cjs --lan && node tests/duel.cjs --lan --touch-host",

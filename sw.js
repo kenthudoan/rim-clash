@@ -1,5 +1,5 @@
 'use strict';
-const BUILD='3.0.3-099994f190a0';
+const BUILD='3.0.3-8999f5fc5eba';
 importScripts('./bundle-version.js?rr='+BUILD);
 if(BUNDLE_BUILD!==BUILD)throw Error('Waiting for matching Pages deployment');
 const root=self.registration.scope;
@@ -13,7 +13,7 @@ const allowed=new Set(urls);
 async function verified(response,i){
  if(!response||response.status!==200)return false;
  let data=await response.clone().arrayBuffer();
- if(!/\.(?:mp3|webp|png)$/.test(FILES[i])){
+ if(!/\.(?:mp3|webp|png|ttf)$/.test(FILES[i])){
   const str=new TextDecoder('utf-8',{ignoreBOM:true}).decode(data);
   data=new TextEncoder().encode(str.replaceAll('\r\n','\n'))
  }
@@ -23,7 +23,7 @@ async function verified(response,i){
 // Install just the shell and reuse existing media. Multi-minute downloads
 // can exceed the browser's time limit for a single install event.
 const core=i=>!FILES[i].startsWith('assets/')||
- /^assets\/(?:c0|h[01]|picks\d|opening\d|mini\w+|icon192|logo|versus)\./.test(FILES[i]);
+ FILES[i].endsWith('.ttf')||/^assets\/(?:c0|h[01]|picks\d|opening\d|mini\w+|icon192|logo|versus)\./.test(FILES[i]);
 async function download(dest,i){
   const url=urls[i];
   for(let attempt=0;attempt<3;attempt++){

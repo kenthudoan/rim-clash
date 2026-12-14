@@ -10,7 +10,7 @@ const {WebSocketServer,WebSocket}=require('./ws');
 const qr=require('../vendor/qrcode.js');
 const root=path.resolve(__dirname,'..');
 const mime={'.json':'application/json','.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8',
- '.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.mp3':'audio/mpeg','.webp':'image/webp','.png':'image/png','.webmanifest':'application/manifest+json'};
+ '.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.ttf':'font/ttf','.mp3':'audio/mpeg','.webp':'image/webp','.png':'image/png','.webmanifest':'application/manifest+json'};
 const isPrivate=ip=>/^(?:192\.168\.|10\.|172\.(?:1[6-9]|2\d|3[01])\.)/.test(ip);
 function addresses(){
  const priority=name=>/wlan|wi-?fi|wireless|无线/i.test(name)?0:/virtual|vmware|docker|vpn|wsl/i.test(name)?2:1;
@@ -42,7 +42,7 @@ function openLan(ip='127.0.0.1',port=38178){
   }
   let file=request.url.split('?')[0].replace(/^\/rim-rush\//,'/');
   if(file==='/')file='/index.html';
-  if(!/^\/(index\.html|play\.html|start\.html|version\.json|style\.css|battle\.css|src\/[a-z]+\.js|vendor\/(qrcode|peerjs.min)\.js|manifest\.webmanifest|assets\/[\w-]+\.(webp|svg|png|mp3))$/.test(file)){
+  if(!/^\/(index\.html|play\.html|start\.html|version\.json|style\.css|battle\.css|src\/[a-z]+\.js|vendor\/(qrcode|peerjs.min)\.js|manifest\.webmanifest|assets\/[\w-]+\.(webp|svg|png|mp3|ttf))$/.test(file)){
    response.writeHead(404);return response.end()
   }
   fs.readFile(path.join(root,file),(err,data)=>{

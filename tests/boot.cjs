@@ -3,7 +3,7 @@
 // downloads must not stand between opening the link and playing the first shot.
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
 const http=require('node:http'),path=require('node:path'),fs=require('node:fs'),zlib=require('node:zlib');
-const mime={'.json':'application/json','.css':'text/css','.svg':'image/svg+xml','.mp3':'audio/mpeg','.webp':'image/webp','.png':'image/png','.js':'text/javascript','.html':'text/html; charset=utf-8','.webmanifest':'application/manifest+json'};
+const mime={'.json':'application/json','.css':'text/css','.svg':'image/svg+xml','.ttf':'font/ttf','.mp3':'audio/mpeg','.webp':'image/webp','.png':'image/png','.js':'text/javascript','.html':'text/html; charset=utf-8','.webmanifest':'application/manifest+json'};
 const server=http.createServer((req,res)=>{
  const f=req.url.split('?')[0].replace(/^\/rim-rush\//,'')||'index.html';
  if(!/^(?:[\w-]+\.(?:webmanifest|js|html|css|json)|(?:assets|vendor|src)\/[\w.-]+)$/.test(f)){res.writeHead(404);return res.end()}
@@ -43,12 +43,14 @@ async function verify(){
   await pg.waitForLoadState('load');
   await pg.waitForFunction(()=>document.querySelectorAll('.thumb').length===10&&document.querySelectorAll('.star img').length===2&&Array.from(document.images).every(el=>el.complete&&el.naturalWidth));
   const report=await pg.evaluate(()=>{const entries=performance.getEntriesByType('resource');return {
-   bytes:entries.reduce((t,e)=>t+e.encodedBodySize,0),
+   bytes:entries.filter(e=>!e.name.endsWith('.ttf')).reduce((t,e)=>t+e.encodedBodySize,0),
+   fontBytes:entries.filter(e=>e.name.endsWith('.ttf')).reduce((t,e)=>t+e.encodedBodySize,0),
    requested:entries.filter(e=>e.name.includes('/assets/')).map(e=>e.name.split('/').pop()),
    slow:slowLink(),manual:typeof offlineAction==='function'
   }});
   console.log('Playable',playable,'ms, painted after',Date.now()-begin,'ms',report);
-  assert.ok(report.bytes<340000,report.bytes);
+  assert.ok(report.bytes<340000,report.bytes); // Existing non-font budget stays intact.
+  assert.ok(report.fontBytes>0&&report.fontBytes<560000,report.fontBytes);
   assert.ok(report.requested.includes('picks0.webp'));assert.ok(!report.requested.some(f=>/^(court|[pq]\d)/.test(f)));
   assert.equal(report.manual,true);
   await snap('lobby');
