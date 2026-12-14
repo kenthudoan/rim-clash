@@ -42,3 +42,17 @@ test('Font faces, source and offline manifest stay in sync',()=>{
  assert.match(battle,/\.podium b\{font-size:clamp\(32px,9\.5dvmin,60px\);color:#fff;line-height:1\.24;font-weight:1000;-webkit-text-stroke:\.04em\}/);
  assert.doesNotMatch(css,/Microsoft YaHei|PingFang SC/);
 });
+
+test('Caption supports the entire result alphabet, score separator and numbers',()=>{
+ const has=cmap(fs.readFileSync(path.join(root,'assets','Arimo-Italic.ttf')));
+ const sample='Đạt mục tiêu trước / 0 : 12 · Thi 3 điểm / Bóng thưởng trúng 5 · Quyết thắng hiệp phụ · Hết trận';
+ assert.deepEqual([...new Set(sample)].filter(c=>!has(c.codePointAt(0))),[]);
+ const game=fs.readFileSync(path.join(root,'src','game.js'),'utf8');
+ assert.ok(game.includes("state.score.join(' : ')"));
+});
+test('README has localized names and all 39 roster entries',()=>{
+ const md=fs.readFileSync(path.join(root,'README.md'),'utf8');
+ assert.doesNotMatch(md,/\p{Script=Han}/u);
+ assert.equal((md.match(/https:\/\/www\.nba\.com\/player\//g)||[]).length,39);
+ assert.match(md,/MoPhong-WiFi\.cmd/);
+});

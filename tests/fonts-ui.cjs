@@ -31,6 +31,18 @@ const base=process.env.GAME_URL||'http://127.0.0.1:38177/rim-rush/';
    assert.equal(style.titleStyle,'normal');assert.ok(parseFloat(style.titleStroke)>0);
    assert.match(style.caption,/Rim Caption/);assert.match(style.stats,/Impact/);
    assert.notEqual(style.transform,'none');assert.ok(style.captionFits,JSON.stringify(style));
+   const insets=await pg.evaluate(()=>{
+    const bad=[];
+    for(const selector of ['#recap .figures>div','#recap #again','#recap #out']){
+     for(const el of document.querySelectorAll(selector)){
+      const css=getComputedStyle(el),label=el.querySelector('.figureLabel')||el;
+      const min=Math.min(parseFloat(css.paddingLeft),parseFloat(css.paddingRight));
+      if(min<4||label.scrollWidth>label.clientWidth+2||el.scrollHeight>el.clientHeight+2)bad.push([selector,min,label.scrollWidth,label.clientWidth,el.scrollHeight,el.clientHeight]);
+     }
+    }
+    return bad
+   });
+   assert.deepEqual(insets,[],width+'x'+height+' result label safe area');
    assert.deepEqual(errors,[]);
    await pg.close();
   }

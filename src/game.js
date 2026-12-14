@@ -120,9 +120,9 @@ function finish(){
    '<div class="survivors">'+state.p.map((p,i)=>'<span><em>'+(i===seat?'Tôi':linked?'Bạn':'CPU')+'</em> '+roster[p.id].title+' '+state.score[i]+' điểm</span>').join('')+'</div>';
   const body='<div id="recap" class="'+(won?'won':'lost')+'" style="--accent:'+roster[id].color+'">'+
    '<div class="podium"><img src="'+photo.getAttribute('src')+'" style="transform:scaleX('+flip+')" alt="">'+
-   '<div><small>'+end+(rack?' / Bóng thưởng trúng '+st.bonus:(' / '+state.score.join(' ∶ ')))+'</small>'+
+   '<div><small>'+end+(rack?' / Bóng thưởng trúng '+st.bonus:(' / '+state.score.join(' : ')))+'</small>'+
    '<b>'+text+'</b><span>'+score+'</span></div></div>'+details+
-   '<div class="figures">'+info.map(([v,n])=>'<div><b>'+v+'</b>'+n+'</div>').join('')+'</div>'+
+   '<div class="figures">'+info.map(([v,n])=>'<div><b>'+v+'</b><span class="figureLabel">'+n+'</span></div>').join('')+'</div>'+
    '<div class="buttons"><button class="primary" id="again">'+(linked?'Về phòng':'Chơi lại')+'</button><button class="secondary" id="out">'+(linked?'Rời phòng':'Chọn lại')+'</button></div></div>';
   popup(text,body,null);
   if(photo!==sprite){

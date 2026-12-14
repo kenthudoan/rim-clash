@@ -1038,3 +1038,35 @@ body.in-game{position:fixed;inset:0;overflow:hidden;touch-action:none}
    Keep the title, artwork, skew, stroke, scale and result hierarchy unchanged. */
 .podium>div{max-width:70%;min-width:0}
 .podium small{max-width:100%}
+
+/* Interior text safe area. Keep outer artwork, hit areas and court geometry.
+   Skewed CTA corners use a larger inline inset than ordinary rectangular cards. */
+:root{--text-inset:clamp(6px,1.25dvmin,11px);--slant-inset:clamp(10px,1.75dvmin,15px)}
+.actions button{padding-inline:var(--slant-inset);line-height:1.22}
+#sheet .primary,#sheet .secondary,#sheet:has(.bio) .buttons button,#sheet:has(#cinema) .buttons button{
+ padding-inline:var(--slant-inset);line-height:1.22
+}
+#sheet #feedback button,#sheet #format button,#sheet .drillbar button,#sheet .ruleChoices button{
+ padding-inline:var(--text-inset);line-height:1.22
+}
+#recap .podium{padding-right:var(--edgepad)}
+#recap .podium>div{padding-block:2px;overflow-wrap:normal}
+#recap .podium small{padding-block:1px;line-height:1.32}
+#recap .podium span{line-height:1.23}
+#recap .survivors{gap:var(--text-inset);line-height:1.25}
+#recap .survivors>span{min-width:0;overflow-wrap:break-word}
+#recap .figures>div{min-width:0;padding:2px var(--text-inset);line-height:1.24}
+#recap .figures b{line-height:1.12;margin-bottom:2px}
+#recap .figureLabel{display:block;overflow-wrap:break-word;text-wrap:balance}
+#recap .buttons button{padding-inline:var(--slant-inset)}
+.pick b{padding-inline:clamp(3px,.75dvmin,6px);padding-bottom:max(4px,4%);line-height:1.24}
+.mapCard b{padding-inline:max(5px,6%);padding-bottom:max(4px,5%);line-height:1.24}
+.ability>span{padding:.4em .58em;line-height:1.23}
+#relay .teamBar button,#relay .teamFoot button{padding-inline:var(--text-inset);line-height:1.22}
+#layoutPanel .layoutBar button{padding-inline:var(--text-inset);line-height:1.22}
+#touch.arranged #pad button span,#layoutPanel [data-control] span{padding-block:2px;line-height:1.18}
+@media(max-height:350px),(max-width:350px){
+ .actions button{padding-inline:8px}
+ #sheet:has(.bio) .buttons button,#sheet:has(#cinema) .buttons button{padding-inline:8px}
+ #recap .figures>div{padding-inline:5px}
+}
