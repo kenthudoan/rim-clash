@@ -24,7 +24,7 @@ function popup(title,html,exit=hide){
  if(exit)wire('.x',exit);
  modal.oncancel=e=>{e.preventDefault();if(exit)exit()};
  if(!modal.open)modal.showModal();
- modal.scrollTop=0;
+ modal.scrollTop=0;modal.scrollLeft=0;
 }
 
 const rateNames=[['three','3 điểm'],['mid','Tầm trung'],['finish','Dứt điểm'],['dunk','Úp rổ'],['block','Chắn bóng'],['board','Rebound'],['steal','Cướp bóng'],['handle','Giữ bóng'],['pace','Tốc độ'],['perimeter','Thủ ngoài'],['interior','Thủ trong']];
@@ -480,8 +480,8 @@ function openRules(){
  const list=[3,5,7,11,15,21];
  popup(Teams.active?'Điểm mỗi vòng':'Luật trận','<div id="ruleForm">'+
   '<div class="ruleChoices">'+list.map(n=>'<button data-goal="'+n+'">'+n+' điểm</button>').join('')+'</div>'+
-  '<label>Điểm mục tiêu <span>1 – 99 điểm</span><input type="number" step="1" inputmode="numeric" min="1" max="99" id="goal" value="'+matchRules.target+'"></label>'+
-  '<label for="timed">90 giây giới hạn<input type="checkbox" id="timed"></label>'+
+  '<label class="ruleRow" for="goal"><span class="ruleLabel"><b>Điểm mục tiêu</b><small>1 – 99 điểm</small></span><input type="number" step="1" inputmode="numeric" min="1" max="99" id="goal" value="'+matchRules.target+'"></label>'+
+  '<label class="ruleRow" for="timed"><b>Giới hạn 90 giây</b><input type="checkbox" id="timed"></label>'+
   '<p id="ruleInfo"></p><button class="primary" id="applyRules">Xác nhận luật</button></div>');
  const input=$('#goal'),time=$('#timed'),apply=$('#applyRules');
  time.checked=matchRules.timed;
@@ -491,7 +491,7 @@ function openRules(){
   for(const b of sheet.querySelectorAll('[data-goal]'))b.setAttribute('aria-pressed',Number(b.dataset.goal)===n);
   $('#ruleInfo').textContent=apply.disabled?'Nhập số nguyên từ 1 đến 99.':
    (Teams.active?'Mỗi vòng đạt trước ':'Đạt trước ')+n+' điểm để thắng. '+(time.checked?'Hết giờ, bên dẫn điểm thắng. Nếu hòa, đấu thêm một bóng.':'Không giới hạn tổng thời gian, mỗi lượt tấn công 14 giây.')+
-   (linked?'Sau khi đổi luật, cần sẵn sàng lại.':'')
+   (linked?' Sau khi đổi luật, cần sẵn sàng lại.':'')
  };
  input.oninput=()=>{time.checked=false;show()};
  for(const b of sheet.querySelectorAll('[data-goal]'))b.onclick=()=>{

@@ -13,7 +13,7 @@
     "test:drills": "node tests/drills.cjs",
     "test:startup": "node tests/boot.cjs && node tests/stream.cjs",
     "test:upgrade": "node tests/upgrade.cjs",
-    "test:layout": "node tests/layout.cjs && node tests/localization-ui.cjs && node tests/fonts-ui.cjs",
+    "test:layout": "node tests/dialog-fit.cjs && node tests/layout.cjs && node tests/localization-ui.cjs && node tests/fonts-ui.cjs",
     "test:touch": "node tests/controls.cjs && node tests/mobile.cjs && node tests/insets.cjs && node tests/roster.cjs && node tests/practice.cjs && node tests/offline.cjs",
     "test:show": "node tests/showcase.cjs && node tests/render.cjs && node tests/music.cjs && node tests/music.cjs --basic && node tests/effects.cjs",
     "test:rooms": "node tests/rooms.cjs && node tests/network.cjs && node tests/duel.cjs --lan && node tests/duel.cjs --lan --touch-host",

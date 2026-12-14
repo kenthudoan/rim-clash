@@ -79,7 +79,7 @@ globalThis.Showcase=(()=>{
   const practice=linked?'':'<button class="primary" id="myTurn">Thử ngay</button>';
   popup(title,
    '<button id="cinema" aria-label="Dừng minh họa"><canvas id="demoCourt"></canvas>'+
-   '<span class="demoTag">'+(def?'Phòng thủ':'Tấn công')+'Minh họa</span><i></i><b></b><em></em></button>'+
+   '<span class="demoTag">'+(def?'Phòng thủ':'Tấn công')+' · Minh họa</span><span class="demoFooter"><i></i><b></b></span><em></em></button>'+
    '<div class="buttons"><button class="secondary" id="backPlay">Hồ sơ</button>'+
    '<button class="secondary" id="slowPlay">Nửa tốc độ</button>'+
    '<button class="secondary" id="nextPlay">'+(def?'Xem tấn công':'Xem phòng thủ')+'</button>'+practice+'</div>',back);

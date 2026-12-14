@@ -1,0 +1,61 @@
+'use strict';
+// Regression for the actual Vietnamese rules popup and real replay end state.
+const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs');
+const server=process.env.GAME_URL?null:require('./preview.cjs');
+const url=process.env.GAME_URL||'http://127.0.0.1:38177/rim-rush/';
+(async()=>{
+ const browser=await chromium.launch({headless:true});
+ try{
+ for(const [width,height] of [[1366,768],[535,456],[602,477],[844,390],[390,844],[568,265],[480,320]]){
+  const pg=await browser.newPage({viewport:{width,height},isMobile:width<600,hasTouch:width<1000,serviceWorkers:'block'});
+  const errors=[];pg.on('pageerror',e=>errors.push(e.message));
+  await pg.goto(url);await pg.waitForFunction(()=>!document.getElementById('opening'));
+  await pg.evaluate(()=>openRules());await pg.evaluate(()=>document.fonts.ready);
+  const fit=()=>pg.evaluate(()=>{
+   const bad=[],sheet=document.querySelector('#sheet'),modal=document.querySelector('#modal');
+   for(const e of [modal,sheet,...document.querySelectorAll('#ruleForm,#ruleForm .ruleChoices,#ruleForm .ruleRow,#ruleForm #ruleInfo,#ruleForm .ruleChoices button,#applyRules')]){
+    if(e.scrollWidth>e.clientWidth+1)bad.push([e.id||e.className,e.scrollWidth,e.clientWidth])
+   }
+   const box=sheet.getBoundingClientRect();
+   for(const e of document.querySelectorAll('#ruleForm .ruleChoices button,#goal,#timed,#applyRules')){
+    const r=e.getBoundingClientRect();
+    if(r.left<box.left-1||r.right>box.right+1||r.top<box.top-1||r.bottom>box.bottom+1)bad.push([e.id||e.textContent,'outside sheet']);
+   }
+   return bad
+  });
+  assert.deepEqual(await fit(),[],width+'x'+height+' rule overflow');
+  assert.equal(await pg.locator('[data-goal]').count(),6);
+  for(const n of [3,5,7,11,15,21]){
+   await pg.locator('[data-goal="'+n+'"]').click();
+   assert.equal(await pg.inputValue('#goal'),String(n));
+   assert.equal(await pg.getAttribute('[data-goal="'+n+'"]','aria-pressed'),'true');
+   const inset=await pg.locator('[data-goal="'+n+'"]').evaluate(e=>{
+    const css=getComputedStyle(e),r=document.createRange();r.selectNodeContents(e);
+    const t=r.getBoundingClientRect(),b=e.getBoundingClientRect();
+    return {pad:Math.min(parseFloat(css.paddingLeft),parseFloat(css.paddingRight)),clearance:Math.min(t.left-b.left,b.right-t.right,t.top-b.top,b.bottom-t.bottom)}
+   });
+   assert.ok(inset.pad>=5&&inset.clearance>=2,JSON.stringify({width,height,n,inset}));
+  }
+  await pg.locator('#goal').fill('99');await pg.locator('#timed').check();
+  assert.deepEqual(await fit(),[],width+'x'+height+' timed max goal');
+  assert.equal(await pg.locator('#modal').evaluate(e=>e.scrollLeft),0);
+  if(process.env.PICS){fs.mkdirSync(process.env.PICS,{recursive:true});await pg.screenshot({path:process.env.PICS+'/rules-'+width+'x'+height+'.png'})}
+  await pg.locator('#applyRules').click();
+  assert.deepEqual(await pg.evaluate(()=>({target:matchRules.target,timed:matchRules.timed})),{target:99,timed:true});
+  await pg.evaluate(()=>Showcase.watch(0,0));
+  await pg.waitForSelector('#cinema i.replay',{timeout:20000});
+  const replay=await pg.evaluate(()=>{
+   const badge=document.querySelector('#cinema i.replay'),prompt=document.querySelector('#cinema b'),footer=document.querySelector('#cinema .demoFooter');
+   const css=getComputedStyle(badge),r=document.createRange();r.selectNodeContents(badge);
+   const t=r.getBoundingClientRect(),b=badge.getBoundingClientRect(),p=prompt.getBoundingClientRect(),f=footer.getBoundingClientRect();
+   const overlap=(a,b)=>a.left<b.right-1&&a.right>b.left+1&&a.top<b.bottom-1&&a.bottom>b.top+1;
+   return {text:badge.textContent,padding:Math.min(parseFloat(css.paddingLeft),parseFloat(css.paddingRight)),clearance:Math.min(t.left-b.left,b.right-t.right,t.top-b.top,b.bottom-t.bottom),overlap:overlap(b,p),inside:b.left>=f.left-1&&b.right<=f.right+1&&b.top>=f.top-1&&b.bottom<=f.bottom+1,overflow:modal.scrollWidth>modal.clientWidth+1}
+  });
+  assert.equal(replay.text,'Phát lại');assert.ok(replay.padding>=5&&replay.clearance>=2&&!replay.overlap&&replay.inside&&!replay.overflow,JSON.stringify({width,height,replay}));
+  if(process.env.PICS)await pg.screenshot({path:process.env.PICS+'/replay-'+width+'x'+height+'.png'});
+  await pg.locator('#cinema').click();await pg.waitForSelector('#cinema i:not(.replay)');
+  assert.deepEqual(errors,[]);await pg.close();
+  console.log(width+'x'+height+' — all six presets, timed target, zero horizontal overflow, padded replay passed');
+ }
+ }finally{await browser.close();server?.close()}
+})().catch(e=>{console.error(e);process.exitCode=1;server?.close()});
