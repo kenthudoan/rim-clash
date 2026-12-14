@@ -1,247 +1,260 @@
-# 街球对决 · RIM RUSH
+# RIM RUSH · Bóng rổ đường phố
 
-[打开游戏](https://bstyyd.github.io/rim-rush/start.html)　·　[电脑键位常显](https://bstyyd.github.io/rim-rush/start.html?keys=1)　·　[直接练背打](https://bstyyd.github.io/rim-rush/start.html?keys=1#backdown)　·　[横屏操作](#横屏操作)　·　[看招再练](#看招再练)　·　[和好友开房](#和好友开房)　·　[球员和招牌动作](#球员和招牌动作)　·　[逐人对位速查](#逐人对位速查)
+[Chơi bản gốc trực tuyến](https://bstyyd.github.io/rim-rush/start.html) · [Luôn hiện phím PC](https://bstyyd.github.io/rim-rush/start.html?keys=1) · [Tập đánh lưng](https://bstyyd.github.io/rim-rush/start.html?keys=1#backdown) · [Điều khiển](#điều-khiển-màn-hình-ngang) · [Tuyệt kỹ](#xem-tuyệt-kỹ-và-luyện-tập) · [Phòng đấu](#tạo-phòng-với-bạn-bè) · [Cầu thủ](#cầu-thủ-và-tuyệt-kỹ) · [Đối đầu](#tra-cứu-đối-đầu-từng-cầu-thủ)
 
-横屏篮球单挑，支持好友组队擂台。选詹姆斯从侧翼冲筐，试科比的中距离后仰，也可以用库里投超远三分。共 37 位球员，另有两种觉醒形态。手机与电脑可在同一间房里比赛。
+Bóng rổ 1v1 màn hình ngang, hỗ trợ đấu đội cùng bạn bè. Chọn LeBron James để đột phá từ cánh, Kobe Bryant để ném fadeaway tầm trung, hoặc Stephen Curry để ném 3 điểm siêu xa. Có 37 cầu thủ và 2 biến thể thức tỉnh (39 mẫu). Điện thoại và máy tính có thể thi đấu cùng phòng.
 
-## 先投一球
+> Đây là bản Việt hóa trên nhánh `gpt/vi-localization`. Các liên kết trực tuyến trên dẫn đến trang phát hành gốc, không bảo đảm là bản Việt hóa. Để chơi đúng phiên bản này, xem [Chạy và kiểm thử cục bộ](#chạy-và-kiểm-thử-cục-bộ).
 
-1. 点球员名字下方的招式，查看手感、能力和技能。点「用他练习」会自动站在适合他的点位。
-2. 按住投篮键。白线进入绿色区间时松手。先看球员身旁的竖条，熟悉以后也可以看按键外圈。轻点一下会自动选择时机，空位更准。
-3. 点左下方的难度按钮切回单人对局。弧线外 3 分、线内 2 分，14 秒进攻。点「11 分」可设置 1–99 分的目标，选择新目标后默认不限时。勾选 90 秒限时后，到时领先也能赢。投出的压哨球会等到判定结束，平分时加赛一球。
+## Ném bóng đầu tiên
 
-## 横屏操作
+1. Mở tuyệt kỹ dưới tên cầu thủ để xem phong cách, chỉ số và kỹ năng. Chọn **Luyện tập** để vào vị trí thích hợp.
+2. Giữ nút Ném, thả khi vạch trắng vào vùng xanh. Lúc đầu quan sát thanh dọc bên cầu thủ, khi quen có thể nhìn vòng ngoài nút. Chạm nhẹ để tự động chọn thời điểm ném; ném khi trống sẽ chính xác hơn.
+3. Chọn độ khó ở góc dưới trái để về chế độ chơi đơn. Ngoài vạch được 3 điểm, trong vạch được 2 điểm, mỗi lượt công 14 giây. Chọn **11 điểm** để đặt mục tiêu 1–99 điểm (mặc định không giới hạn tổng giờ). Bật giới hạn 90 giây thì bên dẫn khi hết giờ cũng thắng. Cú ném sát giờ được chờ xử lý xong; nếu hòa, đấu thêm một bóng quyết định.
 
-电脑开局后，每个动作图标左上角都标有按键。选人页按 **H → 练背打**，就能从篮下侧翼开始练习。持球按 **L** 护球，向进攻方向推进（右筐按 **D**，左筐按 **A**）。接 **J** 翻身投篮，或接 **K** 转身摆脱。再按 **L** 恢复面筐。
+## Điều khiển màn hình ngang
 
-触屏电脑也会显示键位。手机默认显示触控按钮，使用外接键盘时会自动显示字母。打开「设置」或暂停菜单，点「键位」即可在自动、常显、隐藏之间切换。
+Sau khi vào trận trên PC, góc trên trái mỗi biểu tượng có phím tương ứng. Ở màn hình chọn cầu thủ, bấm **H → Tập đánh lưng** để tập từ cánh gần rổ. Khi giữ bóng, bấm **L** để che bóng, tiến về rổ tấn công (**D** với rổ phải, **A** với rổ trái), bấm **J** để xoay ném hoặc **K** để xoay người thoát kèm. Bấm L lần nữa để quay mặt về rổ.
 
-| 手机上 | 键盘 | 进攻 | 防守和争球 |
+Máy tính cảm ứng cũng hiển thị phím. Điện thoại mặc định hiện nút cảm ứng và tự hiện chữ phím khi dùng bàn phím ngoài. Trong Cài đặt hoặc menu tạm dừng, chọn **Phím** để chuyển giữa Tự động, Luôn hiện và Ẩn.
+
+| Điện thoại | Bàn phím | Tấn công | Phòng thủ và tranh bóng |
 | --- | --- | --- | --- |
-| 左下摇杆 | WASD 或方向键 | 跑位、拉开距离 | 贴防、追球 |
-| 摇杆推到外圈 | 按住 Shift | 加速突破，消耗体力 | 无球回追更快 |
-| 右下大键 | J 或空格 | 远投、跳投、近筐上篮 | 起跳封盖，球出手后抓板 |
-| 变向 / 盯防 | K | 变向摆脱，起跳前可虚晃，背身时转身 | 长按跟防，站稳封路，篮板时卡位 |
-| 背打 / 面筐 | L | 进入或退出背身护球，接翻身投篮、勾手或转身突破 | — |
-| 冲筐 / 抢断 | U | 冲筐，近筐按球员特长切为扣篮或上篮 | 伸手抢断，争抢篮板和补扣 |
-| 招牌 | I | 个人招牌进攻，投篮类同样可以按住瞄绿区 | 招牌防守，进攻和防守分开冷却 |
-| 热手图标 | O | 能量到 100 后触发个人强化 | 持续 9 秒，部分天赋可续时 |
-| 操作按键 | H 或 ? | 查看按键和当前球员天赋 | 联机时比赛继续 |
-| 比分旁的暂停键 | Esc | 单人暂停与设置 | 联机时菜单不暂停比赛 |
+| Cần di chuyển dưới trái | WASD hoặc mũi tên | Di chuyển, tạo khoảng trống | Áp sát, đuổi bóng |
+| Đẩy cần ra vành ngoài | Giữ Shift | Bứt tốc đột phá, hao thể lực | Truy cản nhanh hơn khi không bóng |
+| Nút lớn dưới phải | J hoặc Space | Ném xa, bật ném, lên rổ | Bật chắn bóng, bắt rebound sau cú ném |
+| Đổi hướng / Kèm | K | Thoát kèm, giả ném trước khi bật, xoay người lúc đánh lưng | Giữ để kèm, đứng vững chặn đường, box-out khi tranh rebound |
+| Đánh lưng / Quay mặt | L | Bật/tắt tư thế che bóng, nối xoay ném, móc bóng hoặc xoay đột phá | — |
+| Lao rổ / Cướp bóng | U | Lao rổ; gần rổ chuyển thành úp hoặc lên rổ tùy cầu thủ | Cướp bóng, tranh rebound, úp bồi |
+| Tuyệt kỹ | I | Tuyệt kỹ công; loại ném có thể giữ để canh vùng xanh | Tuyệt kỹ thủ, hồi chiêu riêng với công |
+| Nóng tay | O | Cường hóa khi năng lượng đạt 100 | Kéo dài 9 giây, một số thiên phú có thể gia hạn |
+| Điều khiển | H hoặc ? | Xem phím và thiên phú hiện tại | Trận online vẫn tiếp diễn |
+| Tạm dừng cạnh bảng điểm | Esc | Tạm dừng chơi đơn và mở cài đặt | Menu không dừng trận online |
 
-大厅或暂停菜单点「自定义按键」。拖动摇杆或动作键来换位置，点选后用滑杆或加减调到 75%–145%。投篮与盖帽共用一个键。小屏会自动限制大小，避免按键盖住彼此或贴近屏幕边缘。点「保存」后只记在当前浏览器。点「取消」放弃修改，重置时点「恢复默认」再保存。手机上不需要电脑字母提示时，在编辑器中把「键位」切到「隐藏」。
+Trong sảnh hoặc menu tạm dừng chọn **Tùy chỉnh nút**. Kéo cần hoặc nút để đổi vị trí; dùng thanh trượt hoặc +/- để chỉnh 75%–145%. Ném và chắn dùng chung nút. Màn hình nhỏ tự giới hạn cỡ, tránh các nút đè nhau hoặc sát mép màn hình. Chọn Lưu để lưu trên trình duyệt hiện tại, Hủy để bỏ thay đổi, Mặc định rồi Lưu để khôi phục. Có thể đặt Phím thành Ẩn trong trình chỉnh sửa trên điện thoại.
 
-左侧有固定轮盘。自动档在内圈行走，外圈冲刺，回拉减速。摇杆上方三个图标从左到右是行走、自动、冲刺。青色表示当前档位，移动时图标会变淡。背身倒计时显示在自己的体力条旁。选人页右上角的齿轮可调按键大小、摇杆灵敏度、画质、提示以及支持设备的震感。自动画质会在负载高时减少像素和粒子。物理与判定固定每秒 60 次，渲染单独插值，按下和松开的时间用输入事件记录。
+Chế độ cần Tự động đi bộ ở vòng trong, bứt tốc ở vòng ngoài, kéo vào để giảm tốc. Ba biểu tượng lần lượt Đi bộ, Tự động, Bứt tốc; xanh ngọc là chế độ hiện tại, mờ đi khi di chuyển. Đếm ngược đánh lưng nằm cạnh thanh thể lực. Cài đặt chỉnh cỡ nút, độ nhạy cần, đồ họa, gợi ý và rung (thiết bị hỗ trợ). Đồ họa tự động giảm pixel và hạt hiệu ứng khi tải cao. Vật lý và xử lý luật cố định 60 lần/giây, render nội suy riêng; thời điểm nhấn/thả ghi theo sự kiện đầu vào.
 
-- **练习场** 支持六个点位。可以独练、让陪练防守、让陪练进攻。暂停菜单可在自动回球和自由抢板之间切换。
-- **三分挑战** 60 秒内投五个点位，每处五球。前四球各 1 分，最后的花球 2 分，满分 30。最高分保存在当前设备。
-- **球员资料** 支持左右滑动翻页和位置筛选。选好两人后点招式，再点「身高对比」，可切换直立与运球姿势。默认组合是热火黑 6 号詹姆斯和湖人紫金 24 号科比。
+- **Sân tập:** Sáu vị trí, tập một mình, công hoặc thủ với đối tác. Menu tạm dừng chuyển giữa tự trả bóng và tự do tranh rebound.
+- **Thi 3 điểm:** 60 giây, năm vị trí, năm bóng mỗi vị trí. Bốn bóng đầu mỗi bóng 1 điểm, bóng thưởng cuối 2 điểm, tối đa 30. Kỷ lục lưu trên thiết bị.
+- **Hồ sơ:** Vuốt ngang đổi trang và lọc vị trí. Chọn hai người, mở tuyệt kỹ rồi So chiều cao để đổi giữa đứng và dẫn bóng. Mặc định James áo đen Miami Heat số 6 và Kobe áo tím vàng Lakers số 24.
 
-## 进攻与防守怎么接
+## Phối hợp tấn công và phòng thủ
 
-- **护球和背打**　贴身时点「背打」，球会换到远离对手的一侧。朝进攻篮筐推进，最多持续 3 秒。对方伸手时点「转身」绕开，也可以按住「翻身」看绿区出手。科比擅长中距离后仰，奥尼尔推进更省力，姚明靠近篮筐能接高点勾手。
-- **冲刺和追帽**　青色条是体力，金色热手能量单独积累。松开冲刺稍等就能回气，耗尽要等到刻度才可再冲。进攻留一点体力给起跳。被过掉时，先冲刺追到持球人身侧，等对方收球再点盖帽。
-- **封路和抢断**　站在对手与篮筐之间，按住盯防，脚下出现弧线就能顶住直冲。持球人脚下出现「受阻」时可以换方向或急停投篮。等球运到自己这一侧、快碰地时再抢，抢空有收招时间。从背后伸手很难成功。
-- **外线对决**　贴防、远离三分线和跑动中仓促出手都会增加投篮难度。库里适合冲刺急停，克莱适合接球或站稳后快速出手，雷·阿伦适合跑到底角。防守时优先贴近，用盯防干扰，再看出手时机起跳。
-- **背打压力**　持续顶住背打会累积压力。持球人要在失衡前转身、出手或退出背打。防守方可在侧面等低运球再切，球被拨开后双方都能追。球员详情中的外防影响横移和外围干扰，内防影响低位顶防、冲筐对抗和护筐。
-- **冲筐和回防**　进球后从后场推进。离筐远时，扣篮招牌只帮你接近篮筐。起跳距离、体力、角度、卡位和空中干扰都会影响结果。扣飞和弹筐后继续争球，碰筐后抢回前场篮板有 10 秒。被盖或三不沾后自己拿回则沿用剩余时间。
-- **干扰球**　参考 [NBA 规则第 11 条](https://official.nba.com/rule-no-11-basket-interference-goaltending/) 的场上触球情形。球在篮圈上、在篮圈上方圆柱内、下落仍有机会进筐或符合保护条件的打板球，接触到球才判罚。防守干扰按出手位置给 2 或 3 分，进攻干扰取消得分并换发，双方同时干扰回中圈争球。游戏没有拉扯篮网、摇动篮架等操作。
-- **专项练习**　在练习场点比分旁的「专项」，可反复练摆脱抢断、背身得分、冲刺追帽、干扰三分。每轮都有操作提示和结果，自动摆回起始位置。
+- **Che bóng và đánh lưng:** Chạm Đánh lưng khi kèm sát để đưa bóng sang bên xa đối thủ, tiến về rổ tối đa 3 giây. Khi họ thò tay, xoay người để thoát hoặc giữ Xoay ném để canh xanh. Kobe mạnh fadeaway tầm trung, Shaq ít hao thể lực khi tì đè, Yao Ming có cú móc bóng điểm cao gần rổ.
+- **Bứt tốc và truy cản:** Thanh xanh ngọc là thể lực, Nóng tay màu vàng tích riêng. Nhả bứt tốc để hồi sức; nếu cạn phải đợi hồi tới vạch. Chừa thể lực để bật nhảy. Nếu bị vượt, truy cản đến bên hông rồi chắn khi đối thủ gom bóng.
+- **Chặn đường và cướp bóng:** Đứng giữa đối thủ và rổ, giữ Kèm; vòng cung dưới chân báo có thể chặn đột phá thẳng. Khi Bị chặn, đổi hướng hoặc dừng ném. Cướp lúc bóng ở bên mình gần chạm sàn. Cướp hụt cần hồi động tác; cướp từ sau khó thành công.
+- **Vòng ngoài:** Kèm sát, ném quá xa hoặc ném vội khi chạy làm tăng độ khó. Curry hợp chạy rồi dừng ném, Klay hợp bắt bóng hoặc đứng vững ném nhanh, Allen hợp ném góc. Khi thủ, áp sát gây nhiễu rồi canh thời điểm bật chắn.
+- **Áp lực đánh lưng:** Tì chặn liên tục tích áp lực; bên giữ bóng phải xoay, ném hoặc thoát trước khi mất thăng bằng. Bên thủ chờ dẫn bóng thấp ở bên hông để cắt; cả hai có thể tranh bóng bật ra. Thủ ngoài ảnh hưởng di chuyển ngang và gây nhiễu vòng ngoài; Thủ trong ảnh hưởng tì đè, đối kháng đột phá và bảo vệ rổ.
+- **Lao rổ và về thủ:** Sau ghi điểm, tiến bóng từ sân sau. Xa rổ, tuyệt kỹ úp rổ chỉ giúp áp sát; tầm bật, thể lực, góc, box-out và gây nhiễu ảnh hưởng kết quả. Úp hụt hoặc bật vành thì tranh bóng. Rebound tấn công sau chạm vành được 10 giây; tự lấy lại sau bị chắn hoặc ném không chạm gì giữ giờ còn lại.
+- **Can thiệp bóng:** Theo tham chiếu [luật NBA điều 11](https://official.nba.com/rule-no-11-basket-interference-goaltending/), chỉ tính khi chạm bóng trên vành, trong trụ phía trên rổ, đang rơi còn khả năng vào rổ hoặc bóng bật bảng đáp ứng điều kiện bảo vệ. Thủ phạm lỗi tính 2 hoặc 3 điểm theo vị trí ném; công phạm lỗi hủy điểm và đổi quyền giao; cả hai cùng phạm lỗi thì tranh bóng giữa sân. Không có thao tác kéo lưới hay rung trụ.
+- **Bài tập chuyên sâu:** Chọn Bài tập cạnh bảng điểm ở sân tập để luyện thoát cướp bóng, ghi điểm đánh lưng, bứt tốc truy cản và cản ném 3 điểm. Mỗi lượt có gợi ý, kết quả và tự trở về vị trí ban đầu.
 
-## 看招再练
+## Xem tuyệt kỹ và luyện tập
 
-选人后，点球员名字下方的招式，再点「招牌演示」。每个形态都能切换进攻和防守，合计 78 段。点画面可以暂停、继续或重播，点「半速」能放慢观察脚步和起跳时机。单人模式下点「我来试试」，就能从演示的位置接手练习。
+Chọn cầu thủ, mở kỹ năng dưới tên rồi **Xem tuyệt kỹ**. Mỗi mẫu có minh họa công và thủ, tổng cộng 78 đoạn. Chạm khung để dừng, tiếp tục hoặc phát lại; chọn Nửa tốc độ để quan sát bước chân và thời điểm bật. Trong chơi đơn, chọn Thử ngay để tập từ vị trí minh họa.
 
-演示使用固定起点和输入时机，在游戏里实际跑出一次成功动作。实战还看体力、站位、出手和对手反应。招牌键随球权切换，进攻、防守冷却分开算。
+Minh họa dùng vị trí và thời điểm đầu vào cố định, chạy thành công động tác bằng gameplay thật. Thực chiến còn tùy thể lực, vị trí, thời điểm ném và phản ứng đối thủ. Tuyệt kỹ đổi theo quyền bóng, hồi chiêu công/thủ riêng.
 
-| 想练的动作 | 球员 | 试试这样打 |
+| Động tác muốn luyện | Cầu thủ | Cách chơi |
 | --- | --- | --- |
-| 抢到球就打快攻 | 詹姆斯 | 转换时冲刺省力，直线被堵先横向摆脱，留体力起跳 |
-| 中距离后仰 | 科比 | 侧翼背打逼近，盯防贴上来时翻身出手 |
-| 接球投、急停投、底角投 | 克莱、库里、雷·阿伦 | 克莱接球快投，库里冲刺急停，雷·阿伦跑到底角，三人的出手节奏不同 |
-| 后撤三分 | 哈登、东契奇、乔治 | 先压到三分线内的侧翼再用招牌。哈登连续后撤，东契奇慢一步侧撤，乔治的侧移幅度更大 |
-| 急停和抛射 | 保罗、纳什 | 保罗贴近后绕回中距离，纳什趁转换前七秒向前跑动抛射 |
-| 突破后终结 | 艾弗森、欧文 | 艾弗森变向后急停，欧文换手过人再从另一侧拉杆 |
-| 禁区背打 | 奥尼尔、姚明、奥拉朱旺 | 奥尼尔靠力量挤出空间，姚明近篮举高勾手，奥拉朱旺背身后转身换边 |
-| 封盖和篮板 | 戴维斯、韦德、罗德曼 | 戴维斯守筐，韦德从后方追帽，罗德曼抢前场板再补扣 |
+| Phản công ngay khi có bóng | James | Bứt tốc ít hao sức khi đổi quyền bóng; nếu bị chặn, thoát ngang trước và chừa thể lực bật |
+| Fadeaway tầm trung | Kobe | Đánh lưng từ cánh, xoay ném khi đối thủ áp sát |
+| Bắt bóng ném, dừng nhanh, ném góc | Klay, Curry, Ray Allen | Klay bắt bóng ném nhanh, Curry chạy rồi dừng, Allen tới góc; nhịp mỗi người khác nhau |
+| Step-back 3 điểm | Harden, Doncic, George | Ép vào trong vạch ở cánh rồi dùng tuyệt kỹ; Harden lùi liên tiếp, Doncic lùi chéo chậm hơn, George dịch ngang rộng hơn |
+| Dừng nhanh và floater | Paul, Nash | Paul áp sát rồi vòng về tầm trung; Nash tận dụng 7 giây phản công đầu để chạy ném floater |
+| Dứt điểm sau đột phá | Iverson, Irving | Iverson đổi hướng rồi dừng, Irving đổi tay vượt người rồi lên rổ né chắn bên kia |
+| Đánh lưng vùng cấm | Shaq, Yao Ming, Olajuwon | Shaq dùng sức tạo khoảng trống, Yao móc bóng cao, Olajuwon xoay đổi bên |
+| Chắn bóng và rebound | Davis, Wade, Rodman | Davis bảo vệ rổ, Wade truy cản từ sau, Rodman lấy rebound công rồi úp bồi |
 
-## 和好友开房
+## Tạo phòng với bạn bè
 
-如果手机还显示 2.x，请在原来玩游戏的浏览器里联网打开[新版入口](https://bstyyd.github.io/rim-rush/start.html)，等选人页显示新版后再开房。桌面旧快捷方式如果仍打开旧版，可以从新版页面重新添加。下载到本地的单文件不会自动更新，请改用网页或换成新文件。
+Nếu điện thoại còn bản 2.x, mở [trang cập nhật gốc](https://bstyyd.github.io/rim-rush/start.html) bằng trình duyệt từng chơi khi có mạng, đợi màn hình chọn cầu thủ hiện bản mới rồi tạo phòng. Nếu biểu tượng màn hình chính vẫn mở bản cũ, thêm lại từ trang mới. Tệp HTML tải về không tự cập nhật; dùng web hoặc thay tệp mới. Bản Việt hóa cần cùng mã build trên cả hai thiết bị.
 
-### 1v1 好友单挑
+### Đấu bạn bè 1v1
 
-1. 两人都在浏览器打开[同一版本](https://bstyyd.github.io/rim-rush/start.html)。看选人页标题旁的版本号。房主点「好友联机」和「创建房间」，把六位房间号、邀请链接或二维码给好友。
-2. 好友输入房间号，或打开邀请链接点加入。房主选场地，双方各选一人，允许镜像对局。两边都点「准备开球」后开始计时。
-3. 结算时选「回房再战」可以换人，房间保留胜场并轮换先攻。两台设备请保持网页在前台。断开或离开房间后需要重新开房。
+1. Cả hai mở [cùng phiên bản gốc](https://bstyyd.github.io/rim-rush/start.html) hoặc cùng bản Việt hóa đang phục vụ. Kiểm tra phiên bản cạnh tiêu đề. Chủ phòng chọn Đấu bạn bè → Tạo phòng, gửi mã 6 chữ số, liên kết hoặc QR.
+2. Bạn nhập mã hoặc mở lời mời. Chủ phòng chọn sân, mỗi bên chọn một cầu thủ, cho phép dùng cùng cầu thủ. Cả hai Sẵn sàng để bắt đầu.
+3. Ở kết quả, chọn Về phòng để đổi cầu thủ, giữ số trận thắng và luân phiên bên tấn công trước. Giữ trang ở tiền cảnh. Ngắt kết nối hoặc rời phòng thì cần tạo lại phòng.
 
-### 3v3 和 5v5 组队擂台
+### Đấu đội 3v3 và 5v5
 
-- 在「好友联机」中选 3v3 或 5v5。房主点右上角房间号，分享链接、二维码或六位房号。点空位选队和出场顺序，满员时两人互点席位换位。点「换球员」可从全部 39 个形态中选择。
-- 每队按 01 开始排队，每次各上一人单挑。默认每轮先到 5 分，房主可更改目标、限时和球场。人数不满时可以主动开启「电脑补位」。改规则、球场或补位后需重新准备。
-- 队友点「准备开球」，房主点「开赛」。胜者留场，败者退场，下一轮双方比分、体力和能量重置，换上来的队员先攻。一队全部退场后另一队获胜，可查看战报或重新组队。
-- 候场和退场玩家可实时观战。开赛后锁定席位，上场玩家断开按本轮弃权，候场玩家断开会跳过其席位。房主留在网页前台，即使已退场也负责判分和同步。房主离开会解散房间。
+- Trong Đấu bạn bè chọn 3v3 hoặc 5v5. Chủ phòng bấm mã phòng góc phải để chia sẻ link, QR hoặc mã 6 chữ số. Chạm ô trống chọn đội và thứ tự; khi đủ người, chạm ghế của nhau để đổi chỗ. Đổi cầu thủ cho phép chọn đủ 39 mẫu.
+- Hai đội xếp hàng từ 01; mỗi lượt mỗi đội một người đấu 1v1. Mặc định chạm 5 điểm trước; chủ phòng đổi mục tiêu, giới hạn giờ, sân. Thiếu người có thể bật CPU bổ sung. Đổi luật, sân hoặc CPU cần sẵn sàng lại.
+- Đồng đội Sẵn sàng, chủ phòng Bắt đầu. Người thắng giữ sân, người thua bị loại. Vòng sau đặt lại điểm, thể lực và năng lượng, người mới tấn công trước. Một đội bị loại hết thì đội kia thắng; xem kết quả hoặc lập lại đội.
+- Người chờ hoặc bị loại có thể xem trực tiếp. Khi bắt đầu khóa ghế. Người đang đấu ngắt kết nối bị xử thua vòng; người chờ ngắt kết nối bị bỏ qua. Chủ phòng giữ trang ở tiền cảnh kể cả khi bị loại vì vẫn xử lý điểm và đồng bộ. Chủ phòng rời sẽ giải tán phòng.
 
-### 手机和电脑同步
+### Đồng bộ điện thoại và máy tính
 
-所有设备使用同一套比赛代码。进房时比较构建编号，开赛前确认阵容、球场、规则和本轮随机种子。若出现版本不一致，请大家一起联网打开[更新入口](https://bstyyd.github.io/rim-rush/start.html)，本地文件也需要来自同一版。
+Mọi thiết bị dùng cùng mã gameplay. Vào phòng so sánh mã build; trước trận xác nhận đội hình, sân, luật và seed ngẫu nhiên. Nếu khác phiên bản, cùng mở [trang cập nhật gốc](https://bstyyd.github.io/rim-rush/start.html) hoặc cập nhật cùng source Việt hóa; tệp offline cũng phải cùng build.
 
-网页由 GitHub Pages 托管。公网房使用 PeerJS Cloud 交换连接信息，再通过 WebRTC 数据通道传送操作与比赛状态。房主计算碰撞、得分和终场统计。客机先响应本地操作，在收到房主快照时重放尚未确认的输入，最多预测 16 个物理步。右侧的延时是估算往返时间。
+Web gốc lưu trữ trên GitHub Pages. Phòng Internet dùng PeerJS Cloud trao đổi thông tin kết nối rồi gửi thao tác và trạng thái qua kênh dữ liệu WebRTC. Chủ phòng tính va chạm, điểm và thống kê cuối trận. Máy khách phản hồi đầu vào cục bộ trước, phát lại đầu vào chưa xác nhận khi nhận snapshot, dự đoán tối đa 16 bước vật lý. Độ trễ là thời gian khứ hồi ước tính.
 
-公网房依赖双方网络和公共信令服务。项目没有内置付费 TURN 中继，部分校园网、移动网络和公司网络可能无法直连。若两人在同一 Wi-Fi，可用局域网版。
+Phòng Internet phụ thuộc mạng hai bên và signaling công cộng. Không tích hợp TURN trả phí; một số mạng trường học, di động và doanh nghiệp không thể kết nối trực tiếp. Cùng Wi-Fi có thể dùng LAN.
 
-### 同一 Wi-Fi
+### Cùng mạng Wi-Fi
 
-电脑安装 Node.js 18 或更高版本。Windows 双击 `同一WiFi开房.cmd`，或在项目根目录执行 `npm run lan`。所有设备都打开启动窗口显示的同一个局域网地址，再用游戏内的六位房号配对。局域网模式使用电脑的 38178 端口，只在可信网络上开启。保持窗口运行，结束后按 Ctrl+C。局域网房和公网房互相独立。
+Cài Node.js 18 trở lên. Trên Windows mở `MoPhong-WiFi.cmd` hoặc chạy `npm run lan` ở thư mục gốc. Mọi thiết bị mở cùng địa chỉ LAN trong cửa sổ khởi động, ghép phòng bằng mã 6 chữ số. LAN dùng cổng 38178, chỉ mở trên mạng đáng tin cậy. Giữ cửa sổ chạy, Ctrl+C để dừng. Phòng LAN và Internet độc lập.
 
-## 九张球场与音乐
+## Chín sân bóng và âm nhạc
 
 | | | |
 | --- | --- | --- |
-| ![天台夜场](assets/c0.webp) 天台夜场 | ![海滨落日](assets/c1.webp) 海滨落日 | ![冠军主场](assets/c2.webp) 冠军主场 |
-| ![霓虹雨巷](assets/c3.webp) 霓虹雨巷 | ![高架街区](assets/c4.webp) 高架街区 | ![雪山极光](assets/c5.webp) 雪山极光 |
-| ![山城灯火](assets/c6.webp) 山城灯火 | ![月下樱桥](assets/c7.webp) 月下樱桥 | ![地球轨道](assets/c8.webp) 地球轨道 |
+| ![Sân thượng đêm](assets/c0.webp) Sân thượng đêm | ![Hoàng hôn ven biển](assets/c1.webp) Hoàng hôn ven biển | ![Sân nhà vô địch](assets/c2.webp) Sân nhà vô địch |
+| ![Phố mưa neon](assets/c3.webp) Phố mưa neon | ![Phố dưới cầu](assets/c4.webp) Phố dưới cầu | ![Cực quang núi tuyết](assets/c5.webp) Cực quang núi tuyết |
+| ![Phố núi lên đèn](assets/c6.webp) Phố núi lên đèn | ![Cầu hoa anh đào](assets/c7.webp) Cầu hoa anh đào | ![Quỹ đạo Trái Đất](assets/c8.webp) Quỹ đạo Trái Đất |
 
-球场各有自己的音乐、环境和得分特效。天台有探照灯和烟花，海边有海鸥和浪花，主场有追光和彩带。雨巷有霓虹闪电，高架下有列车灯光和涂鸦，雪山有极光和雪晶，山城有灯笼和江面烟火，樱桥有花瓣，轨道场有流星。启用系统的减少动态效果选项后会关闭场景动画并减少震屏和残影。
+Mỗi sân có nhạc, môi trường và hiệu ứng ghi điểm riêng: sân thượng đèn rọi/pháo hoa, ven biển chim/sóng, sân nhà đèn chiếu/ruy băng, phố mưa sét neon, dưới cầu ánh tàu/graffiti, núi tuyết cực quang/tinh thể tuyết, phố núi đèn lồng/pháo hoa trên sông, cầu anh đào cánh hoa và quỹ đạo sao băng. Bật giảm chuyển động của hệ thống sẽ tắt hoạt ảnh cảnh và giảm rung, dư ảnh.
 
-右上角的音符可选择随球场切换、指定一首、调整音乐与音效音量，或选一组本地歌曲。浏览器首次交互后才开始播放。支持 Web Audio 时，命中、扣篮和封盖会短暂压低伴奏。已选文件仅在本机当前页面播放，关闭页面后需要重选。
+Nốt nhạc góc phải cho phép chọn nhạc theo sân, bài cụ thể, âm lượng nhạc/âm thanh hoặc nhạc trên máy. Trình duyệt chỉ phát sau tương tác đầu. Web Audio hạ nhạc nền ngắn khi ném trúng, úp rổ hoặc chắn. Tệp đã chọn chỉ phát tại máy trong trang hiện tại; đóng trang phải chọn lại.
 
-十段内置音乐均由[编曲和合成脚本](tools/score.cjs)生成。三段采用经典旋律重新配器，包括 [NBA 圣诞三分广告使用的 Jingle Bells](https://www.nba.com/news/nba-unveils-jingle-hoops-regifted-campaign)、[球馆管风琴曲 Mexican Hat Dance](https://www.bostonglobe.com/sports/celtics/2019/09/25/years-ago-nba-was-whole-different-ballgame/ybFgOdUueS2FbmcQfptTzH/story.html) 和 [Hava Nagila](https://exhibition.nli.org.il/en/exhibition-items-en/hava-nagila)。另有六首按场地编写的音乐和一首仿[球馆防守应援](https://www.nba.com/news/slowly-but-surely-new-york-knicks-are-progressing-forward)的《全场防守》。游戏不附带 NBA 转播或商业专辑录音。
+Mười bản nhạc tạo bằng [script phối khí và tổng hợp](tools/score.cjs). Ba bản phối lại giai điệu cổ điển: [Jingle Bells trong quảng cáo 3 điểm Giáng sinh NBA](https://www.nba.com/news/nba-unveils-jingle-hoops-regifted-campaign), [Mexican Hat Dance trên organ sân bóng](https://www.bostonglobe.com/sports/celtics/2019/09/25/years-ago-nba-was-whole-different-ballgame/ybFgOdUueS2FbmcQfptTzH/story.html) và [Hava Nagila](https://exhibition.nli.org.il/en/exhibition-items-en/hava-nagila). Sáu bài viết theo sân và một bài Phòng thủ toàn sân lấy cảm hứng từ [cổ vũ phòng thủ tại nhà thi đấu](https://www.nba.com/news/slowly-but-surely-new-york-knicks-are-progressing-forward). Không kèm bản ghi phát sóng NBA hay album thương mại.
 
-赛场声音由程序合成和两份 CC0 录音混合。看台声取自 phillyfan972 的 [Fans at Basketball Game](https://freesound.org/people/phillyfan972/sounds/412160/)，急停鞋声取自 joedeshon 的 [basketball_crowd_noise_01](https://freesound.org/people/joedeshon/sounds/264291/)。仅截取欢呼与鞋声，经过滤波、音量调整和淡入淡出，合成 12.35 秒的 `assets/stands.mp3`。听不到采样时自动切换到合成音效。
+Âm sân là tổng hợp và trộn hai bản ghi CC0: [Fans at Basketball Game](https://freesound.org/people/phillyfan972/sounds/412160/) của phillyfan972 và [basketball_crowd_noise_01](https://freesound.org/people/joedeshon/sounds/264291/) của joedeshon. Cắt tiếng cổ vũ và giày, lọc, chỉnh âm lượng và fade để tạo `assets/stands.mp3` dài 12,35 giây. Nếu không phát được mẫu âm, tự chuyển sang âm tổng hợp.
 
-## 球员和招牌动作
+## Cầu thủ và tuyệt kỹ
 
-下表球员姓名链接到 NBA 球员资料。站姿按登记身高等比建模，体型结合登记体重和画面参考调整。球衣采用指定时期或所给训练装。能力值、臂展系数、技能、冷却、出手容错和电脑打法均为游戏设计值。两个觉醒形态沿用本人的身高和号码，并强化部分技能。詹姆斯戴黑色碳纤面具，科比戴透明面罩。
+Tên cầu thủ liên kết hồ sơ NBA. Tư thế đứng theo tỷ lệ chiều cao đăng ký; thể hình dựa trên cân nặng và hình ảnh tham chiếu. Áo theo giai đoạn chỉ định hoặc trang phục tập. Chỉ số, sải tay, kỹ năng, hồi chiêu, dung sai ném và lối chơi CPU là thông số thiết kế game. Hai mẫu thức tỉnh giữ chiều cao/số áo và tăng cường một số kỹ năng: James mặt nạ carbon đen, Kobe mặt nạ trong suốt.
 
-| 球员 | 身高 cm | 造型 | 天赋 | 进攻 | 防守 | 热手 |
+| Cầu thủ | Cao (cm) | Trang phục | Thiên phú | Tấn công | Phòng thủ | Nóng tay |
 | --- | ---: | --- | --- | --- | --- | --- |
-| [勒布朗·詹姆斯](https://www.nba.com/player/2544/lebron-james) | 206 | 热火 6 | 转换推进 | 坦克突破 | 追身钉板 | 君临禁区 |
-| [科比·布莱恩特](https://www.nba.com/player/977/kobe-bryant) | 198 | 湖人 24 | 中距离大师 | 曼巴后仰 | 曼巴切球 | 绝杀时刻 |
-| [克莱·汤普森](https://www.nba.com/player/202691/klay-thompson) | 196 | 勇士 11 | 接球就投 | 接球速射 | 扑防封投 | 佛光普照 |
-| [拉马库斯·阿尔德里奇](https://www.nba.com/player/200746/lamarcus-aldridge) | 211 | 马刺 12 | 高点出手 | 翻身直臂 | 铁壁护筐 | 高塔阵地 |
-| [保罗·乔治](https://www.nba.com/player/202331/paul-george) | 203 | 训练装 | 长臂干扰 | 交叉侧撤 | 长臂抄截 | 双向锋线 |
-| [谢伊·吉尔杰斯-亚历山大](https://www.nba.com/player/1628983/shai-gilgeous-alexander) | 198 | 雷霆 2 | 变速大师 | 蛇形抛投 | 探步掏球 | 雷霆变奏 |
-| [安东尼·戴维斯](https://www.nba.com/player/203076/anthony-davis) | 208 | 奇才 23 | 遮天长臂 | 反身空接 | 反手抓帽 | 遮天蔽日 |
-| [雷·阿伦](https://www.nba.com/player/951/ray-allen) | 196 | 凯尔特人 20 | 底角猎手 | 底角漂移 | 绕前切球 | 绝境三分 |
-| [保罗·皮尔斯](https://www.nba.com/player/1718/paul-pierce) | 201 | 凯尔特人 34 | 沉肩护球 | 虚晃后撤 | 强硬卡位 | 真理时刻 |
-| [凯文·加内特](https://www.nba.com/player/708/kevin-garnett) | 211 | 凯尔特人 5 | 篮板领主 | 双手重扣 | 狼王护框 | 禁区咆哮 |
-| [勒布朗·詹姆斯 · 碳纤黑面](https://www.nba.com/player/2544/lebron-james) | 206 | 热火 6 | 黑甲快攻 | 暗炎战斧 | 黑甲追帽 | 暗夜君临 |
-| [科比·布莱恩特 · 透明面罩](https://www.nba.com/player/977/kobe-bryant) | 198 | 湖人 24 | 面罩绝杀 | 幻影后仰 | 曼巴掠影 | 终场幻影 |
-| [迈克尔·乔丹](https://www.nba.com/player/893/michael-jordan) | 198 | 公牛 23 | 空中换手 | 飞人后仰 | 飞人截击 | 最后一舞 |
-| [斯蒂芬·库里](https://www.nba.com/player/201939/stephen-curry) | 188 | 勇士 30 | 超远射程 | 超远速投 | 绕侧掏球 | 日天时刻 |
-| [姚明](https://www.nba.com/player/2397/yao-ming) | 229 | 火箭 11 | 长城高点 | 巨人勾手 | 长城封网 | 东方巨塔 |
-| [沙奎尔·奥尼尔](https://www.nba.com/player/406/shaquille-oneal) | 216 | 湖人 34 | 低位吨位 | 鲨鱼背打 | 巨鲨压顶 | 禁区统治 |
-| [阿伦·艾弗森](https://www.nba.com/player/947/allen-iverson) | 183 | 76人 3 | 低身穿花 | 答案变向 | 闪电抄球 | 答案时刻 |
-| [特雷西·麦克格雷迪](https://www.nba.com/player/1503/tracy-mcgrady) | 203 | 火箭 1 | 追分手感 | 干拔跳投 | 长臂封投 | 麦迪时刻 |
-| [凯文·杜兰特](https://www.nba.com/player/201142/kevin-durant) | 211 | 雷霆 35 | 无解投点 | 大回环干拔 | 长臂遮投 | 死神降临 |
-| [詹姆斯·哈登](https://www.nba.com/player/201935/james-harden) | 193 | 火箭 13 | 后撤空间 | 双撤三分 | 低位切球 | 大胡子节奏 |
-| [埃尔文·约翰逊](https://www.nba.com/player/77142/magic-johnson) | 206 | 湖人 32 | 推进核心 | 魔术小勾手 | 预判抄截 | 魔术快攻 |
-| [拉里·伯德](https://www.nba.com/player/1449/larry-bird) | 206 | 凯尔特人 33 | 冷静投手 | 高举定点 | 读秒抢断 | 大鸟绝杀 |
-| [斯科蒂·皮蓬](https://www.nba.com/player/937/scottie-pippen) | 203 | 公牛 33 | 全场领防 | 长驱滑扣 | 长臂围截 | 全能尖兵 |
-| [丹尼斯·罗德曼](https://www.nba.com/player/23/dennis-rodman) | 201 | 马刺 10 | 连续起跳 | 二次强起 | 篮板嗅觉 | 篮板狂潮 |
-| [哈基姆·奥拉朱旺](https://www.nba.com/player/165/hakeem-olajuwon) | 213 | 火箭 34 | 梦幻中轴 | 梦幻脚步 | 大梦反手帽 | 梦幻禁区 |
-| [蒂姆·邓肯](https://www.nba.com/player/1495/tim-duncan) | 211 | 马刺 21 | 斜角打板 | 石佛打板 | 垂直护筐 | 不动如山 |
-| [德克·诺维茨基](https://www.nba.com/player/1717/dirk-nowitzki) | 213 | 独行侠 41 | 高炮台 | 金鸡独立 | 长身延阻 | 德国战车 |
-| [文斯·卡特](https://www.nba.com/player/1713/vince-carter) | 198 | 猛龙 15 | 起飞半径 | 转体风车 | 腾空封截 | 半人半神 |
-| [史蒂夫·纳什](https://www.nba.com/player/959/steve-nash) | 191 | 太阳 13 | 七秒快攻 | 跑动抛射 | 回身点球 | 太阳风暴 |
-| [德维恩·韦德](https://www.nba.com/player/2548/dwyane-wade) | 193 | 热火 3 | 后卫追帽 | 闪电迷踪步 | 闪电追帽 | 闪电时刻 |
-| [克里斯·保罗](https://www.nba.com/player/101108/chris-paul) | 183 | 快船 3 | 节奏大师 | 蛇形急停 | 小个封锁 | 球场指挥 |
-| [德里克·罗斯](https://www.nba.com/player/201565/derrick-rose) | 191 | 公牛 1 | 爆发第一步 | 风城拉杆 | 腾跃干扰 | 风城玫瑰 |
-| [拉塞尔·威斯布鲁克](https://www.nba.com/player/201566/russell-westbrook) | 193 | 雷霆 0 | 后场马达 | 雷霆重锤 | 弹簧封堵 | 全速推进 |
-| [林书豪](https://www.nba.com/player/202391/jeremy-lin) | 191 | 尼克斯 17 | 连中升温 | 林疯狂突袭 | 预判截球 | 麦迪逊之夜 |
-| [凯里·欧文](https://www.nba.com/player/202681/kyrie-irving) | 188 | 骑士 2 | 双手终结 | 蝴蝶穿花 | 探手拨球 | 德鲁时刻 |
-| [科怀·伦纳德](https://www.nba.com/player/202695/kawhi-leonard) | 201 | 猛龙 2 | 巨掌护球 | 底线急停 | 死亡缠绕 | 关键先生 |
-| [扬尼斯·阿德托昆博](https://www.nba.com/player/203507/giannis-antetokounmpo) | 211 | 雄鹿 34 | 大步流星 | 跨步隔扣 | 长臂追魂 | 希腊风暴 |
-| [尼古拉·约基奇](https://www.nba.com/player/203999/nikola-jokic) | 211 | 掘金 15 | 柔和手感 | 桑博尔舞步 | 预判卡板 | 约老师节奏 |
-| [卢卡·东契奇](https://www.nba.com/player/1629029/luka-doncic) | 203 | 独行侠 77 | 慢拍控球 | 后撤绝杀 | 预判切球 | 七七时刻 |
+| [LeBron James](https://www.nba.com/player/2544/lebron-james) | 206 | Miami Heat 6 | Chuyển trạng thái | Xe tăng đột phá | Chase-down block | Vua vùng cấm |
+| [Kobe Bryant](https://www.nba.com/player/977/kobe-bryant) | 198 | LA Lakers 24 | Bậc thầy tầm trung | Fadeaway Mamba | Mamba cắt bóng | Khoảnh khắc quyết định |
+| [Klay Thompson](https://www.nba.com/player/202691/klay-thompson) | 196 | Golden State Warriors 11 | Bắt bóng ném ngay | Ném nhanh | Áp sát chắn ném | Mưa ba điểm |
+| [LaMarcus Aldridge](https://www.nba.com/player/200746/lamarcus-aldridge) | 211 | San Antonio Spurs 12 | Điểm ném cao | Xoay người ném cao | Tường thép | Tháp phòng ngự |
+| [Paul George · #bd86ff](https://www.nba.com/player/202331/paul-george) | 203 | Trang phục tập | Sải tay gây nhiễu | Đổi tay lùi chéo | Cắt bóng sải dài | Tiền phong toàn diện |
+| [Shai Gilgeous-Alexander](https://www.nba.com/player/1628983/shai-gilgeous-alexander) | 198 | Oklahoma City Thunder 2 | Bậc thầy đổi tốc | Floater luồn lách | Thò tay cướp bóng | Nhịp sấm sét |
+| [Anthony Davis](https://www.nba.com/player/203076/anthony-davis) | 208 | Washington Wizards 23 | Sải tay vượt trội | Alley-oop ngược | Bắt bóng ngược tay | Che kín bầu trời |
+| [Ray Allen](https://www.nba.com/player/951/ray-allen) | 196 | Boston Celtics 20 | Thợ săn góc sân | Ném trôi góc sân | Cắt bóng vòng trước | Ba điểm cứu nguy |
+| [Paul Pierce](https://www.nba.com/player/1718/paul-pierce) | 201 | Boston Celtics 34 | Hạ vai giữ bóng | Giả ném lùi bước | Chiếm vị trí cứng rắn | Khoảnh khắc Sự thật |
+| [Kevin Garnett](https://www.nba.com/player/708/kevin-garnett) | 211 | Boston Celtics 5 | Vua rebound | Úp rổ hai tay | Sói đầu đàn chắn rổ | Tiếng gầm vùng cấm |
+| [LeBron James · Mặt nạ carbon đen](https://www.nba.com/player/2544/lebron-james) | 206 | Miami Heat 6 | Phản công hắc giáp | Tomahawk hắc viêm | Hắc giáp truy cản | Vua bóng đêm |
+| [Kobe Bryant · Mặt nạ trong suốt](https://www.nba.com/player/977/kobe-bryant) | 198 | LA Lakers 24 | Mặt nạ clutch | Fadeaway ảo ảnh | Mamba lướt bóng | Ảo ảnh cuối trận |
+| [Michael Jordan](https://www.nba.com/player/893/michael-jordan) | 198 | Chicago Bulls 23 | Đổi tay trên không | Fadeaway người bay | Người bay cắt bóng | Vũ điệu cuối |
+| [Stephen Curry](https://www.nba.com/player/201939/stephen-curry) | 188 | Golden State Warriors 30 | Tầm ném siêu xa | Ném nhanh siêu xa | Cướp bóng bên hông | Bùng nổ tầm xa |
+| [Yao Ming](https://www.nba.com/player/2397/yao-ming) | 229 | Houston Rockets 11 | Điểm ném Vạn Lý | Cú móc khổng lồ | Vạn Lý Trường Thành | Tháp phương Đông |
+| [Shaquille O’Neal](https://www.nba.com/player/406/shaquille-oneal) | 216 | LA Lakers 34 | Sức nặng low post | Cá mập đánh lưng | Cá mập áp đảo | Thống trị vùng cấm |
+| [Allen Iverson](https://www.nba.com/player/947/allen-iverson) | 183 | Philadelphia 76ers 3 | Crossover thấp | Crossover The Answer | Cướp bóng chớp nhoáng | Khoảnh khắc The Answer |
+| [Tracy McGrady](https://www.nba.com/player/1503/tracy-mcgrady) | 203 | Houston Rockets 1 | Cảm giác bám điểm | Pull-up jumper | Sải tay chắn ném | Khoảnh khắc T-Mac |
+| [Kevin Durant](https://www.nba.com/player/201142/kevin-durant) | 211 | Oklahoma City Thunder 35 | Điểm ném vô giải | Pull-up vòng tay | Sải tay gây nhiễu | Tử thần xuất hiện |
+| [James Harden](https://www.nba.com/player/201935/james-harden) | 193 | Houston Rockets 13 | Khoảng trống step-back | Step-back kép | Cắt bóng tầm thấp | Nhịp điệu Râu Thần |
+| [Earvin Johnson](https://www.nba.com/player/77142/magic-johnson) | 206 | LA Lakers 32 | Trung tâm phản công | Baby hook Magic | Đọc đường cắt bóng | Phản công Magic |
+| [Larry Bird](https://www.nba.com/player/1449/larry-bird) | 206 | Boston Celtics 33 | Xạ thủ điềm tĩnh | Ném đứng điểm cao | Cướp bóng đọc nhịp | Big Bird clutch |
+| [Scottie Pippen](https://www.nba.com/player/937/scottie-pippen) | 203 | Chicago Bulls 33 | Kèm toàn sân | Úp rổ lướt dài | Bao vây sải tay | Mũi nhọn toàn năng |
+| [Dennis Rodman](https://www.nba.com/player/23/dennis-rodman) | 201 | San Antonio Spurs 10 | Bật liên tiếp | Bật mạnh lần hai | Bản năng rebound | Cuồng phong rebound |
+| [Hakeem Olajuwon](https://www.nba.com/player/165/hakeem-olajuwon) | 213 | Houston Rockets 34 | Trục xoay mộng ảo | Dream Shake | Dream chắn ngược | Vùng cấm mộng ảo |
+| [Tim Duncan](https://www.nba.com/player/1495/tim-duncan) | 211 | San Antonio Spurs 21 | Ném bảng góc chéo | Cú ném bảng kinh điển | Chắn rổ thẳng đứng | Vững như núi |
+| [Dirk Nowitzki](https://www.nba.com/player/1717/dirk-nowitzki) | 213 | Dallas Mavericks 41 | Pháo đài tầm cao | Fadeaway một chân | Chắn ném sải dài | Cỗ xe Đức |
+| [Vince Carter](https://www.nba.com/player/1713/vince-carter) | 198 | Toronto Raptors 15 | Bán kính cất cánh | Cối xay gió xoay người | Chắn bóng trên không | Nửa người nửa thần |
+| [Steve Nash](https://www.nba.com/player/959/steve-nash) | 191 | Phoenix Suns 13 | Phản công 7 giây | Floater khi chạy | Chạm bóng xoay lại | Bão mặt trời |
+| [Dwyane Wade](https://www.nba.com/player/2548/dwyane-wade) | 193 | Miami Heat 3 | Hậu vệ truy cản | Eurostep tia chớp | Truy cản tia chớp | Khoảnh khắc Flash |
+| [Chris Paul](https://www.nba.com/player/101108/chris-paul) | 183 | LA Clippers 3 | Bậc thầy nhịp độ | Dừng nhanh luồn lách | Khóa bóng tầm thấp | Nhạc trưởng sân bóng |
+| [Derrick Rose](https://www.nba.com/player/201565/derrick-rose) | 191 | Chicago Bulls 1 | Bước đầu bùng nổ | Lên rổ né chắn | Bật cao gây nhiễu | Đóa hồng Chicago |
+| [Russell Westbrook](https://www.nba.com/player/201566/russell-westbrook) | 193 | Oklahoma City Thunder 0 | Động cơ tuyến sau | Búa sấm sét | Lò xo chắn bóng | Tốc lực tối đa |
+| [Jeremy Lin](https://www.nba.com/player/202391/jeremy-lin) | 191 | New York Knicks 17 | Nóng dần khi ném trúng | Linsanity đột kích | Đọc đường chặn bóng | Đêm Madison |
+| [Kyrie Irving](https://www.nba.com/player/202681/kyrie-irving) | 188 | Cleveland Cavaliers 2 | Dứt điểm hai tay | Bướm luồn lách | Chọc bóng | Khoảnh khắc Uncle Drew |
+| [Kawhi Leonard](https://www.nba.com/player/202695/kawhi-leonard) | 201 | Toronto Raptors 2 | Bàn tay khổng lồ | Dừng nhanh đường biên | Khóa tử thần | Người hùng clutch |
+| [Giannis Antetokounmpo](https://www.nba.com/player/203507/giannis-antetokounmpo) | 211 | Milwaukee Bucks 34 | Bước dài như sao băng | Bước dài úp qua người | Sải tay truy cản | Bão Hy Lạp |
+| [Nikola Jokic](https://www.nba.com/player/203999/nikola-jokic) | 211 | Denver Nuggets 15 | Cảm giác mềm mại | Sombor Shuffle | Đọc vị box-out | Nhịp điệu Joker |
+| [Luka Doncic](https://www.nba.com/player/1629029/luka-doncic) | 203 | Dallas Mavericks 77 | Kiểm soát nhịp chậm | Step-back quyết định | Đọc vị cắt bóng | Khoảnh khắc 77 |
 
-投篮方式参考了 [Basketball Stars 的一对一与投篮挑战](https://play.google.com/store/apps/details?id=com.miniclip.basketballstars)和 [NBA 2K 的动作衔接、干扰与篮板时机](https://newsroom.2k.com/news/nbar-2k26-debuts-new-gen-9-gameplay-improvements-including-an-all-new-dynamic-motion-engine-powered-by-proplay)。背身护球和转身的脚步参考 [Jr. NBA 的低位转身训练](https://jr.nba.com/basketball-practice-plans/starter/page/2/)。招牌动作结合球员特点，如[约基奇的桑博尔舞步](https://www.nba.com/watch/video/nikola-jokic-sombor-shuffle)和[邓肯的打板](https://www.nba.com/watch/video/gametime-tim-duncan-bank-shot-wins)。
+Cách ném tham khảo [Basketball Stars: 1v1 và thử thách ném](https://play.google.com/store/apps/details?id=com.miniclip.basketballstars) và [NBA 2K: chuỗi động tác, gây nhiễu, thời điểm rebound](https://newsroom.2k.com/news/nbar-2k26-debuts-new-gen-9-gameplay-improvements-including-an-all-new-dynamic-motion-engine-powered-by-proplay). Đánh lưng và xoay tham khảo [bài tập low post của Jr. NBA](https://jr.nba.com/basketball-practice-plans/starter/page/2/). Tuyệt kỹ dựa trên đặc điểm cầu thủ, như [Sombor Shuffle của Jokic](https://www.nba.com/watch/video/nikola-jokic-sombor-shuffle) và [ném bảng của Duncan](https://www.nba.com/watch/video/gametime-tim-duncan-bank-shot-wins).
 
-## 逐人对位速查
+## Tra cứu đối đầu từng cầu thủ
 
-表里按打法分组，方便开局前找人。电脑按 **I** 用招牌，球权变了就会换招。手机点右侧「招牌」。盯防要按住 **K**，看到对方真正起跳再用 **J** 盖帽。被晃过后先追到身侧，离得太远就留体力抢板。
+Chia theo lối chơi để dễ chọn trước trận. Trên PC dùng I kích hoạt tuyệt kỹ, trên điện thoại chạm Tuyệt kỹ bên phải. Tuyệt kỹ đổi theo quyền bóng. Giữ K để kèm, đợi đối thủ thật sự bật rồi J chắn. Nếu bị vượt, truy đến bên hông; quá xa thì chừa sức tranh rebound.
 
-### 外线和急停
+### Vòng ngoài và dừng nhanh
 
-| 球员 | 拿球怎么打 | 对位怎么防 |
+| Cầu thủ | Khi có bóng | Cách phòng thủ |
 | --- | --- | --- |
-| 库里 | 横向冲刺后松开方向，急停快投。站远时用超远速投 | 提前走出三分线，见他刹车就贴近，不等他举到头顶 |
-| 克莱·汤普森 | 刚拿到球就速射，错过机会则停稳双脚再投 | 换球权时直接跟上，压缩他接球后的第一步 |
-| 雷·阿伦 | 跑到画面上沿或下沿，向最近的底角漂移出手 | 先沿边线跟到同一深度，再冲过去干扰 |
-| 哈登 | 先压进线内再用双撤三分。也能朝远离篮筐的方向变向接普通投篮 | 第一步跟着走，第二步才加速贴防，别被胯下运球骗跳 |
-| 东契奇 | 在侧翼假突，斜向后撤，蓄力比哈登稍久 | 兼顾侧移和后撤方向，跟到新落脚点再起跳 |
-| 保罗·乔治 | 交叉运球斜撤到侧面。防守人追得太急就换向冲筐 | 先横移对准他的新位置，留半步防二次突破 |
-| 伯德 | 用站定高投，比分接近时耐心找空位 | 贴住投篮侧，逼他继续运球，减少定点出手机会 |
-| 麦克格雷迪 | 一停就能干拔，落后时尤其适合抢分 | 别等深蹲动作，站到他身前才能赶上出手 |
-| 杜兰特 | 切入中距离，再横跨一步高举出手 | 跟住横跨方向，先占位举手，再判断能不能封盖 |
-| 诺维茨基 | 在中远距离提膝后仰，给身后留出空间 | 提膝时靠近，在他后仰的位置干扰 |
+| Curry | Bứt tốc ngang, nhả hướng, dừng ném nhanh; xa rổ dùng tuyệt kỹ ném siêu xa | Bước ra ngoài vạch trước, áp sát khi dừng, không đợi nâng bóng qua đầu |
+| Klay | Ném ngay khi bắt bóng; lỡ cơ hội thì đứng vững rồi ném | Theo ngay khi đổi quyền bóng, hạn chế bước đầu |
+| Ray Allen | Chạy tới mép trên/dưới, ném trôi về góc gần nhất | Bám đường biên tới cùng độ sâu rồi lao vào gây nhiễu |
+| Harden | Ép vào trong vạch rồi Step-back kép; hoặc đổi hướng xa rổ rồi ném thường | Theo bước đầu, tăng tốc ở bước hai, tránh bị lừa bởi dẫn bóng qua chân |
+| Doncic | Giả đột phá ở cánh, lùi chéo, giữ ném lâu hơn Harden | Bám cả hướng ngang và lùi, đến điểm đặt chân mới rồi bật |
+| Paul George | Đổi tay lùi chéo; bị truy nhanh thì đổi hướng lao rổ | Dịch ngang theo vị trí mới, chừa nửa bước phòng đột phá tiếp |
+| Bird | Đứng vững ném cao, kiên nhẫn tìm khoảng trống khi điểm sát nhau | Kèm phía ném, buộc dẫn tiếp, giảm ném tại chỗ |
+| McGrady | Dừng là ném pull-up, hợp bám điểm khi thua | Không đợi khuỵu sâu; đứng trước mặt mới kịp chắn |
+| Durant | Cắt vào tầm trung, bước ngang nâng bóng cao | Theo hướng bước, chiếm vị trí giơ tay rồi quyết định bật |
+| Nowitzki | Ném trung/xa nâng gối ngả người, chừa khoảng trống sau | Áp sát khi nâng gối, gây nhiễu tại vị trí ngả |
 
-### 翻身和变速
+### Xoay ném và đổi tốc
 
-| 球员 | 拿球怎么打 | 对位怎么防 |
+| Cầu thủ | Khi có bóng | Cách phòng thủ |
 | --- | --- | --- |
-| 科比 | 侧翼背身逼近，接翻身跳投。防守贴得紧时用曼巴后仰 | 先防转身，看到肩膀转过来再向外跟一步 |
-| 科比·觉醒 | 横移接幻影后仰，关键球先找中距离 | 跟住本人脚下的标记，别跟着残影起跳 |
-| 乔丹 | 中距离用滞空后仰，靠近篮筐时同一招能滑翔扣篮 | 先看离筐距离，外侧扑投篮，近筐先守住路线 |
-| 皮尔斯 | 沉肩护球，假举后再后撤，等对方先跳 | 按住盯防跟过假动作，等第二次举球 |
-| 亚历山大 | 先慢后快变向，再用蛇形抛投 | 第一次变向先稳住，第二次变向再堵到正前方 |
-| 艾弗森 | 连续低位变向后收脚，接急停中投 | 预留横移空间，守住急停点，少伸手 |
-| 克里斯·保罗 | 贴近防守人，再绕回中距离急停 | 不要一路退到篮下，看到他绕回来就停下贴防 |
-| 纳什 | 利用前七秒推进，遇到护筐人用跑动抛射 | 尽早回到他和篮筐之间，逼他减速 |
-| 欧文 | 变向后从另一侧反手挑篮，外围可接侧步跳投 | 回到篮下中线，等他换手后再封出手侧 |
-| 林书豪 | 先用近筐打板建立连中，再拉出去急停 | 切断第一步突破，连中后也要防外线 |
-| 伦纳德 | 护住球斜移到底线，急停后仰 | 封底线，别把防守机会耗在连续抢断上 |
+| Kobe | Đánh lưng từ cánh, xoay bật ném; bị kèm sát dùng Fadeaway Mamba | Phòng xoay trước, vai xoay thì theo ra ngoài một bước |
+| Kobe · Thức tỉnh | Dịch ngang rồi Fadeaway ảo ảnh, tìm tầm trung ở lượt quyết định | Theo dấu dưới chân người thật, không bật theo dư ảnh |
+| Jordan | Fadeaway treo người tầm trung; gần rổ cùng kỹ năng chuyển úp lướt | Đọc khoảng cách: xa áp sát ném, gần chặn đường |
+| Pierce | Hạ vai giữ bóng, giả nâng rồi lùi, chờ đối thủ bật trước | Giữ Kèm qua giả động tác, đợi lần nâng thứ hai |
+| SGA | Đổi hướng chậm rồi nhanh, Floater luồn lách | Giữ vị trí lần đầu, chặn trực diện ở lần hai |
+| Iverson | Đổi hướng thấp liên tiếp, thu chân dừng ném tầm trung | Chừa khoảng ngang, giữ điểm dừng, ít thò tay |
+| Chris Paul | Áp sát người thủ rồi vòng về tầm trung dừng ném | Không lùi mãi xuống rổ; thấy vòng lại thì dừng áp sát |
+| Nash | Tiến trong 7 giây đầu, gặp chắn rổ thì floater khi chạy | Sớm về giữa đối thủ và rổ để buộc giảm tốc |
+| Irving | Đổi hướng, hất bóng ngược tay bên kia rổ; ngoài có thể ném bước ngang | Về trục giữa dưới rổ, đợi đổi tay rồi chắn phía thả bóng |
+| Lin | Ném bảng gần rổ tạo chuỗi trúng rồi ra ngoài dừng ném | Chặn bước đầu, vẫn phòng vòng ngoài khi đã trúng liên tiếp |
+| Leonard | Che bóng đi chéo về biên cuối sân rồi dừng ngả ném | Khóa đường biên, không lãng phí cơ hội cướp liên tục |
 
-### 快攻和冲筐
+### Phản công và lao rổ
 
-| 球员 | 拿球怎么打 | 对位怎么防 |
+| Cầu thủ | Khi có bóng | Cách phòng thủ |
 | --- | --- | --- |
-| 詹姆斯 | 换球权就提速。路线被挡时先变向，再坦克突破 | 提前站在正面按住盯防，失位后冲刺追到侧面起跳 |
-| 詹姆斯·觉醒 | 利用更长的加速期和更远的起跳点发动战斧 | 从禁区外就开始卡路线，别等他飞到篮下才追 |
-| 魔术师 | 摘板立即推进，靠近后侧晃接小勾手 | 优先回防，别随身体虚晃扑到一边 |
-| 皮蓬 | 抢断后沿侧翼冲刺，斜切接滑扣 | 先切掉侧翼往中路的斜线 |
-| 卡特 | 在还有一步距离时启动转体风车 | 提前顶住起跳点，等球绕到出手侧时封盖 |
-| 韦德 | 变向冲入禁区，长短步换手反扣 | 留体力追第二步，防篮筐另一侧的终结 |
-| 罗斯 | 用长距离变向起步，突入后空中拉杆 | 第一段加速先回追，等他换边再起跳 |
-| 威斯布鲁克 | 摘板冲出第一步，留体力给单臂重扣 | 抢不到板就先退防，正面站稳封路线 |
-| 字母哥 | 从侧面起步，跨过防守人再扣 | 卡住第二步的落脚方向，被过后从身侧追帽 |
+| James | Tăng tốc khi đổi quyền; bị chắn thì đổi hướng rồi Xe tăng đột phá | Đứng chính diện giữ Kèm, mất vị trí thì truy tới hông rồi bật |
+| James · Thức tỉnh | Tận dụng tăng tốc lâu và bật xa để úp tomahawk | Chặn đường từ ngoài vùng cấm, không đợi bay dưới rổ |
+| Magic | Rebound rồi tiến ngay, gần rổ giả sang bên và móc bóng | Ưu tiên về thủ, không lao theo hướng giả |
+| Pippen | Cướp bóng, bứt tốc cánh, cắt chéo úp lướt | Cắt đường chéo từ cánh vào giữa |
+| Carter | Còn một bước thì dùng Cối xay gió xoay người | Chặn điểm bật trước, đợi bóng về bên ra tay rồi chắn |
+| Wade | Đổi hướng vào vùng cấm, đổi tay úp ngược bằng bước dài ngắn | Chừa sức truy bước hai, phòng dứt điểm bên kia rổ |
+| Rose | Bước đổi hướng xa rồi lên rổ né chắn | Truy ngay đoạn tăng tốc đầu, đợi đổi bên rồi bật |
+| Westbrook | Rebound rồi lao bước đầu, chừa thể lực úp mạnh một tay | Không lấy được rebound thì về thủ, đứng chính diện chặn đường |
+| Giannis | Xuất phát từ bên, bước vượt người rồi úp | Chặn hướng đặt chân bước hai, bị vượt thì truy từ hông |
 
-### 低位和篮板
+### Low post và rebound
 
-| 球员 | 拿球怎么打 | 对位怎么防 |
+| Cầu thủ | Khi có bóng | Cách phòng thủ |
 | --- | --- | --- |
-| 姚明 | 低位站定，背打接高点勾手 | 在他进禁区前顶住，尽量让他离篮筐远一点再出手 |
-| 奥尼尔 | 背打推进，等对方重心偏移再转身强扣 | 尽早站稳，防转身时横移，别从背后掏球 |
-| 奥拉朱旺 | 背身接转身换边，或用梦幻脚步晃开再勾手 | 先稳住脚步，等最后一次换边再跳 |
-| 邓肯 | 从侧翼中距离找角度，接石佛打板 | 占住侧面投篮点，尽量逼他回到正中 |
-| 阿尔德里奇 | 背打后转肩，用高出手点投中距离 | 贴身封转肩的方向，少在远处提前跳 |
-| 戴维斯 | 挑球后绕到另一侧反扣，投失后再抢补扣 | 防他绕到篮筐另一边，落地后马上卡位 |
-| 加内特 | 抢到高空板后就地双手重扣 | 先按盯防卡位，再按篮板起跳，别让他连续摘板 |
-| 罗德曼 | 提前卡住篮下位置，用快速二次起跳补扣 | 投丢后也要卡住他，避免给第二次起跳留空间 |
-| 约基奇 | 近筐轻点抛投，侧翼反脚起跳接桑博尔舞步 | 守筐时留意侧移方向，别在第一步后仰时跳空 |
+| Yao Ming | Đứng vững low post, đánh lưng nối móc bóng điểm cao | Chặn trước khi vào vùng cấm, buộc ném xa rổ |
+| Shaq | Tì lưng tiến, đợi đối thủ lệch trọng tâm rồi xoay úp | Đứng vững sớm, dịch ngang phòng xoay, không cướp từ sau |
+| Olajuwon | Đánh lưng xoay đổi bên, hoặc Dream Shake rồi móc bóng | Giữ vững bước chân, đợi lần đổi bên cuối rồi bật |
+| Duncan | Tìm góc tầm trung từ cánh rồi ném bảng | Chiếm điểm ném bên hông, ép về giữa |
+| Aldridge | Đánh lưng xoay vai, ném tầm trung điểm cao | Áp sát khóa hướng xoay vai, hạn chế bật sớm từ xa |
+| Davis | Vòng sang bên kia rổ úp ngược, trượt thì tranh úp bồi | Phòng vòng sang bên kia rổ, box-out ngay khi tiếp đất |
+| Garnett | Rebound trên cao rồi úp mạnh hai tay tại chỗ | Giữ Kèm box-out rồi bật bắt rebound, tránh cho tranh liên tiếp |
+| Rodman | Box-out sớm dưới rổ, bật lần hai nhanh để úp bồi | Ném trượt vẫn box-out, không chừa khoảng cho lần bật hai |
+| Jokic | Chạm nhẹ floater gần rổ; ở cánh bật chân ngược Sombor Shuffle | Chú ý hướng dịch ngang, không bật hụt ngay bước ngả đầu |
 
-## 本地运行和测试
+## Chạy và kiểm thử cục bộ
 
-- `npm start` 在本机启动[静态预览](http://127.0.0.1:38177/rim-rush/)。`npm run pack` 生成可双击打开的 `dist/街球对决.html`，含美术、音乐和脚本。离线能玩单人模式，公网开房仍需网络。
-- 修改脚本、样式或资产后运行 `node tools/build-cache.cjs`，连同清单一起提交。Pages 从 `main` 根目录发布，保留 `.nojekyll`。支持 Service Worker 的 HTTPS 浏览器首次联网完成缓存后可离线重开。在选人页打开游戏设置可查看离线状态。首次网络较慢或开启省流量时，可以手动点「下载离线包」。下载期间会显示已校验的文件数。点进度可暂停，再点继续。中途关页或断网也会保留已经缓存的文件，重新打开后可以续传。设置显示「已可离线单人游玩」后再断网。更新会复用校验通过的文件。新版只在核心文件校验通过后接管离线缓存。邀请链接与新安装的桌面图标走 `start.html`，旧的 `play.html` 继续支持。进入大厅、从后台返回和进房时会通过 `version.json` 检查版本，已连接的房间和进行中的比赛不会被自动刷新。
-- 首次打开先加载头像缩略图、两张开场立绘和当前场地预览，公网联机模块在进入房间菜单时加载。首次慢速连接时优先用小图显示操作键。下载图片中断时最多自动重试三次，防止切换球员或场地后旧图覆盖当前选择。需要更新缩略图时，在装有 sharp 的 Node 环境执行 `node tools/previews.cjs`。
-- 需要重新生成音乐时安装含 libmp3lame 的 FFmpeg，执行 `node tools/score.cjs`。运行网页本身无需音频工具。
-- 浏览器测试需安装 Chrome 并执行 `npm ci`。测试依次运行，共用预览端口。WebKit 需要另行执行 `npx playwright install webkit`。
+Yêu cầu Node.js 18 trở lên và Git. Trên Windows PowerShell:
 
-| 命令 | 核验内容 |
+```powershell
+git clone -b gpt/vi-localization --single-branch https://github.com/kenthudoan/rim-rush.git RimRush-Vietnamese
+cd RimRush-Vietnamese
+npm ci
+npm start
+```
+
+Mở [http://127.0.0.1:38177/rim-rush/](http://127.0.0.1:38177/rim-rush/). Để cập nhật: dừng server, chạy `git pull --ff-only`, `npm ci` rồi `npm start`. Chạy `npm run pack` tạo `dist/Rim-Rush-VI.html` chứa hình ảnh, nhạc, font và script, mở trực tiếp để chơi đơn offline. Phòng Internet cần mạng.
+
+- Sau khi sửa script, CSS hoặc tài nguyên, chạy `node tools/build-cache.cjs` rồi commit cùng danh mục cache. Pages bản gốc xuất bản từ thư mục gốc main, giữ `.nojekyll`. Trình duyệt HTTPS có Service Worker có thể mở lại offline sau khi cache xong. Cài đặt hiển thị trạng thái, tải thủ công khi mạng chậm/tiết kiệm dữ liệu; tiến độ là số tệp đã xác minh, có thể tạm dừng/tiếp tục. Đóng trang hoặc mất mạng vẫn giữ tệp đã cache. Chỉ ngắt mạng sau khi hiện có thể chơi đơn offline. Cập nhật tái sử dụng tệp đã xác minh, chỉ tiếp quản cache sau khi lõi hợp lệ. Lời mời và biểu tượng cài mới dùng start.html, play.html cũ vẫn hỗ trợ. Vào sảnh, trở về từ nền và vào phòng kiểm tra version.json; phòng đã kết nối/trận đang chạy không tự tải lại.
+- Lần đầu tải thumbnail, hai ảnh mở đầu và sân xem trước; module online tải khi mở menu phòng. Mạng chậm ưu tiên ảnh nút nhỏ. Hình ảnh tải lỗi thử lại tối đa ba lần, tránh ảnh cũ ghi đè lựa chọn mới. Tạo lại thumbnail bằng `node tools/previews.cjs` trong môi trường Node có sharp.
+- Tạo lại nhạc: cài FFmpeg có libmp3lame rồi chạy `node tools/score.cjs`. Chạy web không cần công cụ âm thanh.
+- Kiểm thử trình duyệt: cài Chrome, `npm ci`, `npx playwright install chromium webkit`. Các test dùng chung cổng preview nên chạy tuần tự.
+- Font: giữ chữ chính và chữ số theo phong cách gốc; nhóm chữ phụ tiếng Việt dùng font có bảng mã đầy đủ. Font được đóng gói cục bộ, không phụ thuộc Google Fonts CDN.
+
+| Lệnh | Nội dung kiểm thử |
 | --- | --- |
-| `npm test` | 球场规则、身高比例、动作与技能、体力、背打、攻防平衡、定时出手、客机预测、局域网中继、缓存版本 |
-| `npm run test:drills` | 39 × 39 种对位下的四项专项练习，验证能用实际输入达成目标 |
-| `npm run test:startup` | 限速首屏、图片中断恢复、缩略图与高清切换、联机模块加载途中取消 |
-| `npm run test:upgrade` | 旧缓存、部分发布失败、更新重试、保留房号、手机与电脑 WebRTC 开赛 |
-| `npm run test:layout` | 编辑按键、边缘与刘海、旋转、双指操作、保存和恢复默认 |
-| `npm run test:touch` | 键盘、混合输入、横屏、旋转、安全区、多点触控、完整阵容、三分挑战与离线重载 |
-| `npm run test:show` | 78 段攻防演示、暂停与半速、转入练习、扣篮残影与画面恢复、配乐和本地歌单、每种热手和球场效果、减少动态效果 |
-| `npm run test:teams` | 六个浏览器的局域网擂台和十个浏览器的 WebRTC 擂台，验证轮换、观战、比分快照和重新组队 |
-| `npm run test:rooms` | 信令、时延与抖动、双端对局、再战、断线 |
-| `node tests/duel.cjs --lan --touch-host --both-touch` | 两个横屏触控端进行局域网对局 |
-| `node tests/duel.cjs` | 公共信令完整比赛。设置环境变量 `GAME_URL` 可测试已发布网址 |
-| `node tests/practice.cjs --webkit` | WebKit 投篮、练习、分辨率切换 |
+| `npm test` | Font, Việt hóa, luật sân, tỷ lệ chiều cao, động tác/kỹ năng, thể lực, đánh lưng, cân bằng, canh ném, dự đoán máy khách, LAN relay, phiên bản cache |
+| `npm run test:drills` | Bốn bài tập trên 39 × 39 cặp đối đầu bằng đầu vào thật |
+| `npm run test:startup` | Khởi động giới hạn tốc độ, phục hồi tải ảnh, thumbnail/HD, hủy tải module phòng |
+| `npm run test:upgrade` | Cache cũ, phát hành một phần, thử cập nhật, giữ mã phòng, điện thoại/PC WebRTC |
+| `npm run test:layout` | Chỉnh nút, mép/safe area, xoay, hai ngón, lưu/khôi phục; UI Việt hóa và font |
+| `npm run test:touch` | Bàn phím, đầu vào hỗn hợp, ngang/dọc, safe area, đa điểm, roster, thi 3 điểm và offline |
+| `npm run test:show` | 78 minh họa công/thủ, dừng/nửa tốc, luyện tập, dư ảnh, khôi phục render, nhạc và nhạc cục bộ, hiệu ứng nóng tay/sân, giảm chuyển động |
+| `npm run test:teams` | Sáu trình duyệt LAN và mười WebRTC: luân phiên, quan chiến, snapshot điểm, lập lại đội |
+| `npm run test:rooms` | Signaling, độ trễ/jitter, trận hai đầu, tái đấu, ngắt kết nối |
+| `node tests/duel.cjs --lan --touch-host --both-touch` | Hai máy cảm ứng ngang đấu LAN |
+| `node tests/duel.cjs` | Trận qua signaling công cộng; dùng GAME_URL để test trang đã phát hành |
+| `node tests/practice.cjs --webkit` | Ném, tập, chuyển độ phân giải trên WebKit |
 
-这是非官方篮球游戏，采用分层 2D 骨骼和动态篮球轨迹。仓库只包含游戏所用衍生美术，不含球员原始照片、截图或图鉴文件。随附第三方库及许可见 [PeerJS](vendor/peerjs.LICENSE)、[QR Code Generator](vendor/qrcode.LICENSE) 和 [ws](tools/ws/LICENSE)。
+Đây là game bóng rổ không chính thức, dùng bộ xương 2D nhiều lớp và quỹ đạo bóng động. Repo chỉ chứa art phái sinh dùng trong game, không chứa ảnh cầu thủ gốc, ảnh chụp màn hình hay tập ảnh tham khảo. Thư viện và giấy phép: [PeerJS](vendor/peerjs.LICENSE), [QR Code Generator](vendor/qrcode.LICENSE), [ws](tools/ws/LICENSE). Font theo SIL OFL: [Barlow](assets/Barlow-OFL.txt) và [Arimo](assets/Arimo-OFL.txt).
