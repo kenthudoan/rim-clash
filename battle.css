@@ -305,10 +305,6 @@ body.in-game{position:fixed;inset:0;overflow:hidden;touch-action:none}
 #tip.timed{background:#0a1125ed;color:#ffda6a;border-color:currentColor;font-size:max(12px,2.35dvmin)}
 #tip.perfect{color:#71ffbe}
 #signal{top:30%;bottom:auto;color:#ffe2a3;z-index:8}
-#training{position:absolute;right:var(--gutter);top:var(--safe-top);display:flex;gap:.52em;font-size:clamp(10px,2.7dvmin,18px);z-index:3}
-#training button{background:#18192ad4;border:1px solid #ffffff5b;padding:.64em .8em;border-radius:.5em}
-#training button:first-child{color:var(--gold)}
-#training.spar{top:calc(var(--safe-top) + 13.3dvmin)}
 #hud .soloPanel{color:#ffe991;font-size:1.04em;max-width:33%;text-align:right}
 .rackline{display:flex;gap:.32em;justify-content:flex-end;margin-top:.5em}
 .rackline i{display:block;aspect-ratio:1;width:1.13em;border-radius:50%;border:2px solid #fff6;background:#0d1022b3}
@@ -379,7 +375,6 @@ body.in-game{position:fixed;inset:0;overflow:hidden;touch-action:none}
 @media(max-height:365px),(max-width:365px){
  #hud{font-size:min(1.9dvmax,3.12dvmin)}
  #tip{font-size:10px}#pause{min-height:26px}
- #training{gap:3px}#training button{padding:6px}
  #sheet #feedback button{height:31px;font-size:12px}
 }
 @media(max-aspect-ratio:14/10) and (orientation:landscape),(min-aspect-ratio:10/14) and (orientation:portrait){
@@ -503,8 +498,6 @@ body.in-game{position:fixed;inset:0;overflow:hidden;touch-action:none}
 .fuel.low{--charge:#ffc27a}
 #game[data-mode=rack] .fuel{display:none}
 #delay{top:calc(var(--safe-top) + max(53px,4.7 * var(--score-size)))}
-#training{max-width:calc(100% - 2 * var(--gutter));flex-wrap:wrap;justify-content:flex-end}
-#training button{flex:0 0 auto;min-width:0;text-align:center;line-height:1.2}
 #talent{position:absolute;top:calc(var(--safe-top) + max(35px,3.44 * var(--score-size)));left:50%;transform:translateX(-50%);padding:.29em 1.11em .34em;white-space:nowrap;background:linear-gradient(92deg,#251b3acd,#2a263fef,#15112cbe);border-top:1px solid #fadb78b0;border-bottom:1px solid #efae2f60;clip-path:polygon(0 0,100% 0,94% 100%,6% 100%);font:900 clamp(10px,2.48dvmin,17px)/1.2 var(--font);color:#ffdf81;letter-spacing:.05em;text-shadow:0 1px 3px #150e1a;pointer-events:none}
 #game.not-ready #talent{display:none}
 #pad #post{--hue:#3ce6be;background:radial-gradient(ellipse at 28% 14%,#24bca4,#112837 75%)}
@@ -610,8 +603,6 @@ body.in-game{position:fixed;inset:0;overflow:hidden;touch-action:none}
 #pad #post i{background:radial-gradient(#194e64 20%,#058579 59%,#062742 73%);box-shadow:0 1px 0 #8fffed inset}
 #pad #post.active i{filter:brightness(1.25)}
 
-#lab{position:absolute;left:calc(100% + 6px);top:0;min-width:32px;width:clamp(32px,calc(3.04 * var(--score-size)),62px);height:100%;min-height:31px;font-size:max(10px,.74em);pointer-events:auto;z-index:4;color:#ffeeaf;background:linear-gradient(150deg,#543428ce,#231934f7);border-radius:7px;border:1px solid #ffdb8278}
-#lab{padding:2px 4px;white-space:normal;line-height:1.18}
 #game.lesson #lab,#tip.cleared{border-color:#6ef8d7;color:#83ffd9;background:#0e3234ed}
 #game.lesson #tip{max-width:36%}
 #modal:has(#lessonGrid){width:min(670px,89dvmax)}
@@ -627,16 +618,6 @@ body.in-game{position:fixed;inset:0;overflow:hidden;touch-action:none}
  #lessonGrid{gap:1.5dvmin}
  #lessonGrid button{padding:1.55dvmin 1.44dvmax}
  #game.lesson #tip{max-width:calc(100dvmax - 8.45 * var(--d) - 2 * var(--gutter))}
-}
-
-/* Leave space for the drills shortcut next to the scoreboard on 4:3 tablets. */
-/* Scale the translated control row with court width. At 1366px the
-   original 18px ceiling can consume the last gap next to the drills button. */
-#training{font-size:clamp(10px,min(2.7dvmin,1.10dvmax),18px)}
-#training button{min-height:clamp(27px,8dvmin,37px)}
-@media(max-aspect-ratio:14/10) and (orientation:landscape),(min-aspect-ratio:10/14) and (orientation:portrait){
- #training{gap:.33em}
- #training button{padding-inline:.56em}
 }
 
 /* The replay lives in the player card, separate from the live match HUD. */
@@ -1106,18 +1087,87 @@ body.in-game{position:fixed;inset:0;overflow:hidden;touch-action:none}
 
 /* Vietnamese compact controls: preserve the original dark panels, amber
    selection and angled CTAs. Fit the labels rather than wrap them. */
-#lab{
- width:max-content;min-width:clamp(44px,calc(3.04 * var(--score-size)),62px);
- padding:0 clamp(6px,1.25dvmin,11px);white-space:nowrap;
- font-size:clamp(10px,.74em,17px);line-height:1.2;
- box-shadow:inset 0 1px #fff1;
+/* Practice has a single layout owner. The court rotates in portrait, so
+   container inline size is the usable landscape width, not physical innerWidth.
+   Keep the original first row in solo; reserve a deliberate second row for
+   the opponent or a genuinely insufficient safe rectangle. No absolute
+   positioning, independent collision offsets or per-frame layout reads. */
+#game[data-mode=gym] #hud{container-type:inline-size;top:var(--safe-top)}
+@media(orientation:portrait){
+ #game[data-mode=gym] #hud{top:max(var(--safe-top),env(safe-area-inset-right))}
 }
-#training button{white-space:nowrap;line-height:1.18;padding-inline:.68em}
-/* The HUD measures its actual occupied rectangles in court coordinates. The
-   original first row remains the default, including after exiting sparring. */
-#game[data-mode=gym] #training{top:var(--practice-top,var(--safe-top))}
-#game[data-mode=gym] #lab.below{
- left:50%;top:calc(100% + 6px);height:clamp(24px,5.8dvmin,34px);min-height:0;transform:translateX(-50%)
+#practiceHud{
+ --hud-unit:clamp(9px,min(1.93cqi,3.09dvmin),23px);
+ --hud-gap:clamp(4px,.55cqi,8px);
+ --hud-control:clamp(28px,calc(3.04 * var(--hud-unit)),46px);
+ --hud-button-font:clamp(10px,min(1.36cqi,2.7dvmin),18px);
+ font-size:var(--hud-unit);width:100%;min-width:0;
+ display:grid;align-items:start;gap:var(--hud-gap);
+ grid-template-columns:minmax(var(--player-min,94px),1fr) max-content minmax(max-content,1fr);
+ grid-template-areas:"player clock actions";
+}
+#practiceHud.spar{
+ grid-template-columns:minmax(0,1fr) max-content minmax(0,1fr);
+ grid-template-areas:"player clock opponent" "actions actions actions";
+}
+#practiceHud.stacked:not(.spar){
+ grid-template-columns:minmax(0,1fr) max-content;
+ grid-template-areas:"player clock" "actions actions";
+}
+#practiceHud>.team{width:min(100%,19.25em);max-width:100%;min-width:0}
+#practiceHud>.team:not(.right){grid-area:player}
+#practiceHud>.team.right{grid-area:opponent;justify-self:end}
+#practiceHud .team>img{flex:none}
+#practiceHud .team>div{width:auto;flex:1;min-width:0;grid-template-columns:minmax(0,1fr)}
+#practiceHud .team small{overflow-wrap:normal}
+#practiceHud .fuel{min-width:0;gap:clamp(2px,.3em,6px)}
+#practiceHud .fuel em{min-width:0;flex:0 1 auto;white-space:normal}
+#practiceHud .fuel div{min-width:12px}
+#practiceHud .fuel b{flex:none}
+#practiceClock{
+ grid-area:clock;display:flex;align-items:stretch;gap:var(--hud-gap);
+ width:max-content;min-height:var(--hud-control)
+}
+#practiceClock #score{position:relative;left:auto;top:auto;transform:none;font-size:inherit;flex:none}
+#practiceClock #score strong{font-variant-numeric:tabular-nums}
+#practiceClock #pause,#practiceClock #lab{
+ position:relative;inset:auto;transform:none;flex:none;align-self:stretch;
+ height:auto;min-height:var(--hud-control);pointer-events:auto;white-space:nowrap
+}
+#practiceClock #pause{
+ width:clamp(26px,calc(2.8 * var(--hud-unit)),62px);min-width:26px;
+ font-size:clamp(12px,1.1em,18px)
+}
+#practiceClock #lab{
+ width:max-content;min-width:0;padding:0 clamp(4px,.55em,11px);
+ font-size:clamp(10px,.78em,17px);line-height:1.2;
+ color:#ffeeaf;background:linear-gradient(150deg,#543428ce,#231934f7);
+ border-radius:7px;border:1px solid #ffdb8278;box-shadow:inset 0 1px #fff1
+}
+#game.lesson #practiceClock #lab{border-color:#6ef8d7;color:#83ffd9;background:#0e3234ed}
+#practiceHud #training{
+ grid-area:actions;justify-self:end;display:flex;align-items:stretch;flex-wrap:nowrap;
+ width:max-content;gap:var(--hud-gap);font-size:var(--hud-button-font);z-index:3
+}
+#practiceHud #training button{
+ flex:none;min-width:0;min-height:var(--hud-control);pointer-events:auto;
+ padding:.3em clamp(4px,.55em,12px);white-space:nowrap;line-height:1.18;text-align:center;
+ background:#18192ad4;border:1px solid #ffffff5b;border-radius:.5em
+}
+#practiceHud #training button:first-child{color:var(--gold)}
+#practiceHud .hudShort{display:none}
+#practiceHud>#talent{
+ position:static;inset:auto;transform:none;grid-column:1/-1;justify-self:center;
+ max-width:min(80%,560px)
+}
+@container (max-width:660px){
+ #practiceClock #score strong{font-size:1.95em;min-width:1.5em}
+ #practiceClock #score>div{min-width:4.5em;padding:.1em .34em}
+ #practiceClock #shotclock{font-size:clamp(8px,.85em,12px)}
+ #practiceHud .team>img{width:2.7em;height:2.7em}
+ #practiceHud .who i{font-size:.7em}
+ #practiceHud .hudLong{display:none}
+ #practiceHud .hudShort{display:inline}
 }
 #modal:has(#feedback){width:min(580px,calc(100dvmax - 2 * var(--pad)))}
 #sheet:has(#feedback){
@@ -1165,7 +1215,4 @@ body.in-game{position:fixed;inset:0;overflow:hidden;touch-action:none}
  #sheet:has(#feedback)>h2{min-height:1.4em}
  #sheet:has(#feedback) .buttons button,#sheet #doneSettings{height:30px}
  #sheet:has(#doneSettings)>p{line-height:1.32}
-}
-@media(max-aspect-ratio:3/2) and (orientation:landscape),(min-aspect-ratio:2/3) and (orientation:portrait){
- #game[data-mode=gym] #score{font-size:min(var(--score-size),1.55dvmax)}
 }

@@ -36,6 +36,12 @@ const url=process.env.GAME_URL||pathToFileURL(path.resolve(__dirname,'../index.h
       if(Math.min(box.right,pause.right)-Math.max(box.left,pause.left)>1&&
          Math.min(box.bottom,pause.bottom)-Math.max(box.top,pause.top)>1)data.push('pause overlap')
      }
+     if(state.mode==='gym'&&!state.gym.partner&&!state.gym.lesson){
+      const hud=document.querySelector('#practiceHud'),clock=document.querySelector('#practiceClock').getBoundingClientRect();
+      const row=document.querySelector('#training').getBoundingClientRect();
+      const axis=matchMedia('(orientation:portrait)').matches?'right':'top';
+      if(hud.classList.contains('stacked')||Math.abs(clock[axis]-row[axis])>1)data.push('solo HUD not on one safe row')
+     }
     }
     if(modal.open&&modal.scrollHeight>modal.clientHeight+1)data.push('scroll '+(modal.scrollHeight-modal.clientHeight));
     return data

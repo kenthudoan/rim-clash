@@ -6,8 +6,8 @@ const url=process.env.GAME_URL||'http://127.0.0.1:38177/rim-rush/';
 (async()=>{
  const browser=await chromium.launch({headless:true});
  try{
- for(const [width,height] of [[1920,1080],[1366,768],[535,456],[602,477],[844,390],[390,844],[568,265],[480,320]]){
-  const pg=await browser.newPage({viewport:{width,height},isMobile:width<600,hasTouch:width<1000,serviceWorkers:'block'});
+ for(const [width,height] of [[1920,1080],[1366,768],[535,456],[602,477],[844,390],[390,844],[360,740],[412,915],[667,320],[568,265],[480,320]]){
+  const pg=await browser.newPage({viewport:{width,height},isMobile:width<1000,hasTouch:width<1000,serviceWorkers:'block'});
   const errors=[];pg.on('pageerror',e=>errors.push(e.message));
   await pg.goto(url);await pg.waitForFunction(()=>!document.getElementById('opening'));
   // Actual settings and practice controls, including short landscape.
@@ -51,20 +51,30 @@ const url=process.env.GAME_URL||'http://127.0.0.1:38177/rim-rush/';
     const rect=el=>el.getBoundingClientRect(),visible=el=>!el.hidden&&el.getClientRects().length;
     const overlap=(a,b)=>Math.min(a.right,b.right)-Math.max(a.left,b.left)>1&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1;
     const buttons=[...document.querySelectorAll('#training button')],boxes=buttons.map(rect);
-    const obstacles=[...document.querySelectorAll('#score,#pause,#lab,.team')].filter(visible);
+    const obstacles=[...document.querySelectorAll('#score,#pause,#lab,.team,#training button,#talent')].filter(visible);
     const issues=[];
-    for(const button of buttons)for(const el of obstacles)
-     if(overlap(rect(button),rect(el)))issues.push(button.id+' overlaps '+(el.id||el.className));
-    for(const el of obstacles.filter(e=>e.classList.contains('team')))
-     if(overlap(rect(el),rect(document.querySelector('#lab'))))issues.push('Bài tập overlaps '+el.className);
+    for(let i=0;i<obstacles.length;i++){
+     const a=obstacles[i],r=rect(a);
+     if(r.left<-.5||r.top<-.5||r.right>innerWidth+.5||r.bottom>innerHeight+.5)
+      issues.push((a.id||a.className)+' outside screen');
+     for(const b of obstacles.slice(i+1))
+      if(overlap(r,rect(b)))issues.push((a.id||a.className)+' overlaps '+(b.id||b.className))
+    }
     const portrait=matchMedia('(orientation:portrait)').matches;
     const top=r=>portrait?-r.right:r.top;
     if(boxes.some(b=>Math.abs(top(b)-top(boxes[0]))>1))issues.push('practice buttons split into multiple rows');
-    return {issues,row:top(rect(document.querySelector('#training'))),score:top(rect(document.querySelector('#score')))}
+    const hud=document.querySelector('#practiceHud'),clock=document.querySelector('#practiceClock');
+    return {issues,row:top(rect(document.querySelector('#training'))),score:top(rect(clock)),
+     spar:hud.classList.contains('spar'),stacked:hud.classList.contains('stacked'),available:hud.clientWidth,
+     partner:state.gym.partner,lesson:state.gym.lesson,full:document.querySelector('#partner').getAttribute('aria-label')}
    });
    assert.deepEqual(geometry.issues,[],width+'x'+height+' '+stage);
-   if(width>=1280&&width>height&&await pg.evaluate(()=>!state.gym.partner&&!state.gym.lesson))
-    assert.ok(Math.abs(geometry.row-geometry.score)<=1,width+'x'+height+' solo HUD should retain original first row: '+JSON.stringify(geometry));
+   assert.equal(geometry.spar,!!geometry.partner,width+'x'+height+' effective simulation partner');
+   if(!geometry.partner&&!geometry.lesson){
+    assert.equal(geometry.full,'Không đối tác');
+    assert.equal(geometry.stacked,false,width+'x'+height+' unnecessary fallback: '+JSON.stringify(geometry));
+    assert.ok(Math.abs(geometry.row-geometry.score)<=1,width+'x'+height+' solo HUD must share the first row: '+JSON.stringify(geometry))
+   }else assert.ok(geometry.row>geometry.score,width+'x'+height+' opponent row must precede the controls');
   };
   await practiceFit('practice HUD');
   assert.equal(await pg.locator('#lab').textContent(),'Bài tập');
@@ -83,6 +93,13 @@ const url=process.env.GAME_URL||'http://127.0.0.1:38177/rim-rush/';
   }
   await pg.evaluate(()=>train({spot:0,partner:0,lesson:0}));
   await practiceFit('return to solo');
+  if(width===844){
+   const before=await pg.locator('#nextSpot').elementHandle();
+   await pg.setViewportSize({width:390,height:844});await practiceFit('rotate to portrait');
+   await pg.setViewportSize({width,height});await practiceFit('rotate to landscape');
+   assert.ok(await before.evaluate(el=>el===document.querySelector('#nextSpot')),'orientation must preserve button identity');
+   await before.dispose()
+  }
   await pg.locator('#pause').click();
   await compact('practice pause','.drillbar button,#feedback button,#resume,#how,#quit');
   assert.equal(await pg.locator('[data-spot]').count(),6);

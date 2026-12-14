@@ -48,7 +48,7 @@ function train(opts){
  if(!playing||state.mode!=='gym')return;
  controls.reset();Object.assign(gymOptions,opts);Hoops.resetGym(state,gymOptions);
  previous=errors=null;
- HUD.practiceLabel();Renderer.clearFX();sound('tap')
+ HUD.practiceLabel(state);Renderer.clearFX();sound('tap')
 }
 function lessonMenu(){
  if(!playing||state.mode!=='gym'||linked||ended||modal.open)return;
