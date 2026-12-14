@@ -9,6 +9,9 @@ const url=process.env.GAME_URL||'http://127.0.0.1:38177/rim-rush/';
  for(const [width,height] of [[1920,1080],[1366,768],[535,456],[602,477],[844,390],[390,844],[360,740],[412,915],[667,320],[568,265],[480,320]]){
   const pg=await browser.newPage({viewport:{width,height},isMobile:width<1000,hasTouch:width<1000,serviceWorkers:'block'});
   const errors=[];pg.on('pageerror',e=>errors.push(e.message));
+  // Exercise the same rotated-court fallback as browsers without fullscreen.
+  // Chromium cannot resize a fullscreen window through Playwright.
+  await pg.addInitScript(()=>Object.defineProperty(document,'fullscreenEnabled',{value:false}));
   await pg.goto(url);await pg.waitForFunction(()=>!document.getElementById('opening'));
   // Actual settings and practice controls, including short landscape.
   const compact=async(stage,selector,dialog=true)=>{
