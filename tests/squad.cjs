@@ -9,10 +9,10 @@ async function run(){
  const all=fn=>Promise.all(pages.map(fn));
  try{
   if(!url&&peer){
-   server=require('./preview.cjs');url='http://127.0.0.1:38177/rim-rush/'
+   server=require('./preview.cjs');url='http://127.0.0.1:38177/rim-clash/'
   }else if(!url){
    server=require('../tools/lan.cjs').openLan('127.0.0.1',0);
-   await once(server,'listening');url='http://127.0.0.1:'+server.address().port+'/rim-rush/'
+   await once(server,'listening');url='http://127.0.0.1:'+server.address().port+'/rim-clash/'
   }
   if(peer&&!cloud){
    const {PeerServer}=require('peer');
@@ -32,7 +32,7 @@ async function run(){
    pg.pressKey=sel=>phone?pg.tap(sel):pg.click(sel);
    await pg.addInitScript(()=>{
     Object.defineProperty(document,'fullscreenEnabled',{value:false});
-    try{localStorage.setItem('rim-rush-settings',JSON.stringify({detail:'economy',muted:true}))}catch{}
+    try{localStorage.setItem('rim-clash-settings',JSON.stringify({detail:'economy',muted:true}))}catch{}
    });
    return pg
   };

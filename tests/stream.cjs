@@ -19,7 +19,7 @@ async function verify(){
    if(n<(fail[key]||0))return route.abort('connectionreset');
    return route.continue()
   });
-  await pg.goto('http://127.0.0.1:38177/rim-rush/');
+  await pg.goto('http://127.0.0.1:38177/rim-clash/');
   await pg.waitForFunction(()=>document.querySelectorAll('.pick').length===10);
   const ok=await pg.evaluate(async()=>{
    const failed=faceAt(9).ready;

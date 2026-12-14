@@ -1,7 +1,7 @@
 // Exercise all real shot styles in the game renderer. No state sent to the
 // renderer can affect the score. Also exercise reduced motion and quality changes.
 const assert=require('node:assert/strict'),{chromium}=require('playwright');
-const base=process.env.GAME_URL||'http://127.0.0.1:38177/rim-rush/';
+const base=process.env.GAME_URL||'http://127.0.0.1:38177/rim-clash/';
 const server=process.env.GAME_URL?null:require('./preview.cjs');
 (async()=>{
  const browser=await chromium.launch({channel:'chrome'});

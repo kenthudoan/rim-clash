@@ -40,7 +40,7 @@ function openLan(ip='127.0.0.1',port=38178){
   if(request.headers.host!==origin()||!['GET','HEAD'].includes(request.method)){
    response.writeHead(403);return response.end()
   }
-  let file=request.url.split('?')[0].replace(/^\/rim-rush\//,'/');
+  let file=request.url.split('?')[0].replace(/^\/rim-clash\//,'/');
   if(file==='/')file='/index.html';
   if(!/^\/(index\.html|play\.html|start\.html|version\.json|style\.css|battle\.css|src\/[a-z]+\.js|vendor\/(qrcode|peerjs.min)\.js|manifest\.webmanifest|assets\/[\w-]+\.(webp|svg|png|mp3|ttf))$/.test(file)){
    response.writeHead(404);return response.end()
@@ -145,10 +145,10 @@ if(require.main===module){
    else console.error('Khởi động thất bại',ip,err.code)
   });
   server.on('listening',()=>{
-   const addr='http://'+ip+':38178/rim-rush/';
+   const addr='http://'+ip+':38178/rim-clash/';
    const code=qr(0,'M');code.addData(addr);code.make();
    console.log('\n'+code.createASCII(1,2));
-   console.log('RIM RUSH   /   '+addr);
+   console.log('RIM CLASH   /   '+addr);
    console.log('Kết nối mọi thiết bị cùng Wi-Fi, quét cùng mã để vào. Giữ cửa sổ này mở; Ctrl+C để dừng.');
    // Only the Windows launcher requests an interactive local welcome screen.
    if(wifi&&process.platform==='win32'&&process.argv.includes('--show')){

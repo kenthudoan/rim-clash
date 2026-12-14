@@ -1,10 +1,12 @@
-# RIM RUSH · Bóng rổ đường phố
+# Rim Clash · Bóng rổ đường phố
 
-[Chơi Rim Rush Việt hóa](https://kenthudoan.github.io/rim-rush/start.html) · [Luôn hiện phím PC](https://kenthudoan.github.io/rim-rush/start.html?keys=1) · [Tập đánh lưng](https://kenthudoan.github.io/rim-rush/start.html?keys=1#backdown) · [Điều khiển](#điều-khiển-màn-hình-ngang) · [Tuyệt kỹ](#xem-tuyệt-kỹ-và-luyện-tập) · [Phòng đấu](#tạo-phòng-với-bạn-bè) · [Cầu thủ](#cầu-thủ-và-tuyệt-kỹ) · [Đối đầu](#tra-cứu-đối-đầu-từng-cầu-thủ)
+[Chơi Rim Clash](https://kenthudoan.github.io/rim-clash/start.html) · [Luôn hiện phím PC](https://kenthudoan.github.io/rim-clash/start.html?keys=1) · [Tập đánh lưng](https://kenthudoan.github.io/rim-clash/start.html?keys=1#backdown) · [Điều khiển](#điều-khiển-màn-hình-ngang) · [Tuyệt kỹ](#xem-tuyệt-kỹ-và-luyện-tập) · [Phòng đấu](#tạo-phòng-với-bạn-bè) · [Cầu thủ](#cầu-thủ-và-tuyệt-kỹ) · [Đối đầu](#tra-cứu-đối-đầu-từng-cầu-thủ)
 
 Bóng rổ 1v1 màn hình ngang, hỗ trợ đấu đội cùng bạn bè. Chọn LeBron James để đột phá từ cánh, Kobe Bryant để ném fadeaway tầm trung, hoặc Stephen Curry để ném 3 điểm siêu xa. Có 37 cầu thủ và 2 biến thể thức tỉnh (39 mẫu). Điện thoại và máy tính có thể thi đấu cùng phòng.
 
-> Bản Việt hóa được duy trì trên nhánh `main` của `kenthudoan/rim-rush`. Địa chỉ phát hành: [Rim Rush Việt hóa](https://kenthudoan.github.io/rim-rush/start.html). Chơi trên PC hoặc điện thoại qua cùng địa chỉ; tải bản mới trước khi tạo phòng. Mã nguồn và thiết kế nền tảng dựa trên dự án [Rim Rush của bstyyd](https://github.com/bstyyd/rim-rush); việc Việt hóa và phát triển tiếp không thay đổi quyền của tác giả gốc.
+> Rim Clash được phát triển và phát hành trên nhánh `main` của `kenthudoan/rim-clash`. Giao diện tiếng Việt, chơi trực tiếp trên PC và điện thoại; tải cùng phiên bản trước khi tạo phòng. Xem [ghi công và giấy phép](CREDITS.md).
+
+**Own the Court.** Bóng rổ đối kháng tốc độ cao với 39 lựa chọn cầu thủ, 9 sân đấu, luyện tập, thi 3 điểm, đấu đơn 1v1 và đấu đội 3v3 / 5v5 qua Internet hoặc LAN. Hỗ trợ chơi đơn offline sau khi tải tài nguyên.
 
 ## Ném bóng đầu tiên
 
@@ -69,11 +71,11 @@ Minh họa dùng vị trí và thời điểm đầu vào cố định, chạy t
 
 ## Tạo phòng với bạn bè
 
-Mở [trang cập nhật bản Việt hóa](https://kenthudoan.github.io/rim-rush/start.html) khi có mạng. Nếu trước đây đã cài game từ địa chỉ khác, hãy mở trang mới và thêm biểu tượng mới vào màn hình chính; bộ nhớ offline và cài đặt thuộc từng website. Tệp HTML tải về không tự cập nhật; dùng web hoặc đóng gói lại từ source mới. Cả hai thiết bị cần dùng cùng mã build Việt hóa.
+Mở [trang cập nhật Rim Clash](https://kenthudoan.github.io/rim-clash/start.html) khi có mạng. Nếu từng cài ứng dụng từ địa chỉ khác, hãy mở trang Rim Clash mới và thêm biểu tượng mới vào màn hình chính. Rim Clash dùng bộ nhớ offline, cấu hình và kỷ lục riêng; các thiết lập cũ không tự chuyển sang. Tệp HTML tải về không tự cập nhật; dùng web hoặc đóng gói lại từ source mới. Cả hai thiết bị cần dùng cùng mã build Rim Clash.
 
 ### Đấu bạn bè 1v1
 
-1. Cả hai mở [cùng bản Việt hóa](https://kenthudoan.github.io/rim-rush/start.html). Kiểm tra phiên bản cạnh tiêu đề. Chủ phòng chọn Đấu bạn bè → Tạo phòng, gửi mã 6 chữ số, liên kết hoặc QR.
+1. Cả hai mở [cùng bản Rim Clash](https://kenthudoan.github.io/rim-clash/start.html). Kiểm tra phiên bản cạnh tiêu đề. Chủ phòng chọn Đấu bạn bè → Tạo phòng, gửi mã 6 chữ số, liên kết hoặc QR.
 2. Bạn nhập mã hoặc mở lời mời. Chủ phòng chọn sân, mỗi bên chọn một cầu thủ, cho phép dùng cùng cầu thủ. Cả hai Sẵn sàng để bắt đầu.
 3. Ở kết quả, chọn Về phòng để đổi cầu thủ, giữ số trận thắng và luân phiên bên tấn công trước. Giữ trang ở tiền cảnh. Ngắt kết nối hoặc rời phòng thì cần tạo lại phòng.
 
@@ -86,15 +88,15 @@ Mở [trang cập nhật bản Việt hóa](https://kenthudoan.github.io/rim-rus
 
 ### Đồng bộ điện thoại và máy tính
 
-Mọi thiết bị dùng cùng mã gameplay. Vào phòng so sánh mã build; trước trận xác nhận đội hình, sân, luật và seed ngẫu nhiên. Nếu khác phiên bản, cùng mở [trang cập nhật bản Việt hóa](https://kenthudoan.github.io/rim-rush/start.html) hoặc cập nhật cùng source Việt hóa; tệp offline cũng phải cùng build.
+Mọi thiết bị dùng cùng mã gameplay. Vào phòng so sánh mã build; trước trận xác nhận đội hình, sân, luật và seed ngẫu nhiên. Nếu khác phiên bản, cùng mở [trang cập nhật Rim Clash](https://kenthudoan.github.io/rim-clash/start.html) hoặc cập nhật cùng source Rim Clash; tệp offline cũng phải cùng build.
 
-Bản Việt hóa phát hành trên GitHub Pages của kenthudoan. Phòng Internet dùng mã định danh riêng của bản Việt hóa trên PeerJS Cloud để trao đổi thông tin kết nối, không ghép phòng với bản gốc rồi gửi thao tác và trạng thái qua kênh dữ liệu WebRTC. Chủ phòng tính va chạm, điểm và thống kê cuối trận. Máy khách phản hồi đầu vào cục bộ trước, phát lại đầu vào chưa xác nhận khi nhận snapshot, dự đoán tối đa 16 bước vật lý. Độ trễ là thời gian khứ hồi ước tính.
+Rim Clash phát hành trên GitHub Pages của kenthudoan. Phòng Internet dùng mã định danh riêng của Rim Clash trên PeerJS Cloud để trao đổi thông tin kết nối rồi gửi thao tác và trạng thái qua kênh dữ liệu WebRTC. Chủ phòng tính va chạm, điểm và thống kê cuối trận. Máy khách phản hồi đầu vào cục bộ trước, phát lại đầu vào chưa xác nhận khi nhận snapshot, dự đoán tối đa 16 bước vật lý. Độ trễ là thời gian khứ hồi ước tính.
 
 Phòng Internet phụ thuộc mạng hai bên và signaling công cộng. Không tích hợp TURN trả phí; một số mạng trường học, di động và doanh nghiệp không thể kết nối trực tiếp. Cùng Wi-Fi có thể dùng LAN.
 
 ### Cùng mạng Wi-Fi
 
-Cài Node.js 18 trở lên. Trên Windows mở `MoPhong-WiFi.cmd` hoặc chạy `npm run lan` ở thư mục gốc. Mọi thiết bị mở cùng địa chỉ LAN trong cửa sổ khởi động, ghép phòng bằng mã 6 chữ số. LAN dùng cổng 38178, chỉ mở trên mạng đáng tin cậy. Giữ cửa sổ chạy, Ctrl+C để dừng. Phòng LAN và Internet độc lập.
+Cài Node.js 18 trở lên. Trên Windows mở `RimClash-WiFi.cmd` hoặc chạy `npm run lan` ở thư mục gốc. Mọi thiết bị mở cùng địa chỉ LAN trong cửa sổ khởi động, ghép phòng bằng mã 6 chữ số. LAN dùng cổng 38178, chỉ mở trên mạng đáng tin cậy. Giữ cửa sổ chạy, Ctrl+C để dừng. Phòng LAN và Internet độc lập.
 
 ## Chín sân bóng và âm nhạc
 
@@ -228,15 +230,15 @@ Chia theo lối chơi để dễ chọn trước trận. Trên PC dùng I kích 
 Yêu cầu Node.js 18 trở lên và Git. Trên Windows PowerShell:
 
 ```powershell
-git clone -b main --single-branch https://github.com/kenthudoan/rim-rush.git RimRush-Vietnamese
-cd RimRush-Vietnamese
+git clone -b main --single-branch https://github.com/kenthudoan/rim-clash.git RimClash
+cd RimClash
 npm ci
 npm start
 ```
 
-Mở [http://127.0.0.1:38177/rim-rush/](http://127.0.0.1:38177/rim-rush/). Để cập nhật: dừng server, chạy `git pull --ff-only`, `npm ci` rồi `npm start`. Chạy `npm run pack` tạo `dist/Rim-Rush-VI.html` chứa hình ảnh, nhạc, font và script, mở trực tiếp để chơi đơn offline. Phòng Internet cần mạng.
+Mở [http://127.0.0.1:38177/rim-clash/](http://127.0.0.1:38177/rim-clash/). Để cập nhật: dừng server, chạy `git pull --ff-only`, `npm ci` rồi `npm start`. Chạy `npm run pack` tạo `dist/Rim-Clash.html` chứa hình ảnh, nhạc, font và script, mở trực tiếp để chơi đơn offline. Phòng Internet cần mạng.
 
-- Sau khi sửa script, CSS hoặc tài nguyên, chạy `node tools/build-cache.cjs` rồi commit cùng danh mục cache. GitHub Pages của bản Việt hóa dùng Settings → Pages → Deploy from a branch → `main` → `/(root)`; giữ `.nojekyll`. Các commit trên `main` là nguồn phát hành. Trình duyệt HTTPS có Service Worker có thể mở lại offline sau khi cache xong. Cài đặt hiển thị trạng thái, tải thủ công khi mạng chậm/tiết kiệm dữ liệu; tiến độ là số tệp đã xác minh, có thể tạm dừng/tiếp tục. Đóng trang hoặc mất mạng vẫn giữ tệp đã cache. Chỉ ngắt mạng sau khi hiện có thể chơi đơn offline. Cập nhật tái sử dụng tệp đã xác minh, chỉ tiếp quản cache sau khi lõi hợp lệ. Lời mời và biểu tượng cài mới dùng start.html, play.html cũ vẫn hỗ trợ. Vào sảnh, trở về từ nền và vào phòng kiểm tra version.json; phòng đã kết nối/trận đang chạy không tự tải lại.
+- Sau khi sửa script, CSS hoặc tài nguyên, chạy `node tools/build-cache.cjs` rồi commit cùng danh mục cache. GitHub Pages của Rim Clash dùng Settings → Pages → Deploy from a branch → `main` → `/(root)`; giữ `.nojekyll`. Các commit trên `main` là nguồn phát hành. Trình duyệt HTTPS có Service Worker có thể mở lại offline sau khi cache xong. Cài đặt hiển thị trạng thái, tải thủ công khi mạng chậm/tiết kiệm dữ liệu; tiến độ là số tệp đã xác minh, có thể tạm dừng/tiếp tục. Đóng trang hoặc mất mạng vẫn giữ tệp đã cache. Chỉ ngắt mạng sau khi hiện có thể chơi đơn offline. Cập nhật tái sử dụng tệp đã xác minh, chỉ tiếp quản cache sau khi lõi hợp lệ. Lời mời và biểu tượng cài mới dùng start.html, play.html cũ vẫn hỗ trợ. Vào sảnh, trở về từ nền và vào phòng kiểm tra version.json; phòng đã kết nối/trận đang chạy không tự tải lại.
 - Lần đầu tải thumbnail, hai ảnh mở đầu và sân xem trước; module online tải khi mở menu phòng. Mạng chậm ưu tiên ảnh nút nhỏ. Hình ảnh tải lỗi thử lại tối đa ba lần, tránh ảnh cũ ghi đè lựa chọn mới. Tạo lại thumbnail bằng `node tools/previews.cjs` trong môi trường Node có sharp.
 - Tạo lại nhạc: cài FFmpeg có libmp3lame rồi chạy `node tools/score.cjs`. Chạy web không cần công cụ âm thanh.
 - Kiểm thử trình duyệt: cài Chrome, `npm ci`, `npx playwright install chromium webkit`. Các test dùng chung cổng preview nên chạy tuần tự.

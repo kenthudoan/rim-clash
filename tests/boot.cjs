@@ -5,7 +5,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
 const http=require('node:http'),path=require('node:path'),fs=require('node:fs'),zlib=require('node:zlib');
 const mime={'.json':'application/json','.css':'text/css','.svg':'image/svg+xml','.ttf':'font/ttf','.mp3':'audio/mpeg','.webp':'image/webp','.png':'image/png','.js':'text/javascript','.html':'text/html; charset=utf-8','.webmanifest':'application/manifest+json'};
 const server=http.createServer((req,res)=>{
- const f=req.url.split('?')[0].replace(/^\/rim-rush\//,'')||'index.html';
+ const f=req.url.split('?')[0].replace(/^\/rim-clash\//,'')||'index.html';
  if(!/^(?:[\w-]+\.(?:webmanifest|js|html|css|json)|(?:assets|vendor|src)\/[\w.-]+)$/.test(f)){res.writeHead(404);return res.end()}
  fs.readFile(path.join(__dirname,'..',f),(err,data)=>{
   if(err){res.writeHead(404);return res.end()}
@@ -16,7 +16,7 @@ const server=http.createServer((req,res)=>{
 });
 async function verify(){
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
- const url=process.env.GAME_URL||'http://127.0.0.1:'+server.address().port+'/rim-rush/';
+ const url=process.env.GAME_URL||'http://127.0.0.1:'+server.address().port+'/rim-clash/';
  const browser=await chromium.launch({channel:'chrome'});
  const errors=[];
  try{

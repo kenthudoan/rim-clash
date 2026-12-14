@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 64">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 64" role="img" aria-label="Rim Clash">
+<title>Rim Clash</title>
 <defs><linearGradient id="a" x2=".35" y2="1"><stop stop-color="#fff56e"/><stop offset=".5" stop-color="#ffb010"/><stop offset="1" stop-color="#ff5614"/></linearGradient></defs>
 <path fill="url(#a)" d="M1 8l50 5-14-9 26 5C97 16 90 61 58 61L8 55l22-4L4 37l24 3L1 22l37 6Z"/>
 <circle cx="58" cy="35" r="26" fill="url(#a)" stroke="#10101a" stroke-width="4"/>

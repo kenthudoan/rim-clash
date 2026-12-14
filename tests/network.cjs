@@ -7,7 +7,7 @@ async function run(){
  const browser=await chromium.launch({channel:'chrome'});
  const pages=[],errors=[];
  try{
-  const url='http://127.0.0.1:'+server.address().port+'/rim-rush/';
+  const url='http://127.0.0.1:'+server.address().port+'/rim-clash/';
   for(let i=0;i<2;i++){
    const pg=await browser.newPage({isMobile:true,hasTouch:true,viewport:i?{width:390,height:844}:{width:844,height:390}});
    pages.push(pg);pg.on('pageerror',e=>errors.push(e.message));pg.setDefaultTimeout(30000);

@@ -1,7 +1,7 @@
 {
-  "name": "rim-rush",
+  "name": "rim-clash",
   "version": "3.0.4",
-  "description": "RIM RUSH — Bóng rổ đường phố 1v1, thi 3 điểm và đấu đội 3v3 / 5v5 đa thiết bị.",
+  "description": "Rim Clash — Bóng rổ đường phố 1v1, thi 3 điểm và đấu đội 3v3 / 5v5 đa thiết bị.",
   "private": true,
   "engines": {
     "node": ">=18"

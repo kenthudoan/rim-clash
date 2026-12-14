@@ -2,7 +2,7 @@
 // real rendering path and the offscreen layers on both phone pixel densities.
 'use strict';
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
-const url=process.env.GAME_URL||'http://127.0.0.1:38177/rim-rush/';
+const url=process.env.GAME_URL||'http://127.0.0.1:38177/rim-clash/';
 const server=process.env.GAME_URL?null:require('./preview.cjs');
 async function verify(){
  const browser=await chromium.launch({channel:'chrome'});

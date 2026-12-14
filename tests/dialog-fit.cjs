@@ -2,7 +2,7 @@
 // Regression for the actual Vietnamese rules popup and real replay end state.
 const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs');
 const server=process.env.GAME_URL?null:require('./preview.cjs');
-const url=process.env.GAME_URL||'http://127.0.0.1:38177/rim-rush/';
+const url=process.env.GAME_URL||'http://127.0.0.1:38177/rim-clash/';
 (async()=>{
  const browser=await chromium.launch({headless:true});
  try{

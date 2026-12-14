@@ -1,7 +1,7 @@
 {
- "name":"RIM RUSH",
- "short_name":"RIM RUSH",
- "description":"Bóng rổ 1v1 màn hình ngang, thi 3 điểm, luyện tập và phòng bạn bè.",
+ "name":"Rim Clash",
+ "short_name":"Rim Clash",
+ "description":"Bóng rổ đường phố đa thiết bị, luyện tập, thi 3 điểm, đấu 1v1 và đấu đội 3v3 / 5v5.",
  "lang":"vi",
  "start_url":"./start.html",
  "scope":"./",

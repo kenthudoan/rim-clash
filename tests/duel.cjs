@@ -2,7 +2,7 @@
 // GAME_URL for Pages, --lan for a local relay or SECOND_BROWSER=webkit.
 const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict');
 const lan=process.argv.includes('--lan'),touchHost=process.argv.includes('--touch-host');
-const url=process.env.GAME_URL||'http://127.0.0.1:'+(lan?'38178':'38177')+'/rim-rush/';
+const url=process.env.GAME_URL||'http://127.0.0.1:'+(lan?'38178':'38177')+'/rim-clash/';
 const local=process.env.GAME_URL?null:lan?require('../tools/lan.cjs').openLan():require('./preview.cjs');
 const sleep=n=>new Promise(resolve=>setTimeout(resolve,n));
 const targets=[touchHost,!touchHost||process.argv.includes('--both-touch')];

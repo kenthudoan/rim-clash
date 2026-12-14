@@ -29,7 +29,7 @@ async function verify(){
    };
    pg.on('pageerror',e=>{errors.push(e.message);console.error(e.message)});
    await pg.addInitScript(()=>Object.defineProperty(document,'fullscreenEnabled',{value:false}));
-   await pg.goto(process.env.GAME_URL||'http://127.0.0.1:38177/rim-rush/');
+   await pg.goto(process.env.GAME_URL||'http://127.0.0.1:38177/rim-clash/');
    const fits=async()=>pg.evaluate(()=>{
     const modal=document.querySelector('#modal');
     return modal.scrollWidth<=modal.clientWidth+1&&modal.scrollHeight<=modal.clientHeight+1&&

@@ -54,5 +54,5 @@ test('README has localized names and all 39 roster entries',()=>{
  const md=fs.readFileSync(path.join(root,'README.md'),'utf8');
  assert.doesNotMatch(md,/\p{Script=Han}/u);
  assert.equal((md.match(/https:\/\/www\.nba\.com\/player\//g)||[]).length,39);
- assert.match(md,/MoPhong-WiFi\.cmd/);
+ assert.match(md,/RimClash-WiFi\.cmd/);
 });

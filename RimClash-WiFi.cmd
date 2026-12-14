@@ -1,4 +1,5 @@
 @echo off
+title Rim Clash - Phong WiFi
 chcp 65001 >nul
 cd /d "%~dp0"
 where node.exe >nul 2>nul

@@ -1,5 +1,5 @@
 const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict'),path=require('node:path');
-const url=process.env.GAME_URL||'http://127.0.0.1:38177/rim-rush/';
+const url=process.env.GAME_URL||'http://127.0.0.1:38177/rim-clash/';
 const server=process.env.GAME_URL?null:require('./preview.cjs');
 async function run(){
  const other=process.argv.includes('--webkit');
@@ -66,7 +66,7 @@ async function run(){
   assert.equal((await wait(-2)).name,'music1');
   await pg.tap('#songNext');assert.equal((await wait(-2)).name,'music2');
   assert.ok(requests.slice(start).every(([method,u])=>method==='GET'&&(u.startsWith('blob:')||!u.includes('music'))));
-  const settings=await pg.evaluate(()=>localStorage.getItem('rim-rush-settings'));
+  const settings=await pg.evaluate(()=>localStorage.getItem('rim-clash-settings'));
   assert.ok(!settings||!settings.includes('music2'));
   await pg.tap('#discard');await wait(0);assert.equal((await info()).count,0);
   await pg.tap('.x');

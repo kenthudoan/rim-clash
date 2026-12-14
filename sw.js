@@ -1,9 +1,9 @@
 'use strict';
-const BUILD='3.0.4-b10fdb9b051a';
+const BUILD='3.0.4-4cec3c1d5bd2';
 importScripts('./bundle-version.js?rr='+BUILD);
 if(BUNDLE_BUILD!==BUILD)throw Error('Waiting for matching Pages deployment');
 const root=self.registration.scope;
-const prefix='rim-rush:'+root+':';
+const prefix='rim-clash:'+root+':';
 const store=prefix+RELEASE;
 const urls=FILES.map(name=>new URL(name,root).href);
 const allowed=new Set(urls);

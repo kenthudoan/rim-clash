@@ -1,6 +1,6 @@
 // Desktop, touch laptop, two-thumb landscape and rotated-phone fallback.
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
-const base=process.env.GAME_URL||'http://127.0.0.1:38177/rim-rush/';
+const base=process.env.GAME_URL||'http://127.0.0.1:38177/rim-clash/';
 const server=process.env.GAME_URL?null:require('./preview.cjs');
 const phoneUA='Mozilla/5.0 (Linux; Android 14; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Mobile Safari/537.36';
 async function checkKeys(pg,shown){

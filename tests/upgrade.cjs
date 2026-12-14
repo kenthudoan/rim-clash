@@ -13,7 +13,7 @@ const vintage={
  'index.html':`<title>2.x</title><script>navigator.serviceWorker.register('sw.js')</script>`,
  'play.html':'<title>2.x</title>',
  'sw.js':`
- const root=self.registration.scope, key='rim-rush:'+root+':old';
+ const root=self.registration.scope, key='rim-clash:'+root+':old';
  oninstall=e=>e.waitUntil(caches.open(key).then(c=>c.addAll(['index.html','play.html'])));
  onactivate=e=>e.waitUntil(clients.claim());
  onfetch=e=>{
@@ -25,7 +25,7 @@ const vintage={
 let live=false,broken=false,retries=0;
 const server=http.createServer((req,res)=>{
  const url=new URL(req.url,'http://localhost');
- const name=url.pathname.replace(/^\/rim-rush\//,'')||'index.html';
+ const name=url.pathname.replace(/^\/rim-clash\//,'')||'index.html';
  const fail=()=>{res.writeHead(404);res.end()};
  if(!/^(?:(?:assets|vendor|src)\/)?[\w-]+(?:\.min)?\.\w+$/.test(name))return fail();
  function send(bytes){
@@ -41,7 +41,7 @@ const server=http.createServer((req,res)=>{
 });
 async function run(){
  server.listen(0,'127.0.0.1');await once(server,'listening');
- const base='http://127.0.0.1:'+server.address().port+'/rim-rush/';
+ const base='http://127.0.0.1:'+server.address().port+'/rim-clash/';
  const signal=await new Promise(resolve=>PeerServer({host:'127.0.0.1',port:0,path:'/'},resolve));
  const browser=await chromium.launch({channel:'chrome'});
  const errors=[];
@@ -78,14 +78,14 @@ async function run(){
   await host.goto(base);
   await host.evaluate(()=>{Rooms.revision='3.0.0-000000000000';checkedAt=0});
   await host.click('#online');await host.fill('#number','123456');await host.click('#join');
-  await host.waitForURL(u=>u.searchParams.get('rr')===current&&u.pathname==='/rim-rush/');
+  await host.waitForURL(u=>u.searchParams.get('rr')===current&&u.pathname==='/rim-clash/');
   assert.equal(await host.inputValue('#number'),'123456');
   await host.click('.x');await inject(host);
   await host.click('#online');await host.click('#create');
   await host.waitForFunction(()=>/^\d{6}$/.test(code)||document.querySelector('#hint'));
   assert.match(await host.evaluate(()=>code),/^\d{6}$/,await host.innerText('#sheet'));
   const invite=await host.evaluate(()=>invitation());
-  assert.equal(new URL(invite).pathname,'/rim-rush/start.html');
+  assert.equal(new URL(invite).pathname,'/rim-clash/start.html');
   await guest.goto(invite,{waitUntil:'commit'});
   await guest.waitForSelector('#number');
   assert.equal(await guest.inputValue('#number'),new URL(invite).hash.slice(6));

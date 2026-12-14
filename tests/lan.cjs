@@ -15,7 +15,7 @@ test('Wi-Fi relay pairs two guests, preserves order, rejects extra joins and rel
  const relay=openLan('127.0.0.1',0);t.after(()=>relay.stop());
  await once(relay,'listening');
  const endpoint='ws://127.0.0.1:'+relay.address().port;
- const homepage=endpoint.replace('ws:','http:')+'/rim-rush/';
+ const homepage=endpoint.replace('ws:','http:')+'/rim-clash/';
  assert.match(await(await fetch(homepage)).text(),/data-lan/);
  assert.equal((await fetch(homepage+'vendor/qrcode.js')).status,200);
  assert.equal((await fetch(homepage+'README.md')).status,404);

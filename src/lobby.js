@@ -336,7 +336,7 @@ const keyModes={auto:'Tự động',on:'Luôn hiện',off:'Ẩn'};
 const padSizes=['Chuẩn','Lớn','Nhỏ'];
 const canBuzz=typeof navigator.vibrate==='function'&&navigator.maxTouchPoints>0;
 try{
- const saved=JSON.parse(localStorage.getItem('rim-rush-settings')||'{}');
+ const saved=JSON.parse(localStorage.getItem('rim-clash-settings')||'{}');
  if(Relay.validRules(saved.rules))matchRules=Hoops.rules(saved.rules);
  if(['auto','walk','sprint'].includes(saved.pace))prefs.pace=saved.pace;
  muted=saved.muted===true;prefs.music=saved.music!==false;prefs.haptic=canBuzz&&saved.haptic===true;
@@ -359,7 +359,7 @@ if(new URLSearchParams(location.search).get('keys')==='1'){
 }
 game.dataset.pad=String(prefs.pad);
 function remember(){
- try{localStorage.setItem('rim-rush-settings',JSON.stringify({...prefs,rules:savedRules||matchRules,track:prefs.track===-2?-1:prefs.track,muted}));return true}catch{return false}
+ try{localStorage.setItem('rim-clash-settings',JSON.stringify({...prefs,rules:savedRules||matchRules,track:prefs.track===-2?-1:prefs.track,muted}));return true}catch{return false}
 }
 function setMute(value){
  muted=value;window.Sfx?.mute(muted);

@@ -86,7 +86,7 @@ function gameEvent(e){
  Renderer.event(e,state)
 }
 function recordRack(points){
- const key='rim-rush-best-3';
+ const key='rim-clash-best-3';
  try{
   const old=Motion.clamp(Number(localStorage.getItem(key))||0,0,30);
   if(points>old)localStorage.setItem(key,String(points));
@@ -319,7 +319,7 @@ function setInstallNote(label,action=null){
  offlineNote=label;offlineAction=action;updateOfflineLabel()
 }
 let packStopped=false,packSerial=0;
-try{packStopped=localStorage.getItem('rim-cache-paused')==='1'}catch{}
+try{packStopped=localStorage.getItem('rim-clash-cache-paused')==='1'}catch{}
 function askCache(worker,what){
  return new Promise((resolve,reject)=>{
   const pipe=new MessageChannel();
@@ -331,7 +331,7 @@ function askCache(worker,what){
 }
 function pauseCache(on){
  packStopped=on;
- try{localStorage.setItem('rim-cache-paused',on?'1':'0')}catch{}
+ try{localStorage.setItem('rim-clash-cache-paused',on?'1':'0')}catch{}
  if(on){++packSerial;setInstallNote('Tiếp tục tải gói offline',()=>pauseCache(false))}
  else fillCache()
 }

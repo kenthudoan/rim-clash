@@ -1,6 +1,6 @@
 // Exercise the actual asset variants, skeletal rig and release poses in a browser.
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
-const source=process.env.GAME_URL||'http://127.0.0.1:38177/rim-rush/';
+const source=process.env.GAME_URL||'http://127.0.0.1:38177/rim-clash/';
 const server=process.env.GAME_URL?null:require('./preview.cjs');
 async function run(){
  const browser=await chromium.launch({channel:'chrome'});

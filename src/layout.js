@@ -13,7 +13,7 @@ const TouchLayout=(()=>{
  const copy=v=>JSON.parse(JSON.stringify(v));
  function read(){
   let stored={};
-  try{stored=JSON.parse(localStorage.getItem('rim-rush-settings'))?.layout}catch{}
+  try{stored=JSON.parse(localStorage.getItem('rim-clash-settings'))?.layout}catch{}
   const result={};
   for(const id of keys){
    const item=stored?.[id];

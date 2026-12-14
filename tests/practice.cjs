@@ -1,6 +1,6 @@
 // Browser tests for timed shooting, individual drills, adaptive quality, and a rack finish.
 const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict');
-const url=process.env.GAME_URL||'http://127.0.0.1:38177/rim-rush/';
+const url=process.env.GAME_URL||'http://127.0.0.1:38177/rim-clash/';
 const server=process.env.GAME_URL?null:require('./preview.cjs');
 async function verify(){
  const safari=process.argv.includes('--webkit');
@@ -56,7 +56,7 @@ async function verify(){
   });
   assert.deepEqual([check.blank,check.marks,check.points],[0,25,check.expected]);assert.ok(check.ratios>=2);
   await pg.waitForSelector('#again');assert.equal(await pg.locator('.rackcard i').count(),25);
-  assert.equal(await pg.evaluate(()=>Number(localStorage.getItem('rim-rush-best-3'))),check.points);
+  assert.equal(await pg.evaluate(()=>Number(localStorage.getItem('rim-clash-best-3'))),check.points);
   await pg.tap('#again');await pg.waitForFunction(()=>state.mode==='rack'&&state.score[0]===0);
   await pg.tap('#pause');await pg.tap('#quit');
   await pg.waitForFunction(()=>!playing&&!modal.open);

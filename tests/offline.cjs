@@ -1,6 +1,6 @@
 // Chrome's service worker must serve every court and both sides of every jersey.
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
-const base=process.env.GAME_URL||'http://127.0.0.1:38177/rim-rush/';
+const base=process.env.GAME_URL||'http://127.0.0.1:38177/rim-clash/';
 const server=process.env.GAME_URL?null:require('./preview.cjs');
 (async()=>{
  const browser=await chromium.launch({channel:'chrome'});
@@ -32,7 +32,7 @@ const server=process.env.GAME_URL?null:require('./preview.cjs');
     await pg.tap('#offlineNote');
     await pg.waitForFunction(()=>packStopped&&offlineNote.includes('Tiếp tục'));
     const saved=await pg.evaluate(async()=>{
-     const cache=await caches.open((await caches.keys()).find(k=>k.startsWith('rim-rush:')));
+     const cache=await caches.open((await caches.keys()).find(k=>k.startsWith('rim-clash:')));
      return (await cache.keys()).length
     });
     assert.ok(saved>20&&saved<total);
@@ -44,7 +44,7 @@ const server=process.env.GAME_URL?null:require('./preview.cjs');
     await pg.tap('#settings');await pg.tap('#offlineNote');await pg.tap('#doneSettings')
    }
    await pg.waitForFunction(()=>navigator.serviceWorker.controller!==null&&offlineNote.includes('Đã có thể chơi đơn offline'),{},{timeout:process.env.GAME_URL?1800000:75000});
-   const count=await pg.evaluate(async()=>{const list=await caches.keys();return (await (await caches.open(list.find(k=>k.startsWith('rim-rush:')))).keys()).length});
+   const count=await pg.evaluate(async()=>{const list=await caches.keys();return (await (await caches.open(list.find(k=>k.startsWith('rim-clash:')))).keys()).length});
    assert.equal(count,total);
    console.log(count,'cached assets')
   }

@@ -1,7 +1,7 @@
 'use strict';
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
 const server=process.env.GAME_URL?null:require('./preview.cjs');
-const base=process.env.GAME_URL||'http://127.0.0.1:38177/rim-rush/';
+const base=process.env.GAME_URL||'http://127.0.0.1:38177/rim-clash/';
 (async()=>{
  const browser=await chromium.launch({headless:true});
  try{
