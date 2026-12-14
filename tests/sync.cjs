@@ -85,7 +85,7 @@ test('Queued control replay hides round trip, converges and never displays a pre
   }
  }
  assert.ok(beforeAck&&scoreLag&&confirmed);
- assert.equal(measured.delta,.25);assert.equal(measured.mark,'完美');
+ assert.equal(measured.delta,.25);assert.equal(measured.mark,'Hoàn hảo');
  assert.deepEqual(g.view().score,s.score);
  assert.equal(g.view().p[1].x,s.p[1].x)
 });

@@ -66,7 +66,7 @@ test('A swipe makes a single read. Back-down and a timed escape beat reaching. M
   assert.ok(events.filter(e=>['steal','safe'].includes(e.type)).length<=1);
   if(mode==='escape'){
    assert.equal(s.owner,side);assert.ok(q.cd[2]>45&&q.act?.kind==='steal');
-   assert.ok(events.some(e=>e.tag==='闪过抢断'))
+   assert.ok(events.some(e=>e.tag==='Né cướp bóng'))
   }
  }
  assert.ok(result.idle<samples*.17&&result.rear<samples*.18,JSON.stringify(result));
@@ -105,7 +105,7 @@ test('Sprint chase-downs have a real timing window on both baskets, with no remo
  for(const side of [0,1]){
   let burst=0,normal=0,tall=0;
   for(let dt=2;dt<=25;dt++){
-   if(defend(side,185,dt,true)==='追身封盖')burst++;
+   if(defend(side,185,dt,true)==='Chắn bóng truy cản')burst++;
    if(defend(side,185,dt,false))normal++;
    if(defend(side,185,dt,true,6))tall++
   }

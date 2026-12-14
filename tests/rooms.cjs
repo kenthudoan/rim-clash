@@ -49,7 +49,7 @@ async function run() {
       assert.deepEqual(info.data, [{ init:true }]);
     };
     await connect(c, '123');
-    assert.match((await state(c)).reason, /6 位/);
+    assert.match((await state(c)).reason, /6 chữ số/);
     await connect(a);
     await a.waitForFunction(() => info.reason || info.code);
     const {code, reason} = await state(a);
@@ -61,7 +61,7 @@ async function run() {
     await stale.addScriptTag({content:client.replace(/const revision = '[^']+';/,"const revision = 'old';")});
     await connect(stale,code);
     await stale.waitForFunction(()=>info.reason||info.ready);
-    assert.match((await state(stale)).reason,/版本不同/);
+    assert.match((await state(stale)).reason,/Khác phiên bản/);
     assert.equal((await state(a)).ready,0);await stale.close();
     console.log('Outdated client rejected before occupying a slot');
     await connect(b, code);
@@ -70,14 +70,14 @@ async function run() {
 
     await connect(c, code);
     await c.waitForFunction(() => info.reason || info.ready);
-    assert.match((await state(c)).reason, /已满/);
+    assert.match((await state(c)).reason, /đã đầy/);
     assert.equal((await state(c)).ready, 0);
     console.log('Rejected third connection');
 
     await Promise.all([a,b].map((page,index) => page.evaluate(i => new Promise(resolve => {
       let seq = 0;
       const timer = setInterval(() => {
-        room.send({seq:seq++, from:i, payload:'球'.repeat(i ? 20 : 500)});
+        room.send({seq:seq++, from:i, payload:'bóng'.repeat(i ? 20 : 500)});
         if (seq === (i ? 60 : 40)) { clearInterval(timer); resolve(); }
       }, i ? 33 : 50);
     }), index)));
@@ -97,7 +97,7 @@ async function run() {
     console.log('Delivered 100 ordered game messages bidirectionally');
     await b.evaluate(() => room.close());
     await a.waitForFunction(() => info.reason);
-    assert.match((await state(a)).reason, /离开|中断/);
+    assert.match((await state(a)).reason, /rời|mất kết nối/);
     assert.equal((await state(b)).reason, '');
     assert.deepEqual(errors, []);
     console.log('Notified the other player on leave');

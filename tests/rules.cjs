@@ -118,7 +118,7 @@ test('Whistles require actual hand contact. Check both teams, two/three points, 
   for(const worth of [2,3])for(const extra of [{},{mode:'roll',span:16,r0:14,theta:0,lr:1},{mode:'free',rimHit:true}]){
    const s=contact(i,[def],{...extra,worth});
    assert.equal(s.score[i],worth);assert.equal(s.stats[def].goaltends,1);
-   assert.equal(s.last.tag,'防守干扰球');assert.ok(wire(s));
+   assert.equal(s.last.tag,'Lỗi can thiệp bóng (thủ)');assert.ok(wire(s));
    for(let n=0;n<84;n++)H.step(s);
    assert.equal(s.score[i],worth);assert.equal(s.owner,def);
    assert.ok(H.rimDistance(s.p[def])>C.mid)
@@ -130,7 +130,7 @@ test('Whistles require actual hand contact. Check both teams, two/three points, 
   const far=contact(i,[def],{},235);assert.equal(far.stats[def].goaltends,0);
   const x=C.rim[i]-58*Motion.direction(i);
   const drop={x,vx:6*Motion.direction(i)};
-  assert.equal(contact(i,[def],drop).last?.tag,'防守干扰球');
+  assert.equal(contact(i,[def],drop).last?.tag,'Lỗi can thiệp bóng (thủ)');
   const air={...drop,vx:0};
   assert.equal(contact(i,[def],air).stats[def].goaltends,0);
   assert.equal(contact(i,[def],{...drop,vz:1,vx:4*Motion.direction(i),banked:true,glassHigh:true}).stats[def].goaltends,1)

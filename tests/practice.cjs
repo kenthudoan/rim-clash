@@ -15,7 +15,7 @@ async function verify(){
   await pg.tap('#next');await pg.tap('[data-id="13"]');await pg.tap('#help');await pg.tap('#tryNow');
   await pg.waitForFunction(()=>playing&&state.mode==='gym'&&state.p[0].id===13);
   await pg.tap('#shoot');
-  await pg.waitForFunction(()=>state.stats[0].shots>0&&state.release?.mark==='点投');
+  await pg.waitForFunction(()=>state.stats[0].shots>0&&state.release?.mark==='Chạm ném');
   await pg.tap('#repeat');
   await pg.keyboard.down('Space');await pg.waitForFunction(()=>Hoops.meter(state,0)?.progress>.22);
   await pg.keyboard.up('Space');await pg.waitForFunction(()=>state.stats[0].shots===2);

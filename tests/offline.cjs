@@ -28,22 +28,22 @@ const server=process.env.GAME_URL?null:require('./preview.cjs');
    if(!process.env.GAME_URL){
     // Leave mid-download, then reopen the game and resume from settings.
     await pg.tap('#settings');
-    await pg.waitForFunction(()=>offlineNote.includes('暂停'));
+    await pg.waitForFunction(()=>offlineNote.includes('tạm dừng'));
     await pg.tap('#offlineNote');
-    await pg.waitForFunction(()=>packStopped&&offlineNote.includes('继续'));
+    await pg.waitForFunction(()=>packStopped&&offlineNote.includes('Tiếp tục'));
     const saved=await pg.evaluate(async()=>{
      const cache=await caches.open((await caches.keys()).find(k=>k.startsWith('rim-rush:')));
      return (await cache.keys()).length
     });
     assert.ok(saved>20&&saved<total);
     resume();await pg.reload();
-    await pg.waitForFunction(()=>packStopped&&offlineNote.includes('继续下载 '));
+    await pg.waitForFunction(()=>packStopped&&offlineNote.includes('Tiếp tục tải '));
     const checkpoint=await pg.evaluate(()=>Number(offlineNote.match(/\d+/)[0]));
     assert.ok(checkpoint>=saved&&checkpoint<total);
     console.log('Paused with',saved,'files, restored',checkpoint,'on reload');
     await pg.tap('#settings');await pg.tap('#offlineNote');await pg.tap('#doneSettings')
    }
-   await pg.waitForFunction(()=>navigator.serviceWorker.controller!==null&&offlineNote.includes('已可离线'),{},{timeout:process.env.GAME_URL?1800000:75000});
+   await pg.waitForFunction(()=>navigator.serviceWorker.controller!==null&&offlineNote.includes('Đã có thể chơi đơn offline'),{},{timeout:process.env.GAME_URL?1800000:75000});
    const count=await pg.evaluate(async()=>{const list=await caches.keys();return (await (await caches.open(list.find(k=>k.startsWith('rim-rush:')))).keys()).length});
    assert.equal(count,total);
    console.log(count,'cached assets')
@@ -51,7 +51,7 @@ const server=process.env.GAME_URL?null:require('./preview.cjs');
   await pg.context().setOffline(true);
   await pg.reload({waitUntil:'load'});
   if(!bundle){
-   await pg.waitForFunction(()=>offlineNote.includes('已可离线')&&!compactArt&&
+   await pg.waitForFunction(()=>offlineNote.includes('Đã có thể chơi đơn offline')&&!compactArt&&
     Array.from(document.querySelectorAll('.star img')).every(el=>!el.src.includes('/opening')&&el.naturalWidth));
    const result=await pg.evaluate(async()=>{
     const ranges=['bytes=0-1','bytes=-128','bytes=9999999-'];

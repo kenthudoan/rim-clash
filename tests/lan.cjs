@@ -25,7 +25,7 @@ test('Wi-Fi relay pairs two guests, preserves order, rejects extra joins and rel
  const [b,[guest,res]]=await create(endpoint,code);
  assert.equal(guest,'paired');assert.equal(res,code);
  assert.deepEqual(JSON.parse((await pair)[0]),['paired',code,1,0,'build']);
- const [,busy]=await create(endpoint,code);assert.match(busy[1],/已满/);
+ const [,busy]=await create(endpoint,code);assert.match(busy[1],/đã đầy/);
  const messages=[];
  let resolve;
  const complete=new Promise(done=>resolve=done);
@@ -37,7 +37,7 @@ test('Wi-Fi relay pairs two guests, preserves order, rejects extra joins and rel
  assert.deepEqual(JSON.parse((await answer)[0]),['play',{t:'input'},1]);
  const depart=once(a,'close');b.close();await depart;
  const [,late]=await create(endpoint,code);
- assert.match(late[1],/不存在/)
+ assert.match(late[1],/không tồn tại/)
 });
 
 test('Wi-Fi tolerates delayed pongs and accepts regular game traffic as a heartbeat',()=>{
@@ -70,13 +70,13 @@ test('Teams bind players to sockets, enforce versions and isolate recipients',{t
  let next=once(host,'message');host.send(JSON.stringify(['host',5,'release-a']));
  const [,code]=JSON.parse((await next)[0]);
  const [,old]=await create(url,['join',code,'release-b']);
- assert.match(old[1],/版本不同/);
+ assert.match(old[1],/Khác phiên bản/);
  const users=[];
  for(let id=1;id<=9;id++){
   const [c,hello]=await create(url,['join',code,'release-a']);
   users.push(c);assert.deepEqual(hello,['paired',code,5,id,'release-a'])
  }
- const [,full]=await create(url,['join',code,'release-a']);assert.match(full[1],/已满/);
+ const [,full]=await create(url,['join',code,'release-a']);assert.match(full[1],/đã đầy/);
  assert.equal(inbox.filter(m=>m[0]==='join').length,9);
  const send=(ws,...frame)=>ws.send(JSON.stringify(frame));
  next=once(host,'message');
@@ -91,7 +91,7 @@ test('Teams bind players to sockets, enforce versions and isolate recipients',{t
  }
  next=once(host,'message');send(host,'lock',true);users[5].close();
  assert.deepEqual(JSON.parse((await next)[0]),['part',6]);
- const [,busy]=await create(url,['join',code,'release-a']);assert.match(busy[1],/已开始/);
+ const [,busy]=await create(url,['join',code,'release-a']);assert.match(busy[1],/đã bắt đầu/);
  next=once(host,'message');send(host,'lock',false);send(users[0],'play',{ok:1});await next;
  const [u,last]=await create(url,['join',code,'release-a']);assert.equal(last[3],10);
  const stopped=once(u,'close');host.close();await stopped

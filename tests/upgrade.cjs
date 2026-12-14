@@ -54,7 +54,7 @@ async function run(){
   await old.goto(base);
   await old.waitForFunction(()=>!!navigator.serviceWorker.controller);
   if(previous){
-   await old.waitForFunction(()=>offlineNote.includes('已可离线'));
+   await old.waitForFunction(()=>offlineNote.includes('Đã có thể chơi đơn offline'));
    await old.tap('#play');await old.waitForFunction(()=>playing)
   }
   const initial=await old.evaluate(()=>performance.timeOrigin);
@@ -65,7 +65,7 @@ async function run(){
    broken=true;
    await guest.goto(base+'start.html#room=123456',{waitUntil:'commit'});
    await guest.waitForSelector('#options:not([hidden])');
-   assert.match(await guest.textContent('#notice'),/校验/);
+   assert.match(await guest.textContent('#notice'),/kiểm tra/);
    assert.ok(await old.evaluate(async()=>!!await caches.match('./index.html')));
    assert.ok(await old.evaluate(()=>navigator.serviceWorker.controller.scriptURL.endsWith('/sw.js')));
    broken=false

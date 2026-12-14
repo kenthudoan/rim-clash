@@ -33,13 +33,13 @@ async function exercise(){
    }
    if(touch)await pg.tap('#help');else await kb.press('h');
    await pg.waitForSelector('#guide');
-   assert.match(await pg.textContent('#guide'),/背身/);
+   assert.match(await pg.textContent('#guide'),/đánh lưng/i);
    assert.ok(await pg.isVisible('#tryPost'));
    assert.ok(await pg.evaluate(()=>modal.scrollHeight-modal.clientHeight<=2),'lobby guide '+width);
    await press('#tryNow');
    await pg.waitForFunction(()=>playing&&state.mode==='gym'&&state.frame>=3);
    await checkKeys(pg,!phone);
-   assert.equal(await pg.textContent('#post span'),'背打');
+   assert.equal(await pg.textContent('#post span'),'Đánh lưng');
    assert.equal(await pg.textContent('.team .fuel b'),'100');
    if(!phone){
     await kb.down('Shift');await kb.down('d');
@@ -48,9 +48,9 @@ async function exercise(){
     await pg.waitForFunction(()=>!state.p[0].sprinting&&state.p[0].vx>0);
     await kb.up('d');await pg.waitForFunction(()=>state.p[0].vx===0);
     await kb.press('l');await pg.waitForFunction(()=>state.p[0].post>0);
-    assert.equal(await pg.textContent('#burst span'),'转身');
-    assert.equal(await pg.textContent('#post span'),'面筐');
-    assert.match(await pg.textContent('#shoot span'),/翻身|勾手/);
+    assert.equal(await pg.textContent('#burst span'),'Xoay người');
+    assert.equal(await pg.textContent('#post span'),'Quay mặt');
+    assert.match(await pg.textContent('#shoot span'),/Xoay ném|Móc bóng/);
     await kb.press('Space');
     await pg.waitForFunction(()=>state.p[0].act?.backdown);
     assert.equal(await pg.evaluate(()=>state.p[0].act.key),'shoot');
@@ -104,7 +104,7 @@ async function exercise(){
     await pg.waitForFunction(n=>state.gym.lesson===n&&state.gym.tries===0&&state.owner===(n>=3?1:0),id);
     assert.equal(await pg.locator('#lab').isVisible(),true)
    }
-   await pg.waitForFunction(()=>document.querySelector('#post').disabled&&document.querySelector('#burst span').textContent==='盯防');
+   await pg.waitForFunction(()=>document.querySelector('#post').disabled&&document.querySelector('#burst span').textContent==='Kèm');
    assert.equal(await pg.isVisible('#post'),!phone);
    await press('#partner');
    await pg.waitForFunction(()=>!state.gym.lesson&&state.gym.partner===0&&state.owner===0);
@@ -137,11 +137,11 @@ async function exercise(){
    await pg.waitForFunction(()=>playing&&state.gym.lesson===2&&state.frame>=4&&!location.hash);
    await checkKeys(pg,true);
    await pg.reload();await pg.tap('#settings');
-   assert.equal(await pg.textContent('#keyMode'),'键位 常显');
-   await pg.tap('#keyMode');assert.equal(await pg.textContent('#keyMode'),'键位 隐藏');
+   assert.equal(await pg.textContent('#keyMode'),'Phím Luôn hiện');
+   await pg.tap('#keyMode');assert.equal(await pg.textContent('#keyMode'),'Phím Ẩn');
    await pg.reload();
    assert.equal(await pg.evaluate(()=>prefs.keyMode),'off');
-   await pg.tap('#settings');await pg.tap('#keyMode');assert.equal(await pg.textContent('#keyMode'),'键位 自动');
+   await pg.tap('#settings');await pg.tap('#keyMode');assert.equal(await pg.textContent('#keyMode'),'Phím Tự động');
    await pg.tap('#doneSettings');await pg.tap('#help');await pg.tap('#tryPost');
    await pg.waitForFunction(()=>playing&&state.gym.lesson===2&&state.frame>4);
    await checkKeys(pg,!mobile);

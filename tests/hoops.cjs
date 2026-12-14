@@ -138,13 +138,13 @@ test('Court specialists retain different timing windows, ranges and release type
  assert.ok(Hoops.dunkRange(drill(27).p[0])>Hoops.dunkRange(drill(1).p[0]));
  const s=drill(25,1);s.p[0].y=92;
  const fx=play(s,140,()=>[perfect(s.p[0],'skill')]);
- assert.ok(fx.some(e=>e.type==='bank')&&fx.some(e=>e.tag==='擦板命中'));
+ assert.ok(fx.some(e=>e.type==='bank')&&fx.some(e=>e.tag==='Ném bảng trúng'));
  const k=drill(1,1),d=drill(26,1);
  for(const q of [k,d])step(q,{skill:true});
  assert.equal(k.p[0].act.motion,'fade');assert.equal(d.p[0].act.motion,'knee')
 });
 test('Nine-tick quick taps, early and late releases and protected pump fakes',()=>{
- for(const [ticks,grade] of [[0,'点投'],[9,'点投'],[13,'偏早'],[61,'偏晚']]){
+ for(const [ticks,grade] of [[0,'Chạm ném'],[9,'Chạm ném'],[13,'Hơi sớm'],[61,'Hơi muộn']]){
   const s=drill(0);
   const events=play(s,98,t=>[t===0&&ticks===0?{tap:1,up:{shoot:0}}:t===ticks?{up:{shoot:ticks}}:{shoot:t<ticks}]);
   assert.equal(events.find(e=>e.type==='release').mark,grade)
@@ -162,7 +162,7 @@ test('No drift; early crossover can branch into a queued jump shot',()=>{
  const events=play(s,84,t=>[t===0?{burst:true}:t===2?{tap:1,up:{shoot:3}}:{}]);
  assert.equal(events.filter(e=>e.type==='release').length,1);
  assert.equal(s.stats[0].shots,1);
- assert.equal(events.find(e=>e.type==='release').mark,'点投')
+ assert.equal(events.find(e=>e.type==='release').mark,'Chạm ném')
 });
 
 test('All defensive signatures trigger once on defense with an independent cooldown',()=>{
@@ -203,7 +203,7 @@ test('Auto-rebound support leads into a catch, offensive putback and a real pres
  Object.assign(s.ball,{mode:'free',age:14,x:p.x+33,y:p.y,z:134,vz:-1,last:0,missed:true,attempt:true});
  const fx=play(s,108,t=>[{rush:t===0}]);
  assert.ok(fx.some(e=>e.type==='board'&&e.off));
- assert.ok(fx.some(e=>e.tag==='补扣'));
+ assert.ok(fx.some(e=>e.tag==='Úp bồi'));
  assert.equal(s.stats[0].dunks,1);assert.equal(s.stats[0].offensive,1);
  const loose=create(2,7);loose.owner=-1;
  Object.assign(loose.ball,{mode:'free',z:20,x:loose.p[0].x+18,y:14,last:0,age:8,missed:true});
@@ -216,7 +216,7 @@ test('Auto-rebound support leads into a catch, offensive putback and a real pres
 });
 test('14-second violation, game clock, golden goal, final shot in flight, first-to-eleven',()=>{
  const s=create(2,7);
- play(s,Court.clock);assert.equal(s.phase,'turn');assert.equal(s.last.tag,'进攻超时');
+ play(s,Court.clock);assert.equal(s.phase,'turn');assert.equal(s.last.tag,'Hết giờ tấn công');
  play(s,60);assert.equal(s.owner,1);assert.equal(s.stats[0].loss,1);
  const overtime=create(0,13);overtime.time=1;step(overtime);
  assert.equal(overtime.extra,true);assert.equal(overtime.winner,null);

@@ -26,7 +26,7 @@ async function test(){
    assert.equal(await pg.textContent('#joystick'),'');
    assert.deepEqual(await pg.locator('#pace button').evaluateAll(buttons=>buttons.map(b=>
     [b.getAttribute('aria-label'),b.textContent.trim(),!!b.querySelector('svg')])),
-    [['行走','',true],['自动','',true],['冲刺','',true]]);
+    [['Đi bộ','',true],['Tự động','',true],['Bứt tốc','',true]]);
    for(const mode of ['walk','auto','sprint']){
     const r=await check('[data-pace="'+mode+'"]');
     assert.ok(Math.min(r.width,r.height)>=27.9&&Math.max(r.width,r.height)>=37.9)
@@ -56,7 +56,7 @@ async function test(){
    assert.equal(await pg.evaluate(()=>joystick.classList.contains('dragging')||controls.stick.x!==0),false);
    await touch('touchEnd',[]);
    await pg.tap('#post');
-   await pg.waitForFunction(()=>/^背身 [1-3]s$/.test(document.querySelector('.team .fuel span').textContent));
+   await pg.waitForFunction(()=>/^Quay lưng [1-3]s$/.test(document.querySelector('.team .fuel span').textContent));
    assert.equal(await pg.textContent('#joystick'),'');
    await pg.tap('#repeat');await pg.waitForFunction(()=>!state.p[0].post);
    for(const gear of ['walk','sprint','auto']){
