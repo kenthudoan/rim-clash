@@ -22,3 +22,25 @@ test('All 39 profiles retain IDs, localized gameplay data and immutable skills',
  }
  assert.deepEqual(Players.filter(p=>p.mask).map(p=>p.id),[10,11]);
 });
+
+test('Official Vietnamese Pages, offline update links and room identity stay independent',()=>{
+ const official='https://kenthudoan.github.io/rim-rush/';
+ const index=read('index.html'),md=read('README.md'),rooms=read('src/rooms.js');
+ const legacyHost=/bstyyd\.github\.io/i;
+ const runtime=['index.html','start.html','play.html','manifest.webmanifest','style.css','battle.css','README.md',...fs.readdirSync(path.join(root,'src')).filter(x=>x.endsWith('.js')).map(x=>'src/'+x)];
+ for(const f of runtime)assert.doesNotMatch(read(f),legacyHost,f);
+ assert.ok(md.includes(official+'start.html'));
+ assert.match(md,/git clone -b main --single-branch/);
+ assert.match(rooms,/const namespace = 'rimrush-vi-kenthudoan-v2-';/);
+ assert.match(rooms,/const label = 'rimrush-vi-kenthudoan-game-v2';/);
+ assert.deepEqual(fs.readdirSync(root).filter(x=>x.endsWith('.cmd')),['MoPhong-WiFi.cmd']);
+ assert.match(read('MoPhong-WiFi.cmd'),/node tools\\lan\.cjs --wifi --show/);
+ assert.match(read('.github/workflows/vi-check.yml'),/push:\s*branches: \[main\]/);
+ const source=index.slice(index.indexOf('function updateLink('),index.indexOf('let releaseProbe,checkedAt=0;'));
+ const vm=require('node:vm'),build=JSON.parse(read('version.json')).build;
+ for(const [href,base] of [['file:///C:/Rim-Rush-VI.html',official],[official+'?keys=1',official],['http://127.0.0.1:38177/rim-rush/', 'http://127.0.0.1:38177/rim-rush/']]){
+  const link=vm.runInNewContext(source+"\nupdateLink('123456')",{URL,location:new URL(href),Rooms:{revision:build}});
+  const expected=new URL('start.html',base);expected.searchParams.set('rr',build);expected.hash='room=123456';
+  assert.equal(link,expected.href)
+ }
+});

@@ -2,9 +2,9 @@
 // The sender id belongs to the channel, never to a field supplied by a client.
 (() => {
   'use strict';
-  const namespace = 'rimrush-hoops-v2-';
-  const label = 'rimrush-game-v2';
-  const revision = '3.0.4-03921a87eb20';
+  const namespace = 'rimrush-vi-kenthudoan-v2-';
+  const label = 'rimrush-vi-kenthudoan-game-v2';
+  const revision = '3.0.4-b10fdb9b051a';
   const full = 'Phòng đã đầy, hãy chọn mã phòng khác.';
   const busy = 'Trận đấu đội đã bắt đầu, hãy chờ chủ phòng mở trận mới.';
   const validSize = n => [1, 3, 5].includes(n);
