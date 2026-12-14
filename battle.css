@@ -503,8 +503,8 @@ body.in-game{position:fixed;inset:0;overflow:hidden;touch-action:none}
 .fuel.low{--charge:#ffc27a}
 #game[data-mode=rack] .fuel{display:none}
 #delay{top:calc(var(--safe-top) + max(53px,4.7 * var(--score-size)))}
-#training,#training.spar{top:calc(var(--safe-top) + max(53px,4.73 * var(--score-size)));max-width:calc(100% - 2 * var(--gutter));flex-wrap:wrap;justify-content:flex-end}
-#training button{min-width:0;white-space:normal;text-align:center;line-height:1.2}
+#training{max-width:calc(100% - 2 * var(--gutter));flex-wrap:wrap;justify-content:flex-end}
+#training button{flex:0 0 auto;min-width:0;text-align:center;line-height:1.2}
 #talent{position:absolute;top:calc(var(--safe-top) + max(35px,3.44 * var(--score-size)));left:50%;transform:translateX(-50%);padding:.29em 1.11em .34em;white-space:nowrap;background:linear-gradient(92deg,#251b3acd,#2a263fef,#15112cbe);border-top:1px solid #fadb78b0;border-bottom:1px solid #efae2f60;clip-path:polygon(0 0,100% 0,94% 100%,6% 100%);font:900 clamp(10px,2.48dvmin,17px)/1.2 var(--font);color:#ffdf81;letter-spacing:.05em;text-shadow:0 1px 3px #150e1a;pointer-events:none}
 #game.not-ready #talent{display:none}
 #pad #post{--hue:#3ce6be;background:radial-gradient(ellipse at 28% 14%,#24bca4,#112837 75%)}
@@ -982,8 +982,16 @@ body.in-game{position:fixed;inset:0;overflow:hidden;touch-action:none}
 .ability>span{white-space:normal;text-align:center;line-height:1.2}
 .ability>div{min-width:0}
 #sheet .ability p{overflow-wrap:break-word}
-#modal:has(.bio){width:min(980px,92dvmax);max-height:92dvmin}
-#sheet:has(.bio){max-height:calc(92dvmin - 2px);overflow:hidden}
+/* A centered bio dialog must reserve the larger of the two physical
+   short-axis insets on both sides. Portrait rotates this axis by 90deg. */
+#modal:has(.bio){
+ --bio-height:min(92dvmin,calc(100dvmin - 2 * max(env(safe-area-inset-top),env(safe-area-inset-bottom)) - 4px));
+ width:min(980px,92dvmax);max-height:var(--bio-height)
+}
+@media(orientation:portrait){
+ #modal:has(.bio){--bio-height:min(92dvmin,calc(100dvmin - 2 * max(env(safe-area-inset-left),env(safe-area-inset-right)) - 4px))}
+}
+#sheet:has(.bio){max-height:calc(var(--bio-height) - 2px);overflow:hidden}
 #sheet:has(.bio)>h2,#sheet:has(.bio)>.buttons{flex:none}
 #sheet:has(.bio)>.bio{flex:1;overflow:hidden}
 .bio .insight{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-right:3px;touch-action:pan-y}
@@ -1031,7 +1039,7 @@ body.in-game{position:fixed;inset:0;overflow:hidden;touch-action:none}
  .actions button{font-size:clamp(10px,3.4dvmin,17px)}
  .actions button svg{display:none}
  #rules,#level{font-size:clamp(10px,3.1dvmin,15px)}
- #modal:has(.bio){height:92dvmin}
+ #modal:has(.bio){height:var(--bio-height)}
  #sheet:has(.bio){height:100%;padding-block:clamp(6px,2dvmin,14px)}
  #sheet .bio{grid-template-columns:minmax(0,24%) minmax(0,1fr)}
  #sheet .playerModel{min-height:0}
@@ -1103,6 +1111,12 @@ body.in-game{position:fixed;inset:0;overflow:hidden;touch-action:none}
  box-shadow:inset 0 1px #fff1;
 }
 #training button{white-space:nowrap;line-height:1.18;padding-inline:.68em}
+/* The HUD measures its actual occupied rectangles in court coordinates. The
+   original first row remains the default, including after exiting sparring. */
+#game[data-mode=gym] #training{top:var(--practice-top,var(--safe-top))}
+#game[data-mode=gym] #lab.below{
+ left:50%;top:calc(100% + 6px);height:clamp(24px,5.8dvmin,34px);min-height:0;transform:translateX(-50%)
+}
 #modal:has(#feedback){width:min(580px,calc(100dvmax - 2 * var(--pad)))}
 #sheet:has(#feedback){
  --menu-gap:clamp(5px,1.55dvmin,12px);
@@ -1152,8 +1166,4 @@ body.in-game{position:fixed;inset:0;overflow:hidden;touch-action:none}
 }
 @media(max-aspect-ratio:3/2) and (orientation:landscape),(min-aspect-ratio:2/3) and (orientation:portrait){
  #game[data-mode=gym] #score{font-size:min(var(--score-size),1.55dvmax)}
- #game[data-mode=gym]:has(.team.right:not([hidden])) #lab{
-  left:50%;top:calc(100% + 5px);height:clamp(24px,5.8dvmin,34px);min-height:0;transform:translateX(-50%)
- }
- #game[data-mode=gym]:has(.team.right:not([hidden])) #training{top:calc(var(--safe-top) + max(80px,5.8 * var(--score-size)))}
 }

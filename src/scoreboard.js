@@ -48,7 +48,39 @@ const HUD=(()=>{
   }else text(number,'')
  }
  let teams,left,right,clock,shot,slot,balls,rackInfo;
+ // Measure only on HUD/content/viewport changes, not on every game frame.
+ // Convert physical DOM rectangles back to the rotated landscape court.
+ function fitPractice(){
+  if(game.hidden||practice.hidden||!slot)return;
+  const lab=slot.querySelector('#lab');
+  if(!lab)return;
+  const court=game.getBoundingClientRect(),rotated=matchMedia('(orientation:portrait)').matches;
+  const box=el=>{
+   const r=el.getBoundingClientRect();
+   return rotated?{left:r.top-court.top,right:r.bottom-court.top,top:court.right-r.right,bottom:court.right-r.left}:
+    {left:r.left-court.left,right:r.right-court.left,top:r.top-court.top,bottom:r.bottom-court.top}
+  };
+  const gap=6,score=box(slot),bounds=box(hud);
+  const panels=teams.filter(({el})=>!el.hidden).map(({el})=>box(el));
+  const horizontal=(a,b)=>a.left<b.right+gap&&a.right>b.left-gap;
+  const w=lab.offsetWidth;
+  const beside={left:score.right+gap,right:score.right+gap+w,top:score.top,bottom:score.bottom};
+  const below=beside.right>bounds.right||panels.some(b=>horizontal(beside,b)&&beside.top<b.bottom+gap&&beside.bottom>b.top-gap);
+  flag(lab,'below',below);
+  const row=box(practice),height=row.bottom-row.top;
+  let top=bounds.top;
+  const occupied=[score,box(pause),box(lab),...panels].sort((a,b)=>a.top-b.top);
+  for(const b of occupied){
+   if(horizontal(row,b)&&top<b.bottom+gap&&top+height>b.top-gap)top=b.bottom+gap
+  }
+  const next=Math.ceil(top*100)/100+'px';
+  if(practice.style.getPropertyValue('--practice-top')!==next)practice.style.setProperty('--practice-top',next)
+ }
+ const practiceObserver=new ResizeObserver(fitPractice);
+ window.addEventListener('resize',fitPractice);
  function init(s){
+  practiceObserver.disconnect();
+  practice.style.removeProperty('--practice-top');
   game.dataset.mode=s.mode;flag(game,'lesson',false);
   const team=(p,i)=>'<div class="team '+(i?'right':'')+'"><img alt="" src="'+mediaUrl('h'+p.id)+'"><div>'+
    '<div class="who"><i>'+(Teams.active&&(Teams.bench||i!==seat)?i?'Tím':'Đỏ':i===seat?'Tôi':linked?'Bạn':s.mode==='gym'?'Đối tác tập':'CPU')+'</i><b>'+roster[p.id].title+'</b></div>'+
@@ -73,16 +105,19 @@ const HUD=(()=>{
    wire('#nextSpot',()=>gymOptions.lesson?lessonMenu():train({spot:(gymOptions.spot+1)%spots.length}));
    wire('#partner',()=>train(gymOptions.lesson?{lesson:0}:{partner:(gymOptions.partner+1)%3}));
    wire('#repeat',()=>train({}));
+   for(let i=0;i<teams.length;i++)show(teams[i].el,H.active(s,i));
+   for(const el of [game,hud,slot,$('#lab'),practice,...teams.map(t=>t.el)])practiceObserver.observe(el);
    practiceLabel()
   }
  }
  function practiceLabel(){
   const n=gymOptions.lesson;
   text($('#nextSpot'),(n?lessons[n][0]:shortSpots[gymOptions.spot])+' ›');
-   $('#nextSpot').title=n?lessons[n][0]:spots[gymOptions.spot];
+  $('#nextSpot').title=n?lessons[n][0]:spots[gymOptions.spot];
   text($('#partner'),n?'Tập tự do':['Không đối tác','Tập công','Tập thủ'][gymOptions.partner]+' ›');
   flag(practice,'spar',gymOptions.partner||n);
-  flag(game,'lesson',n)
+  flag(game,'lesson',n);
+  fitPractice()
  }
  function updateTeams(s){
   const rack=s.mode==='rack',gym=s.mode==='gym',duel=s.mode==='duel';

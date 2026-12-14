@@ -49,10 +49,10 @@ const url=process.env.GAME_URL||pathToFileURL(path.resolve(__dirname,'../index.h
   await pg.tap('#rules');await check('#goal,#timed,#applyRules,.ruleChoices button,.x','rules');await pg.tap('.x');
   await pg.tap('.plate:not(.right) .moves');await check('#backBio,#tryPlayer,.x','moves');
   await pg.tap('#tryPlayer');await pg.waitForFunction(()=>playing&&state.frame>0);
-  await check('#training button,#pad button,#joystick,#pause,.team,#score','arena');
+  await check('#training button,#pad button,#joystick,#pause,#lab,.team,#score','arena');
   await pg.tap('#pause');await check('#newStats,#resume,#quit,.x','pause');
   await pg.tap('#padSize');await pg.tap('#resume');
-  await check('#training button,#pad button,#joystick,#pause,.team,#score','large');
+  await check('#training button,#pad button,#joystick,#pause,#lab,.team,#score','large');
   await pg.tap('#pause');await pg.tap('#quit');
   console.log('Checked',width,height,await pg.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--pad')));
   await pg.close()

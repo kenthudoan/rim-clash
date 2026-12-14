@@ -6,7 +6,7 @@ const url=process.env.GAME_URL||'http://127.0.0.1:38177/rim-rush/';
 (async()=>{
  const browser=await chromium.launch({headless:true});
  try{
- for(const [width,height] of [[1366,768],[535,456],[602,477],[844,390],[390,844],[568,265],[480,320]]){
+ for(const [width,height] of [[1920,1080],[1366,768],[535,456],[602,477],[844,390],[390,844],[568,265],[480,320]]){
   const pg=await browser.newPage({viewport:{width,height},isMobile:width<600,hasTouch:width<1000,serviceWorkers:'block'});
   const errors=[];pg.on('pageerror',e=>errors.push(e.message));
   await pg.goto(url);await pg.waitForFunction(()=>!document.getElementById('opening'));
@@ -42,9 +42,47 @@ const url=process.env.GAME_URL||'http://127.0.0.1:38177/rim-rush/';
   await pg.locator('#doneSettings').click();
   await pg.locator('#level').click();await pg.locator('[data-level="3"]').click();await pg.locator('#play').click();
   await pg.waitForFunction(()=>playing&&state.mode==='gym'&&state.frame>2);
-  await compact('practice HUD','#lab',false);
+  const practiceFit=async(stage)=>{
+   // Wait for the real game update and ResizeObserver after changing labels,
+   // partner visibility, or orientation.
+   await pg.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))));
+   await compact(stage,'#lab,#training button',false);
+   const geometry=await pg.evaluate(()=>{
+    const rect=el=>el.getBoundingClientRect(),visible=el=>!el.hidden&&el.getClientRects().length;
+    const overlap=(a,b)=>Math.min(a.right,b.right)-Math.max(a.left,b.left)>1&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1;
+    const buttons=[...document.querySelectorAll('#training button')],boxes=buttons.map(rect);
+    const obstacles=[...document.querySelectorAll('#score,#pause,#lab,.team')].filter(visible);
+    const issues=[];
+    for(const button of buttons)for(const el of obstacles)
+     if(overlap(rect(button),rect(el)))issues.push(button.id+' overlaps '+(el.id||el.className));
+    for(const el of obstacles.filter(e=>e.classList.contains('team')))
+     if(overlap(rect(el),rect(document.querySelector('#lab'))))issues.push('Bài tập overlaps '+el.className);
+    const portrait=matchMedia('(orientation:portrait)').matches;
+    const top=r=>portrait?-r.right:r.top;
+    if(boxes.some(b=>Math.abs(top(b)-top(boxes[0]))>1))issues.push('practice buttons split into multiple rows');
+    return {issues,row:top(rect(document.querySelector('#training'))),score:top(rect(document.querySelector('#score')))}
+   });
+   assert.deepEqual(geometry.issues,[],width+'x'+height+' '+stage);
+   if(width>=1280&&width>height&&await pg.evaluate(()=>!state.gym.partner&&!state.gym.lesson))
+    assert.ok(Math.abs(geometry.row-geometry.score)<=1,width+'x'+height+' solo HUD should retain original first row');
+  };
+  await practiceFit('practice HUD');
   assert.equal(await pg.locator('#lab').textContent(),'Bài tập');
   if(process.env.PICS)await pg.screenshot({path:process.env.PICS+'/practice-hud-'+width+'x'+height+'.png'});
+  for(let spot=0;spot<6;spot++){
+   await pg.evaluate(spot=>train({spot,partner:0,lesson:0}),spot);
+   await practiceFit('solo spot '+spot)
+  }
+  for(let partner=1;partner<3;partner++){
+   await pg.evaluate(partner=>train({partner,lesson:0}),partner);
+   await practiceFit('partner '+partner)
+  }
+  for(let lesson=1;lesson<5;lesson++){
+   await pg.evaluate(lesson=>train({lesson}),lesson);
+   await practiceFit('lesson '+lesson)
+  }
+  await pg.evaluate(()=>train({spot:0,partner:0,lesson:0}));
+  await practiceFit('return to solo');
   await pg.locator('#pause').click();
   await compact('practice pause','.drillbar button,#feedback button,#resume,#how,#quit');
   assert.equal(await pg.locator('[data-spot]').count(),6);
