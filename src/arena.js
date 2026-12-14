@@ -34,9 +34,11 @@
   g.addColorStop(0,col);g.addColorStop(1,col+'00');
   c.save();c.globalCompositeOperation='lighter';c.globalAlpha*=value;c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2);c.restore()
  }
- function type(text,x,y,size,fill='#fff',align='center',outline=.105,slant=.16,latin=false){
+ function type(text,x,y,size,fill='#fff',align='center',outline=.105,slant=.16,latin=false,maxWidth=Infinity){
   c.save();c.translate(x,y);c.transform(1,0,-slant,1,0,0);c.textAlign=align;c.textBaseline='middle';
-  c.font='1000 '+size+'px '+(latin?'Impact,"Arial Black",sans-serif':'"Microsoft YaHei","PingFang SC",sans-serif');
+  c.font='1000 '+size+'px '+(latin?'Impact,"Arial Black",sans-serif':'"Segoe UI",Arial,"Noto Sans",sans-serif');
+  const value=String(text), measured=c.measureText(value).width;
+  if(measured>maxWidth){size*=maxWidth/measured;c.font='1000 '+size+'px '+(latin?'Impact,"Arial Black",sans-serif':'"Segoe UI",Arial,"Noto Sans",sans-serif')}
   c.lineJoin='round';c.lineWidth=size*outline;c.strokeStyle=ink;c.fillStyle=fill;
   if(outline)c.strokeText(String(text),0,0);c.fillText(String(text),0,0);c.restore()
  }

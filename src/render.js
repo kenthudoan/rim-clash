@@ -281,10 +281,12 @@ function createRenderer(canvas,demo=false){
   }
  }
  function pin(x,y,col,label,sz=17){
-  const width=clamp(label.length*sz*.89+17,38,216),h=sz*1.41;
+  c.save();c.font='1000 '+sz+'px "Segoe UI",Arial,"Noto Sans",sans-serif';
+  const measured=c.measureText(String(label)).width;c.restore();
+  const width=clamp(measured+18,38,300),h=sz*1.6;
   c.beginPath();c.roundRect(x-width*.5,y-h*.5,width,h,5);
   c.fillStyle='#0b1028df';c.fill();c.lineWidth=1.6;c.strokeStyle=col;c.stroke();
-  type(label,x,y+.4,sz,col,'center',0,.065)
+  type(label,x,y+.4,sz,col,'center',0,.065,false,width-14)
  }
  function footwork(s,p,x,y,r){
   const carrying=s.owner===p.side;
@@ -459,7 +461,7 @@ function createRenderer(canvas,demo=false){
    c.save();c.translate(0,h*.396);c.scale(1+k*.14,1+k*.14);
    type(n<2?'Giao bóng':n-1,0,0,n<2?51:77,yellow,'center',.14);
    c.restore();
-   const how=s.observing?'Xem đấu đội · '+(s.owner?'Đội Tím':'Đội Đỏ')+'tấn công trước':rack?'Ném 5 vị trí · Bóng cuối mỗi nhóm gấp đôi điểm':seat===s.owner?(seat?'← Tấn công rổ trái':'Tấn công rổ phải →'):'Thủ trước · Giữ Kèm';
+   const how=s.observing?'Xem đấu đội · '+(s.owner?'Đội Tím':'Đội Đỏ')+' tấn công trước':rack?'Ném 5 vị trí · Bóng cuối mỗi nhóm gấp đôi điểm':seat===s.owner?(seat?'← Tấn công rổ trái':'Tấn công rổ phải →'):'Thủ trước · Giữ Kèm';
    pin(0,h*.535,white,how,18)
   }
   const e=announce;
@@ -471,7 +473,7 @@ function createRenderer(canvas,demo=false){
    const tint=e.type==='turn'?white:e.perfect?mint:yellow;
    poly([-155,-28,167,-28,137,28,-173,28],'#090c1ce5');
    line(-135,-30,162,-30,tint,2);line(-168,30,137,30,tint,2);
-   type(headline,0,1,35,tint,'center',.11,.12);c.globalAlpha=1
+   type(headline,0,1,35,tint,'center',.11,.12,false,285);c.globalAlpha=1
   }
   c.restore()
  }

@@ -915,3 +915,120 @@ body.in-game{position:fixed;inset:0;overflow:hidden;touch-action:none}
 @media(max-aspect-ratio:4/3) and (orientation:landscape),(max-width:680px) and (orientation:landscape),(max-height:680px) and (orientation:portrait){
  #layoutPanel small{display:none}
 }
+
+/* Vietnamese typography: fit longer localized labels without changing hit areas,
+   scene coordinates, safe-area math, or the portrait-to-landscape transform. */
+:lang(vi) {
+ --font: "Segoe UI", Arial, "Noto Sans", system-ui, sans-serif;
+}
+:lang(vi) #opening b,:lang(vi) h1 span,:lang(vi) h2 {letter-spacing:0;line-height:1.18}
+#opening small{letter-spacing:.025em}
+#plates .plate{max-width:34%;min-width:0}
+#plates .identity,#plates .ename,#plates .moves{max-width:100%;min-width:0}
+#plates .identity b{font-size:clamp(20px,min(3.3dvmax,9cqh),68px);overflow-wrap:anywhere;white-space:normal;text-align:left;line-height:1.15}
+#plates .right .identity b{text-align:right}
+#plates .ename{font-size:clamp(9px,1.06dvmax,19px);letter-spacing:.015em;white-space:normal}
+#plates .moves{white-space:normal;line-height:1.15;text-align:center;overflow-wrap:anywhere}
+#mapPick{max-width:27%;line-height:1.15;white-space:normal;text-align:center}
+#mapPick img,#mapPick i{flex-shrink:0}
+#mapPick span{min-width:0}
+.line{min-width:0;gap:clamp(4px,1dvmax,14px)}
+.line h2{flex-shrink:0}
+.roles{flex-shrink:0}
+#categories{min-width:0;gap:2px}
+#categories button{min-width:0;white-space:nowrap;letter-spacing:0;padding-inline:clamp(4px,.65dvmax,12px)}
+#categories small{white-space:nowrap;flex-shrink:0}
+.pick b{padding-inline:2px;line-height:1.2;white-space:normal;overflow-wrap:anywhere}
+.actions button{letter-spacing:0;font-size:clamp(12px,1.58dvmax,25px);white-space:normal;text-align:center;line-height:1.15;padding-inline:.3em;gap:.28em}
+.actions button svg{width:1.05em;height:1.05em}
+#rules{white-space:nowrap;font-size:clamp(11px,1.2dvmax,21px)}
+#level{font-size:clamp(11px,1.2dvmax,21px)}
+#sheet .buttons button,#sheet .primary,#sheet .secondary{white-space:normal;line-height:1.18;min-width:0;letter-spacing:0}
+#sheet #feedback button,#sheet .drillbar button,#sheet #format button{white-space:normal;line-height:1.2;min-width:0;padding:2px 5px}
+#sheet p,#sheet label,.ability b,.ability small{overflow-wrap:anywhere}
+#sheet .bio{min-width:0;min-height:0;grid-template-columns:minmax(0,27%) minmax(0,1fr)}
+.bio .playerModel{min-width:0;text-align:center;padding-inline:4px}
+.playerModel b,.playerModel>div{max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.2}
+.bio .insight{min-width:0;min-height:0;grid-auto-rows:max-content}
+.ratings{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ratings div{min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 5px}
+.ratings label{grid-column:1;grid-row:1;line-height:1.18;white-space:normal}
+.ratings b{grid-column:2;grid-row:1;min-width:0}
+.ratings i{grid-column:1/-1;grid-row:2;width:100%;height:4px}
+.ability{grid-template-columns:clamp(65px,10dvmax,100px) minmax(0,1fr);align-items:start}
+.ability>span{white-space:normal;text-align:center;line-height:1.2}
+.ability>div{min-width:0}
+#sheet .ability p{overflow-wrap:break-word}
+#modal:has(.bio){width:min(980px,92dvmax);max-height:92dvmin}
+#sheet:has(.bio){max-height:calc(92dvmin - 2px);overflow:hidden}
+#sheet:has(.bio)>h2,#sheet:has(.bio)>.buttons{flex:none}
+#sheet:has(.bio)>.bio{flex:1;overflow:hidden}
+.bio .insight{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-right:3px;touch-action:pan-y}
+#sheet #guide{min-width:0}
+#guide>div{min-width:0}
+#guide b{line-height:1.2}
+#guideTabs button{white-space:normal;line-height:1.2}
+#sheet:has(#guideTabs){max-height:calc(92dvmin - 2px);overflow:auto}
+.who b{min-width:0;overflow:hidden;text-overflow:ellipsis;line-height:1.25}
+.who i{flex-shrink:0}
+.team small{min-width:0;white-space:normal;line-height:1.2;overflow-wrap:anywhere}
+.team small:before{flex-shrink:0}
+#time{font-family:var(--font);letter-spacing:0;line-height:1.2}
+#shotclock{font-size:clamp(9px,1.15dvmax,14px);line-height:1.18}
+#tip,#signal,#talent{white-space:normal;text-align:center;line-height:1.25;overflow-wrap:break-word}
+#talent{max-width:38%;letter-spacing:0}
+#pad button>span,#touch.arranged #pad button span,#layoutPanel [data-control] span{
+ max-width:calc(100% + 4px);white-space:normal;line-height:1.12;text-align:center;
+ font-size:clamp(9px,calc(.16 * var(--size,var(--diam,64px))),16px);padding-inline:3px;
+}
+#layoutPanel [data-control=joystick] span{max-width:95%;font-size:clamp(10px,calc(.10 * var(--size)),15px)}
+#layoutPanel .layoutBar strong{font-size:1.12em;letter-spacing:0}
+#layoutPanel .layoutBar small{font-size:.78em;white-space:normal;max-width:18em}
+#layoutPanel .layoutBar button{padding-inline:.6em}
+#layoutPanel label{font-size:.92em;max-width:9em;white-space:normal;line-height:1.1}
+#layoutPanel .layoutHint{max-width:84%;white-space:normal;text-align:center;line-height:1.2}
+#relay .lineup b,#relay .lineup span,#relay .lineup em{min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.1}
+#relay .lineup b{font-size:1em}
+#relay .lineup em{max-width:6.2em;font-size:.78em}
+#relay .teamFoot button,#relay .teamBar button{white-space:normal;line-height:1.12;padding-inline:.35em}
+#relay .teamFoot button.gold{letter-spacing:0;font-size:1em}
+#teamPicks span{white-space:normal;text-align:center;line-height:1.15}
+#teamPicks b{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.results>div{overflow-wrap:anywhere}
+#cinema b{max-width:72%;white-space:normal;line-height:1.2;text-align:center}
+#sheet .figures{overflow-wrap:anywhere}
+@media(max-height:580px),(max-width:580px){
+ #plates .identity b{font-size:clamp(17px,min(3.7dvmax,8dvmin),31px)}
+ #plates .moves{font-size:clamp(9px,2.9dvmin,12px)}
+ #mapPick{max-width:26%}
+ .line h2{display:none}
+ .roles button{padding-inline:clamp(4px,.9dvmax,10px);font-size:clamp(10px,2.95dvmin,13px)}
+ #categories button{font-size:clamp(9px,2.8dvmin,13px);padding:4px clamp(2px,.6dvmax,7px)}
+ #random{font-size:clamp(9px,2.8dvmin,12px);padding:0 2px}
+ .actions button{font-size:clamp(10px,3.4dvmin,17px)}
+ .actions button svg{display:none}
+ #rules,#level{font-size:clamp(10px,3.1dvmin,15px)}
+ #modal:has(.bio){height:92dvmin}
+ #sheet:has(.bio){height:100%;padding-block:clamp(6px,2dvmin,14px)}
+ #sheet .bio{grid-template-columns:minmax(0,24%) minmax(0,1fr)}
+ #sheet .playerModel{min-height:0}
+ #sheet .ratings{grid-template-columns:repeat(3,minmax(0,1fr));gap:3px 7px;padding:5px 7px}
+ #sheet .ratings label{font-size:clamp(9px,2.75dvmin,11px)}
+ #sheet .ability{grid-template-columns:clamp(47px,13.5dvmin,74px) minmax(0,1fr)}
+ #sheet .ability p{font-size:clamp(11px,3dvmin,13px);line-height:1.25}
+ #sheet:has(.bio) .buttons button{font-size:clamp(10px,3.15dvmin,15px);height:clamp(29px,9.6dvmin,42px)}
+ #layoutPanel .layoutBar small{display:none}
+ #layoutPanel .layoutBar strong{font-size:1em}
+ #relay .lineup b{font-size:.92em}
+ #relay .lineup span,#relay .lineup em{font-size:.72em}
+}
+@media(max-height:340px),(max-width:340px){
+ header h1{font-size:18px}
+ header h1 small{display:none}
+ header nav{gap:5px}
+ header #help{font-size:10px;padding:0 5px}
+ .line{gap:3px}
+ #categories small{padding:0 .2em}
+ #plates .identity b{font-size:clamp(15px,6.6dvmin,23px)}
+ #layoutPanel label{max-width:6.4em;font-size:.8em}
+}

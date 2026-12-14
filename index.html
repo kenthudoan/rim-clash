@@ -100,10 +100,10 @@
    <button data-pace="sprint" aria-label="Bứt tốc" title="Bứt tốc"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="4" r="2.2" fill="currentColor" stroke="none"/><path d="m6 9 3-3 6 1.5 2.5 4H22M15 7.5l-5 6 5.5 2.2L13 22M10 13.5l-3 4H2M2 12h3"/></svg></button>
   </div>
   <button id="keyHelp" aria-label="Xem điều khiển" aria-keyshortcuts="H" title="Xem điều khiển (H)">
-   <span class="moveKeys"><kbd>WASD</kbd> / Phím mũi tên · Di chuyển</span>
-   <span class="speedKeys"><kbd>Shift</kbd> Giữ để bứt tốc</span>
+   <span class="moveKeys"><kbd>WASD</kbd> / Mũi tên · Di chuyển</span>
+   <span class="speedKeys"><kbd>Shift</kbd> Bứt tốc</span>
    <span class="shotKeys"><kbd>J</kbd> / Space · Ném</span>
-   <span class="hintKeys"><kbd>H</kbd> Phím　<kbd>Esc</kbd> Menu</span>
+   <span class="hintKeys"><kbd>H</kbd> Phím · <kbd>Esc</kbd> Menu</span>
   </button>
   <div id="pad"></div>
  </div>
@@ -143,7 +143,7 @@
 // Ask the live site, not the offline inventory. Never interrupt a game or
 // connected room. A short-lived shared probe covers launch and room entry.
 function updateLink(number='',build=Rooms.revision){
- const base=location.protocol==='file:'?'https://kenthudoan.github.io/rim-rush/':location.href;
+ const base=location.protocol==='file:'?'https://bstyyd.github.io/rim-rush/':location.href;
  const url=new URL('start.html',base);
  url.searchParams.set('rr',build);
  if(/^\d{6}$/.test(number))url.hash='room='+number;

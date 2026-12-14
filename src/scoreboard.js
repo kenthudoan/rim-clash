@@ -103,21 +103,21 @@ const HUD=(()=>{
     flag(bar,'spent',p.tired);flag(bar,'low',!p.tired&&n<25);flag(bar,'running',running&&!p.tired);flag(bar,'back',p.post)
    }
    const label=p.hot?'Nóng tay '+ceil(p.hot/60)+'s':p.energy>=100?'Nóng tay sẵn sàng':'Năng lượng '+floor(p.energy)+'%';
-   const who=on?(i?'Tấn công rổ trái':'Tấn công rổ phải'):s.owner<0?'':'Phòng thủ';
-   text(info,p.exposed>0?'Mất thăng bằng · Cẩn thận mất bóng':p.post&&p.pressure>5?'Áp lực đánh lưng '+ceil(p.pressure)+'%':rack?'Trúng '+s.stats[0].made+' / '+s.stats[0].shots:(who?who+' · ':'')+label)
+   const who=on?(i?'Rổ trái':'Rổ phải'):s.owner<0?'':'Phòng thủ';
+   text(info,p.exposed>0?'Mất thăng bằng':p.post&&p.pressure>5?'Áp lực đánh lưng '+ceil(p.pressure)+'%':rack?'Trúng '+s.stats[0].made+' / '+s.stats[0].shots:(who?who+' · ':'')+label)
   }
   const sec=ceil(s.time/60);
   text(left,s.score[0]);text(right,rack?30:s.score[1]);
-  text(clock,gym?'Tập':s.extra?'Hiệp phụ':duel&&!s.timed?s.target+'điểm':floor(sec/60)+':'+String(sec%60).padStart(2,'0'));
+  text(clock,gym?'Tập':s.extra?'Hiệp phụ':duel&&!s.timed?s.target+' điểm':floor(sec/60)+':'+String(sec%60).padStart(2,'0'));
   flag(clock,'urgent',!gym&&(!duel||s.timed)&&!s.extra&&sec<=10);
   flag(shot,'urgent',duel&&s.owner>=0&&s.shotClock<=240);
   if(duel){
-   text(shot,s.extra?'Bóng kế quyết định':s.owner<0?'Đạt trước '+s.target+' điểm':(s.shotClock<=240?(ceil(s.shotClock/6)/10).toFixed(1):ceil(s.shotClock/60))+'s Tấn công')
+   text(shot,s.extra?'Bóng kế quyết định':s.owner<0?'Đạt trước '+s.target+' điểm':(s.shotClock<=240?(ceil(s.shotClock/6)/10).toFixed(1):ceil(s.shotClock/60))+'s công')
   }else if(gym){
    text(shot,s.gym.lesson?s.gym.passes+' / '+s.gym.tries+' Đạt':s.stats[0].made+' / '+s.stats[0].shots+' Trúng')
   }else{
    const n=min(24,max(0,s.rack.index-(s.phase==='next'||s.phase==='over'?1:0)));
-   text(shot,'Vòng '+(n+1)+' / 25 bóng');
+   text(shot,'Bóng '+(n+1)+' / 25');
    const spot=floor(n/5);
    text(rackInfo,['Góc trái','Cánh trái','Chính diện','Cánh phải','Góc phải'][spot]+' · '+(spot+1)+' / 5');
    balls.forEach((el,i)=>{
@@ -220,7 +220,7 @@ const HUD=(()=>{
   if(own&&p.post){
    if(p.pressure>=56)return cue('Sắp mất thăng bằng · J ném / L thoát','Sắp mất thăng bằng, ném hoặc thoát đánh lưng');
    const hook=H.rimDistance(p)<186&&(u.kg>=103||u.footwork==='post');
-   return cue('K Xoay người · J '+(hook?'Móc bóng':'Xoay người bật ném'),'Chạm Xoay người để thoát · '+(hook?'Móc bóng':'Xoay ném')+'ném')
+   return cue('K Xoay người · J '+(hook?'Móc bóng':'Xoay người bật ném'),'Chạm Xoay người để thoát · '+(hook?'Móc bóng':'Xoay ném')+' để ném')
   }
   if(own&&H.wall(s,p))return cue('Đường bị chặn · K thoát / L đánh lưng','Đường bị chặn, chạm Đổi hướng hoặc Đánh lưng');
   if(own&&q.act?.kind==='steal'&&H.active(s,q.side))return cue('K Thoát kèm · L che bóng','Chạm Thoát kèm hoặc Đánh lưng che bóng');

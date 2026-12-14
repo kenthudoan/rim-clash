@@ -4,7 +4,7 @@
 const TouchLayout=(()=>{
  const touch=$('#touch'),gears=$('#pace'),help=$('#keyHelp');
  const compact=matchMedia('(pointer:coarse),(any-pointer:coarse),(max-width:900px),(max-height:530px)');
- const labels={joystick:'Cần di chuyển',shoot:'Ném',burst:'Đổi hướng',rush:'Lao rổ',skill:'Tuyệt kỹ',heat:'Nóng tay',post:'Đánh lưng'};
+ const labels={joystick:'Cần lái',shoot:'Ném',burst:'Đổi hướng',rush:'Lao rổ',skill:'Tuyệt kỹ',heat:'Nóng tay',post:'Đánh lưng'};
  const keys=Object.keys(labels);
  const columns=[['shoot','skill'],['burst','rush'],['post','heat']];
  const sizes={shoot:1.29,skill:1.06,burst:1,rush:1,post:.95,heat:.95};

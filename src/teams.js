@@ -222,7 +222,7 @@ globalThis.Teams=(()=>{
   const list=roster.slice(page*10,page*10+10);
   popup('Chọn cầu thủ của tôi','<div id="teamPicks">'+list.map(p=>
    '<button data-hero="'+p.id+'" aria-pressed="'+(p.id===mine)+'">'+avatar(p.id)+'<b>'+p.title+'</b>'+
-   '<span>Phòng thủ ngoài '+p.perimeter+' · Phòng thủ trong '+p.interior+'</span></button>').join('')+
+   '<span>Thủ ngoài '+p.perimeter+' · Thủ trong '+p.interior+'</span></button>').join('')+
    '</div><div class="teamPages">'+[0,1,2,3].map(i=>'<button data-page="'+i+'" aria-pressed="'+(i===page)+'">'+
    (i*10+1)+' – '+Math.min(39,i*10+10)+'</button>').join('')+'</div>');
   for(const b of sheet.querySelectorAll('[data-hero]'))b.onclick=()=>{
@@ -231,15 +231,15 @@ globalThis.Teams=(()=>{
   for(const b of sheet.querySelectorAll('[data-page]'))b.onclick=()=>pick(+b.dataset.page)
  }
  function results(){
-  popup('Kết quả các vòng','<div class="results">'+room.history.map((h,i)=>'<div><span>Vòng '+(i+1)+' vòng</span><b class="'+(!h.win?'goldText':'')+'">'+
+  popup('Kết quả các vòng','<div class="results">'+room.history.map((h,i)=>'<div><span>Vòng '+(i+1)+'</span><b class="'+(!h.win?'goldText':'')+'">'+
    roster[h.picks[0]].title+'</b><strong>'+h.score.join(' ∶ ')+'</strong><b class="'+(h.win?'goldText':'')+'">'+
-   roster[h.picks[1]].title+'</b><span>'+(h.forfeit?'Xử thua do rời trận':names[h.win]+'thắng')+'</span></div>').join('')+'</div>')
+   roster[h.picks[1]].title+'</b><span>'+(h.forfeit?'Xử thua do rời trận':names[h.win]+' thắng')+'</span></div>').join('')+'</div>')
  }
  function paint(){
   const inLobby=room.phase==='lobby',done=room.phase==='done',u=me(),pos=mineAt(),host=isHost();
   const last=room.history.at(-1),total=R.people(room).length;
   const caption=inLobby?'Chạm ô trống để vào đội · Chạm ghế của nhau để đổi chỗ':room.phase==='sync'?'Đang đồng bộ cầu thủ và luật…':
-   (last?(last.forfeit?'Xử thua do rời trận · ':'')+last.score.join(' ∶ ')+' '+names[last.win]+'thắng vòng '+room.history.length+' vòng':'');
+   (last?(last.forfeit?'Xử thua do rời trận · ':'')+last.score.join(' ∶ ')+' '+names[last.win]+' thắng vòng '+room.history.length:'');
   const rows=side=>Array.from({length:count},(_,n)=>{
    const i=n*2+side,v=room.slots[i],ai=!v&&room.fill;
    const cls=i===pos?'self':v?.out?'out':v&&v===active[side]&&!inLobby?'up':'';
@@ -255,7 +255,7 @@ globalThis.Teams=(()=>{
    '<b>'+(done?(i===room.champ?'Đương kim':''):(pos&1)===i?'Đội của tôi':'')+'</b></div>'+rows(i)+'</div>').join('');
   const foot=inLobby?'<button id="pickTeam">'+avatar(mine)+'<b>Đổi cầu thủ</b></button>'+
    '<button id="relayMap" '+(!host?'disabled':'')+'>'+stages[room.map]+'</button>'+
-   '<button id="relayRules" title="'+ruleText(room.rules)+'">'+room.rules.target+' điểm · '+(room.rules.timed?'90 giây':'Không giới hạn')+'</button>'+
+   '<button id="relayRules" title="'+ruleText(room.rules)+'">'+room.rules.target+' điểm · '+(room.rules.timed?'90 giây':'Không giờ')+'</button>'+
    (host?'<button id="fill" aria-pressed="'+room.fill+'">CPU bổ sung '+(room.fill?'Bật':'Tắt')+'</button>'+
    '<button id="teamStart" class="gold" '+(R.canStart(room)?'':'disabled')+'>'+(!room.fill&&total<count*2?'Còn thiếu '+(count*2-total)+' người':R.canStart(room)?'Bắt đầu':'Chờ sẵn sàng')+'</button>':
    '<button id="teamReady" class="gold">'+(u.ready?'Hủy sẵn sàng':'Sẵn sàng')+'</button>'):

@@ -97,7 +97,7 @@ globalThis.Showcase=(()=>{
   let paused=false,done=false,slow=half,last=0,carry=0,result={};
   function showRate(){
    $('#slowPlay').textContent=slow?'Tốc độ thường':'Nửa tốc độ';
-   surface.querySelector('.demoTag').textContent=(def?'Phòng thủ':'Tấn công')+'Minh họa'+(slow?' · 0.5×':'')
+   surface.querySelector('.demoTag').textContent=(def?'Phòng thủ':'Tấn công')+' · Minh họa'+(slow?' · 0.5×':'')
   }
   function badge(){
    action.innerHTML=done?'Phát lại':icon(paused?'play':'pause');
@@ -109,7 +109,7 @@ globalThis.Showcase=(()=>{
    if(outcome)return {steal:'Cướp bóng thành công',block:'Chắn bóng thành công',basket:'Trúng +'+s.score[0],board:'Box-out bắt bóng'}[outcome];
    if(skill==null||skill<0){
     if(def)return take.hint+' · Tuyệt kỹ I';
-    return ['Chính diện','Cánh','Dưới rổ','Gần rổ','Góc sân','Siêu xa'][take.position]+' · '+(take.hold?'Giữ':'Chạm')+'Tuyệt kỹ I'
+    return ['Chính diện','Cánh','Dưới rổ','Gần rổ','Góc sân','Siêu xa'][take.position]+' · '+(take.hold?'Giữ':'Chạm')+' Tuyệt kỹ I'
    }
    if(take.box&&s.frame>skill+44)return 'Giữ box-out, bấm J bật bắt bóng';
    if(take.hold)return release<0?'Giữ Tuyệt kỹ I, thả ở vùng xanh':'Thả Tuyệt kỹ I';

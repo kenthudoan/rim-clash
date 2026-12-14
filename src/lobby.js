@@ -6,7 +6,7 @@ let roundSeed=1;
 const newSeed=()=>crypto.getRandomValues(new Uint32Array(1))[0]||1;
 let series=[0,0],matchRules=Hoops.rules(),savedRules=null;
 const rulesEqual=(a,b)=>Relay.validRules(a)&&Relay.validRules(b)&&a.target===b.target&&a.timed===b.timed;
-const ruleText=r=>'Đạt trước '+r.target+' điểm'+(r.timed?' · 90 giây':' · Không giới hạn');
+const ruleText=r=>'Chạm mốc '+r.target+' điểm'+(r.timed?' · 90 giây':' · Không giới hạn');
 let conn=null, seat=0, linked=false, code='', ready=[false,false], cpuPick=1, session=0;
 let playing=false, paused=false, ended=false, state=null, countdown=0;
 const sound=(k,three=false)=>window.Sfx?.play(k,three);
@@ -27,8 +27,8 @@ function popup(title,html,exit=hide){
  modal.scrollTop=0;
 }
 
-const rateNames=[['three','3 điểm'],['mid','Trung ly'],['finish','Dứt điểm'],['dunk','Úp rổ'],['block','Chắn bóng'],['board','Rebound'],['steal','Cướp bóng'],['handle','Giữ bóng'],['pace','Tốc độ'],['perimeter','Phòng thủ ngoài'],['interior','Phòng thủ trong']];
-const spots=['3 điểm chính diện','Trung ly cánh','Úp rổ dưới rổ','Lên rổ cự ly gần','3 điểm góc sân','3 điểm siêu xa'];
+const rateNames=[['three','3 điểm'],['mid','Tầm trung'],['finish','Dứt điểm'],['dunk','Úp rổ'],['block','Chắn bóng'],['board','Rebound'],['steal','Cướp bóng'],['handle','Giữ bóng'],['pace','Tốc độ'],['perimeter','Thủ ngoài'],['interior','Thủ trong']];
+const spots=['3 điểm chính diện','Tầm trung cánh','Úp rổ dưới rổ','Lên rổ cự ly gần','3 điểm góc sân','3 điểm siêu xa'];
 const infoOf=p=>p.team+(p.no!==''?' · '+'Áo '+p.no:'')+' '+p.cm+' cm';
 let drawing=0,previewCleanup=null;
 function stopPreview(){
@@ -490,7 +490,7 @@ function openRules(){
   apply.disabled=!Hoops.validTarget(n);
   for(const b of sheet.querySelectorAll('[data-goal]'))b.setAttribute('aria-pressed',Number(b.dataset.goal)===n);
   $('#ruleInfo').textContent=apply.disabled?'Nhập số nguyên từ 1 đến 99.':
-   (Teams.active?'Mỗi vòng đạt trước ':'Đạt trước ')+n+' điểm để thắng.'+(time.checked?'Hết giờ, bên dẫn điểm thắng. Nếu hòa, đấu thêm một bóng.':'Không giới hạn tổng thời gian, mỗi lượt tấn công 14 giây.')+
+   (Teams.active?'Mỗi vòng đạt trước ':'Đạt trước ')+n+' điểm để thắng. '+(time.checked?'Hết giờ, bên dẫn điểm thắng. Nếu hòa, đấu thêm một bóng.':'Không giới hạn tổng thời gian, mỗi lượt tấn công 14 giây.')+
    (linked?'Sau khi đổi luật, cần sẵn sàng lại.':'')
  };
  input.oninput=()=>{time.checked=false;show()};
@@ -694,7 +694,7 @@ async function connect(n,size=1){
     sheet.appendChild(field);field.select();field.setSelectionRange(0,v.length);
     const ok=document.execCommand('copy');field.remove();if(!ok)throw Error('copy')
    }
-   if($('#copy'))$('#copy').textContent=localFile?'Đã sao chép mã phòng':'Đã sao chép liên kết mời'
+   if($('#copy'))$('#copy').textContent=localFile?'Đã sao chép mã phòng':'Đã sao chép lời mời'
   }catch{if($('#linkStatus'))$('#linkStatus').textContent='Không sao chép được, hãy chia sẻ mã phòng ở trên.'}
  });
  if((!Rooms.lan&&!window.Peer)||((size>1||n)&&!Teams.enter)){
