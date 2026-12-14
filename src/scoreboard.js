@@ -261,7 +261,8 @@ const HUD=(()=>{
   if(own&&H.wall(s,p))return cue('Đường bị chặn · K thoát / L đánh lưng','Đường bị chặn, chạm Đổi hướng hoặc Đánh lưng');
   if(own&&q.act?.kind==='steal'&&H.active(s,q.side))return cue('K Thoát kèm · L che bóng','Chạm Thoát kèm hoặc Đánh lưng che bóng');
   if(p.tired)return 'Cạn thể lực, hồi tới vạch mới bứt tốc được';
-  if(!own&&(q.x-p.x)*Motion.direction(q.side)>41)return cue('Shift + Di chuyển truy cản · J chắn','Đẩy cần hết để truy cản, chạm Chắn');
+  if(!own&&(q.x-p.x)*Motion.direction(q.side)>41)return p.guard&&p.chase?
+   cue('Đang truy cản · Đợi gom bóng, bấm J','Đang truy cản · Đợi gom bóng rồi chắn'):cue('Giữ K để truy cản · J chắn','Giữ Kèm để truy cản, chạm Chắn');
   if(s.mode==='gym'&&p.fresh>12)return own?'Tuyệt kỹ · '+u.off.label:'Tuyệt kỹ · '+u.def.label;
   if(!p.hot&&p.energy>=100&&s.mode!=='gym')return cue('Bấm O · ','Chạm Nóng tay · ')+u.heat.label;
   if(!own&&p.stance>=7&&H.wall(s,q))return cue('Chặn đường · Canh lúc gom bóng rồi bấm J','Chặn đường, đợi gom bóng rồi chắn');

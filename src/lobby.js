@@ -136,9 +136,9 @@ function explain(){
  const k=(key,word)=>'<kbd>'+key+'</kbd> '+word;
  const rows=[
   ['WASD','Di chuyển · Shift bứt tốc','Dùng WASD hoặc phím mũi tên. Trên điện thoại, đẩy nhẹ cần để đi bộ, đẩy hết để bứt tốc. Ba chế độ: Đi bộ, Tự động, Bứt tốc.'],
-  ['J','Ném / Chắn','Có thể dùng Space. Giữ nút ném, thả khi vạch vào vùng xanh. Khi thủ, đợi đối thủ gom bóng rồi bật chắn; bứt tốc để truy cản từ sau.'],
-  ['K','Đổi hướng / Kèm','Chạm để thoát kèm, chạm trước khi bật nhảy để giả ném. Khi thủ, giữ để tự động kèm; đứng vững để chặn đột phá thẳng.'],
-  ['L','Đánh lưng / Che bóng','Khi có bóng, chạm để đánh lưng. K xoay người, J xoay ném hoặc móc bóng gần rổ. Bị chặn vững sẽ mất thăng bằng; hãy ném hoặc xoay sớm khi áp lực tăng.'],
+  ['J','Ném / Chắn','Có thể dùng Space. Chạm để tự ném, giữ rồi thả ở vùng xanh. Ném 3 điểm cần đứng vững và tạo khoảng trống. Khi thủ, đợi đối thủ gom bóng rồi bật chắn.'],
+  ['K','Đổi hướng / Kèm','Chạm để thoát kèm, chạm trước khi bật nhảy để giả ném. Giữ Kèm để chặn đường. Nếu bị vượt, nhả hướng và giữ Kèm để tự bứt tốc truy cản, hao thể lực.'],
+  ['L','Đánh lưng / Che bóng','Khi có bóng, chạm để đánh lưng; cầu thủ to khỏe có thể tì qua người nhỏ hơn. K xoay người, J xoay ném hoặc móc bóng gần rổ. Áp lực cao thì ném hoặc xoay sớm.'],
   ['U','Lao rổ / Cướp','Cần đủ thể lực, gần rổ và đường lao trống để úp rổ; cố úp có thể hụt. Khi thủ, vòng sang bên và cướp lúc bóng thấp hoặc đối thủ mất thăng bằng.'],
   ['I','Tuyệt kỹ','Tuyệt kỹ công và thủ đổi theo quyền bóng, hồi chiêu riêng. Có thể giữ nút tuyệt kỹ ném bật để canh nhịp chính xác.'],
   ['O','Nóng tay','Khi đầy năng lượng vàng, kích hoạt trong 9 giây. Thanh thể lực xanh độc lập; nếu cạn, phải hồi tới vạch mới bứt tốc lại.'],

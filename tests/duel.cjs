@@ -29,7 +29,7 @@ async function verify(){
   await host.pressButton('#mapPick');await host.pressButton('[data-stage="3"]');
   await host.pressButton('#next');await host.pressButton('[data-id="10"]');
   await host.pressButton('#online');await host.pressButton('#create');
-  await host.waitForFunction(()=>document.querySelector('#roomCode')?.textContent.length===6||document.querySelector('#hint'));
+  await host.waitForFunction(()=>document.querySelector('#roomCode')?.textContent.length===6||document.querySelector('#roomForm:not([inert]) #hint'));
   const number=await host.locator('#roomCode').textContent({timeout:1000});
   assert.match(number,/^[0-9]{6}$/);
   await guest.goto(url+'#room='+number);

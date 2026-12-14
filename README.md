@@ -42,10 +42,10 @@ Chế độ cần Tự động đi bộ ở vòng trong, bứt tốc ở vòng n
 ## Phối hợp tấn công và phòng thủ
 
 - **Che bóng và đánh lưng:** Chạm Đánh lưng khi kèm sát để đưa bóng sang bên xa đối thủ, tiến về rổ tối đa 3 giây. Khi họ thò tay, xoay người để thoát hoặc giữ Xoay ném để canh xanh. Kobe mạnh fadeaway tầm trung, Shaq ít hao thể lực khi tì đè, Yao Ming có cú móc bóng điểm cao gần rổ.
-- **Bứt tốc và truy cản:** Thanh xanh ngọc là thể lực, Nóng tay màu vàng tích riêng. Nhả bứt tốc để hồi sức; nếu cạn phải đợi hồi tới vạch. Chừa thể lực để bật nhảy. Nếu bị vượt, truy cản đến bên hông rồi chắn khi đối thủ gom bóng.
-- **Chặn đường và cướp bóng:** Đứng giữa đối thủ và rổ, giữ Kèm; vòng cung dưới chân báo có thể chặn đột phá thẳng. Khi Bị chặn, đổi hướng hoặc dừng ném. Cướp lúc bóng ở bên mình gần chạm sàn. Cướp hụt cần hồi động tác; cướp từ sau khó thành công.
-- **Vòng ngoài:** Kèm sát, ném quá xa hoặc ném vội khi chạy làm tăng độ khó. Curry hợp chạy rồi dừng ném, Klay hợp bắt bóng hoặc đứng vững ném nhanh, Allen hợp ném góc. Khi thủ, áp sát gây nhiễu rồi canh thời điểm bật chắn.
-- **Áp lực đánh lưng:** Tì chặn liên tục tích áp lực; bên giữ bóng phải xoay, ném hoặc thoát trước khi mất thăng bằng. Bên thủ chờ dẫn bóng thấp ở bên hông để cắt; cả hai có thể tranh bóng bật ra. Thủ ngoài ảnh hưởng di chuyển ngang và gây nhiễu vòng ngoài; Thủ trong ảnh hưởng tì đè, đối kháng đột phá và bảo vệ rổ.
+- **Bứt tốc và truy cản:** Thanh xanh ngọc là thể lực, Nóng tay màu vàng tích riêng. Nhả bứt tốc để hồi sức; nếu cạn phải đợi hồi tới vạch. Chừa thể lực để bật nhảy. Nếu bị vượt, nhả hướng và giữ Kèm (K); còn thể lực thì cầu thủ tự tăng tốc về phía rổ để truy cản. Cũng có thể đẩy cần hết hoặc dùng Shift + hướng để cắt đường. Đợi đối thủ gom bóng rồi bấm Chắn (J).
+- **Chặn đường và cướp bóng:** Đứng giữa đối thủ và rổ, giữ Kèm; vòng cung dưới chân báo có thể chặn đột phá thẳng. Khi Bị chặn, đổi hướng hoặc dừng ném. Cướp lúc bóng ở bên mình gần chạm sàn. Không thể thò tay xuyên qua lưng đối thủ để cướp bóng từ chính phía sau; cướp hụt phải đợi động tác kết thúc mới tiếp tục kèm.
+- **Vòng ngoài:** Chạm Ném để tự ném; muốn ổn định hơn, hãy thoát kèm, đứng vững rồi giữ nút và thả trong vùng xanh. Trong đối kháng, “Đúng nhịp” chỉ xác nhận thời điểm thả: kèm sát, di chuyển, thiếu thể lực và khoảng cách quá xa vẫn có thể khiến cú 3 điểm bật vành. Curry hợp chạy rồi dừng ném, Klay hợp bắt bóng hoặc đứng vững ném nhanh, Allen hợp ném góc. Khi thủ, áp sát bằng Kèm rồi canh thời điểm bật chắn.
+- **Áp lực đánh lưng:** Chiều cao và cân nặng ảnh hưởng sức tì đè, móc bóng gần rổ, đối kháng úp rổ và box-out. Cầu thủ to khỏe có thể đẩy người nhỏ hơn vào sát rổ rồi chạm Ném để móc bóng. Gặp trung phong đứng vững, hãy đổi hướng: cố tì liên tục sẽ tích áp lực. Bên giữ bóng phải xoay, ném hoặc thoát trước khi mất thăng bằng. Bên thủ chờ dẫn bóng thấp ở bên hông để cắt; cả hai có thể tranh bóng bật ra. Thủ ngoài ảnh hưởng di chuyển ngang và gây nhiễu vòng ngoài; Thủ trong ảnh hưởng tì đè, đối kháng đột phá và bảo vệ rổ.
 - **Lao rổ và về thủ:** Sau ghi điểm, tiến bóng từ sân sau. Xa rổ, tuyệt kỹ úp rổ chỉ giúp áp sát; tầm bật, thể lực, góc, box-out và gây nhiễu ảnh hưởng kết quả. Úp hụt hoặc bật vành thì tranh bóng. Rebound tấn công sau chạm vành được 10 giây; tự lấy lại sau bị chắn hoặc ném không chạm gì giữ giờ còn lại.
 - **Can thiệp bóng:** Theo tham chiếu [luật NBA điều 11](https://official.nba.com/rule-no-11-basket-interference-goaltending/), chỉ tính khi chạm bóng trên vành, trong trụ phía trên rổ, đang rơi còn khả năng vào rổ hoặc bóng bật bảng đáp ứng điều kiện bảo vệ. Thủ phạm lỗi tính 2 hoặc 3 điểm theo vị trí ném; công phạm lỗi hủy điểm và đổi quyền giao; cả hai cùng phạm lỗi thì tranh bóng giữa sân. Không có thao tác kéo lưới hay rung trụ.
 - **Bài tập chuyên sâu:** Chọn Bài tập cạnh bảng điểm ở sân tập để luyện thoát cướp bóng, ghi điểm đánh lưng, bứt tốc truy cản và cản ném 3 điểm. Mỗi lượt có gợi ý, kết quả và tự trở về vị trí ban đầu.
@@ -162,7 +162,7 @@ Cách ném tham khảo [Basketball Stars: 1v1 và thử thách ném](https://pla
 
 ## Tra cứu đối đầu từng cầu thủ
 
-Chia theo lối chơi để dễ chọn trước trận. Trên PC dùng I kích hoạt tuyệt kỹ, trên điện thoại chạm Tuyệt kỹ bên phải. Tuyệt kỹ đổi theo quyền bóng. Giữ K để kèm, đợi đối thủ thật sự bật rồi J chắn. Nếu bị vượt, truy đến bên hông; quá xa thì chừa sức tranh rebound.
+Chia theo lối chơi để dễ chọn trước trận. Trên PC dùng I kích hoạt tuyệt kỹ, trên điện thoại chạm Tuyệt kỹ bên phải. Tuyệt kỹ đổi theo quyền bóng. Giữ K để kèm, đợi đối thủ thật sự bật rồi J chắn. Nếu bị vượt, nhả hướng và giữ Kèm để truy cản lấy lại vị trí; quá xa thì chừa sức tranh rebound.
 
 ### Vòng ngoài và dừng nhanh
 
@@ -214,7 +214,7 @@ Chia theo lối chơi để dễ chọn trước trận. Trên PC dùng I kích 
 | Cầu thủ | Khi có bóng | Cách phòng thủ |
 | --- | --- | --- |
 | Yao Ming | Đứng vững low post, đánh lưng nối móc bóng điểm cao | Chặn trước khi vào vùng cấm, buộc ném xa rổ |
-| Shaq | Tì lưng tiến, đợi đối thủ lệch trọng tâm rồi xoay úp | Đứng vững sớm, dịch ngang phòng xoay, không cướp từ sau |
+| Shaq | Tì đè người nhỏ hơn, tiến sát rổ rồi móc bóng; nếu đối thủ nhường đường thì xoay úp mạnh | Đứng vững sớm, dịch ngang phòng xoay, không cướp từ sau |
 | Olajuwon | Đánh lưng xoay đổi bên, hoặc Dream Shake rồi móc bóng | Giữ vững bước chân, đợi lần đổi bên cuối rồi bật |
 | Duncan | Tìm góc tầm trung từ cánh rồi ném bảng | Chiếm điểm ném bên hông, ép về giữa |
 | Aldridge | Đánh lưng xoay vai, ném tầm trung điểm cao | Áp sát khóa hướng xoay vai, hạn chế bật sớm từ xa |

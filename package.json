@@ -1,6 +1,6 @@
 {
   "name": "rim-rush",
-  "version": "3.0.3",
+  "version": "3.0.4",
   "description": "RIM RUSH — Bóng rổ đường phố 1v1, thi 3 điểm và đấu đội 3v3 / 5v5 đa thiết bị.",
   "private": true,
   "engines": {
@@ -9,7 +9,7 @@
   "scripts": {
     "start": "node tests/preview.cjs",
     "lan": "node tools/lan.cjs --wifi",
-    "test": "node --test tests/fonts.cjs tests/localization.cjs tests/hoops.cjs tests/pace.cjs tests/sync.cjs tests/lan.cjs tests/rules.cjs tests/relay.cjs && node tools/build-cache.cjs --check",
+    "test": "node --test tests/fonts.cjs tests/localization.cjs tests/hoops.cjs tests/pace.cjs tests/balance.cjs tests/sync.cjs tests/lan.cjs tests/rules.cjs tests/relay.cjs && node tools/build-cache.cjs --check",
     "test:drills": "node tests/drills.cjs",
     "test:startup": "node tests/boot.cjs && node tests/stream.cjs",
     "test:upgrade": "node tests/upgrade.cjs",
