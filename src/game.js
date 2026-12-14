@@ -53,9 +53,9 @@ function train(opts){
 function lessonMenu(){
  if(!playing||state.mode!=='gym'||linked||ended||modal.open)return;
  controls.reset();paused=true;
- popup('专项训练','<div id="lessonGrid">'+lessons.slice(1).map(([name,hint],i)=>
+ popup('Bài tập chuyên sâu','<div id="lessonGrid">'+lessons.slice(1).map(([name,hint],i)=>
   '<button data-lesson="'+(i+1)+'" aria-pressed="'+(gymOptions.lesson===i+1)+'"><b>'+name+'</b><span>'+hint+'</span></button>').join('')+
-  '</div><div class="buttons"><button class="secondary" data-lesson="0">自由练习</button><button class="primary" id="backCourt">继续练习</button></div>',resume);
+  '</div><div class="buttons"><button class="secondary" data-lesson="0">Tập tự do</button><button class="primary" id="backCourt">Tiếp tục tập</button></div>',resume);
  for(const button of document.querySelectorAll('[data-lesson]'))button.onclick=()=>{
   train({lesson:Number(button.dataset.lesson)});resume()
  };
@@ -79,7 +79,7 @@ function gameEvent(e){
   case 'rim':sound('rim');pulse(10);break;
   case 'slam':sound('land');pulse(36);break;
   case 'basket':sound(e.swish?'swish':'basket',e.three);if(who&&!e.dunk)pulse(22);break;
-  case 'overtime':toast('加时 · 下一球决胜');sound('start');break;
+  case 'overtime':toast('Hiệp phụ · Bóng kế quyết định');sound('start');break;
   case 'tip':sound('catch');break;
   case 'turn':case 'violation':sound('whistle');break
  }
@@ -90,8 +90,8 @@ function recordRack(points){
  try{
   const old=Motion.clamp(Number(localStorage.getItem(key))||0,0,30);
   if(points>old)localStorage.setItem(key,String(points));
-  return points>old?'刷新纪录':'个人最佳 '+old+' 分'
- }catch{return '五点投篮'}
+  return points>old?'Kỷ lục mới':'Kỷ lục cá nhân '+old+' điểm'
+ }catch{return 'Ném 5 vị trí'}
 }
 function finish(){
  if(ended||!playing||state.winner===null)return;
@@ -107,23 +107,23 @@ function finish(){
   // Reuse the displayed jersey without fetching an opposite view at the buzzer.
   const id=choices[win],{sprite,flip}=matchupArt(id,win,compactArt);
   const photo=sprite.complete&&sprite.naturalWidth?sprite:faceAt(id);
-  const text=rack?state.score[0]+' / 30 分':won?'对决胜利':'对决失利';
-  const end=rack?'三分挑战':state.extra?'加时决胜':state.score[win]>=state.target?'率先达标':'终场';
-  const score=rack?best+'　'+roster[id].title:linked?scoreline():stages[stage]+'　·　'+modes[difficulty][0];
+  const text=rack?state.score[0]+' / 30 điểm':won?'Chiến thắng':'Thất bại';
+  const end=rack?'Thi 3 điểm':state.extra?'Quyết thắng hiệp phụ':state.score[win]>=state.target?'Đạt mục tiêu trước':'Hết trận';
+  const score=rack?best+' '+roster[id].title:linked?scoreline():stages[stage]+' · '+modes[difficulty][0];
   const st=state.stats[seat];
-  const info=rack?[[st.made+' / '+st.shots,'投中 / 出手'],[st.perfect,'完美出手'],[st.best,'最高连中']]:
-   [[st.made+'/'+st.shots,'我的命中'],[st.threes+'/'+st.dunks,'三分 / 扣篮'],[st.blocks+' / '+st.steals+' / '+st.rebounds,'盖帽 / 抢断 / 篮板']];
+  const info=rack?[[st.made+' / '+st.shots,'Trúng / Ném'],[st.perfect,'Ném hoàn hảo'],[st.best,'Chuỗi trúng dài nhất']]:
+   [[st.made+'/'+st.shots,'Số lần trúng'],[st.threes+'/'+st.dunks,'3 điểm / Úp rổ'],[st.blocks+' / '+st.steals+' / '+st.rebounds,'Chắn / Cướp / Rebound']];
   const details=rack?
-   '<div class="rackcard">'+Array.from({length:5},(_,i)=>'<div><b>'+['左底角','左翼','弧顶','右翼','右底角'][i]+'</b><span>'+Array.from({length:5},(_,j)=>{
+   '<div class="rackcard">'+Array.from({length:5},(_,i)=>'<div><b>'+['Góc trái','Cánh trái','Chính diện','Cánh phải','Góc phải'][i]+'</b><span>'+Array.from({length:5},(_,j)=>{
     const v=state.rack.marks[i*5+j];return '<i class="'+(v===0?'miss':v?'made':'')+'">'+(v==null?'·':v||'×')+'</i>'
    }).join('')+'</span></div>').join('')+'</div>':
-   '<div class="survivors">'+state.p.map((p,i)=>'<span><em>'+(i===seat?'我':linked?'好友':'CPU')+'</em> '+roster[p.id].title+'　'+state.score[i]+' 分</span>').join('')+'</div>';
+   '<div class="survivors">'+state.p.map((p,i)=>'<span><em>'+(i===seat?'Tôi':linked?'Bạn':'CPU')+'</em> '+roster[p.id].title+' '+state.score[i]+' điểm</span>').join('')+'</div>';
   const body='<div id="recap" class="'+(won?'won':'lost')+'" style="--accent:'+roster[id].color+'">'+
    '<div class="podium"><img src="'+photo.getAttribute('src')+'" style="transform:scaleX('+flip+')" alt="">'+
-   '<div><small>'+end+(rack?'　/　花球命中 '+st.bonus:('　/　'+state.score.join(' ∶ ')))+'</small>'+
+   '<div><small>'+end+(rack?' / Bóng thưởng trúng '+st.bonus:(' / '+state.score.join(' ∶ ')))+'</small>'+
    '<b>'+text+'</b><span>'+score+'</span></div></div>'+details+
    '<div class="figures">'+info.map(([v,n])=>'<div><b>'+v+'</b>'+n+'</div>').join('')+'</div>'+
-   '<div class="buttons"><button class="primary" id="again">'+(linked?'回房再战':'再来一局')+'</button><button class="secondary" id="out">'+(linked?'退出房间':'重新选人')+'</button></div></div>';
+   '<div class="buttons"><button class="primary" id="again">'+(linked?'Về phòng':'Chơi lại')+'</button><button class="secondary" id="out">'+(linked?'Rời phòng':'Chọn lại')+'</button></div></div>';
   popup(text,body,null);
   if(photo!==sprite){
    const card=$('.podium img');
@@ -142,18 +142,18 @@ function pauseMenu(){
  const gym=state.mode==='gym',rack=state.mode==='rack';
  const me=roster[choices[seat]];
  const extra=gym?'<div class="drillbar">'+spots.map((s,i)=>'<button data-spot="'+i+'" aria-pressed="'+(gymOptions.spot===i)+'">'+s+'</button>').join('')+
-  '<button id="free" aria-pressed="'+gymOptions.free+'"></button><button id="newStats">重置统计</button></div>':
-  rack?'<p>60 秒内每个点位投 5 球，花球计 2 分。按住投篮，白线进绿区时松手。</p>':
-  '<p class="mySkill"><strong>'+me.off.label+'</strong>　'+me.off.description+'<br><strong>'+me.def.label+'</strong>　'+me.def.description+'</p>';
- popup(linked?'好友对决':gym?'练习场':rack?'三分挑战':'已暂停',
-  (Teams.active?'<p>'+Teams.caption()+' · '+ruleText(state)+'。'+(Teams.host?'房主退出将解散房间。':'退出将失去席位。')+'</p>':linked?'<p>'+scoreline()+'　'+latencyText()+'　联机仍在继续，退出将结束双方对局。</p>':'')+extra+settingsRow()+
-  '<div class="buttons"><button class="primary" id="resume">继续游戏</button><button class="secondary" id="how">操作按键</button><button class="secondary" id="quit">'+(linked?'退出房间':'返回选人')+'</button></div>',resume);
+  '<button id="free" aria-pressed="'+gymOptions.free+'"></button><button id="newStats">Đặt lại thống kê</button></div>':
+  rack?'<p>Trong 60 giây, mỗi vị trí ném 5 bóng, bóng thưởng 2 điểm. Giữ nút ném rồi thả khi vạch trắng vào vùng xanh.</p>':
+  '<p class="mySkill"><strong>'+me.off.label+'</strong> '+me.off.description+'<br><strong>'+me.def.label+'</strong> '+me.def.description+'</p>';
+ popup(linked?'Đấu bạn bè':gym?'Sân tập':rack?'Thi 3 điểm':'Đã tạm dừng',
+  (Teams.active?'<p>'+Teams.caption()+' · '+ruleText(state)+'. '+(Teams.host?'Chủ phòng thoát sẽ giải tán phòng.':'Thoát sẽ mất vị trí.')+'</p>':linked?'<p>'+scoreline()+' '+latencyText()+' Trận online vẫn tiếp diễn. Thoát sẽ kết thúc trận của cả hai.</p>':'')+extra+settingsRow()+
+  '<div class="buttons"><button class="primary" id="resume">Tiếp tục</button><button class="secondary" id="how">Điều khiển</button><button class="secondary" id="quit">'+(linked?'Rời phòng':'Chọn lại')+'</button></div>',resume);
  feedbackMenu();
  if(gym){
   document.querySelectorAll('[data-spot]').forEach((b,i)=>b.onclick=()=>{train({spot:i,lesson:0});resume()});
   const free=$('#free');
-  free.textContent=gymOptions.free?'自动回球':'抢篮板';
-  free.onclick=()=>{train({free:!gymOptions.free,lesson:0});resume();toast(gymOptions.free?'已开启自由抢板':'单人投失后自动回球')};
+  free.textContent=gymOptions.free?'Tự trả bóng':'Tranh rebound';
+  free.onclick=()=>{train({free:!gymOptions.free,lesson:0});resume();toast(gymOptions.free?'Đã bật tranh rebound tự do':'Chơi đơn tự trả bóng khi ném trượt')};
   wire('#newStats',()=>start())
  }
  wire('#how',explain);wire('#resume',resume);wire('#quit',()=>linked?leaveRoom():home())
@@ -330,7 +330,7 @@ function askCache(worker,what){
 function pauseCache(on){
  packStopped=on;
  try{localStorage.setItem('rim-cache-paused',on?'1':'0')}catch{}
- if(on){++packSerial;setInstallNote('继续下载离线包',()=>pauseCache(false))}
+ if(on){++packSerial;setInstallNote('Tiếp tục tải gói offline',()=>pauseCache(false))}
  else fillCache()
 }
 async function fillCache(){
@@ -345,37 +345,37 @@ async function fillCache(){
    const {done,total,failed}=result;
    if(!Number.isInteger(total)||!Number.isInteger(done))throw Error('cache unavailable');
    if(done===total){
-    setInstallNote('已可离线单人游玩');upgradeArt();return
+    setInstallNote('Đã có thể chơi đơn offline');upgradeArt();return
    }
    const status=done+' / '+total;
-   if(packStopped||!navigator.onLine){setInstallNote('继续下载 '+status,()=>pauseCache(false));return}
+   if(packStopped||!navigator.onLine){setInstallNote('Tiếp tục tải '+status,()=>pauseCache(false));return}
    if(failed&&++failures>2)throw Error('network failure');
    if(!failed)failures=0;
-   setInstallNote('下载中 '+status+' · 点此暂停',()=>pauseCache(true));
+   setInstallNote('Đang tải '+status+' · Chạm để tạm dừng',()=>pauseCache(true));
    op='rim:more';
    if(failed)await new Promise(resolve=>setTimeout(resolve,1500))
   }
  }catch{
-  if(key===packSerial)setInstallNote('继续下载离线包',()=>pauseCache(false))
+  if(key===packSerial)setInstallNote('Tiếp tục tải gói offline',()=>pauseCache(false))
  }
 }
 async function installOffline(){
- setInstallNote('正在检查离线包');
+ setInstallNote('Đang kiểm tra gói offline');
  try{
   const sw=await navigator.serviceWorker.register('./sw.js?rr='+Rooms.revision,{updateViaCache:'none'})
    .catch(()=>navigator.serviceWorker.getRegistration());
   if(!sw)throw Error('No active worker');
   function check(){
-   if(sw.waiting?.state==='installed'){++packSerial;setInstallNote('新版就绪 · 点此更新',()=>location.assign(updateLink(code)))}
-   else if(sw.installing)setInstallNote(sw.active?'正在更新游戏':'正在准备离线包');
+   if(sw.waiting?.state==='installed'){++packSerial;setInstallNote('Có bản mới · Chạm để cập nhật',()=>location.assign(updateLink(code)))}
+   else if(sw.installing)setInstallNote(sw.active?'Đang cập nhật game':'Đang chuẩn bị gói offline');
    else if(navigator.serviceWorker.controller)fillCache();
-   else if(!sw.active)setInstallNote('重试下载离线包',installOffline)
+   else if(!sw.active)setInstallNote('Thử tải lại gói offline',installOffline)
   }
   const watch=()=>{sw.installing?.addEventListener('statechange',check);check()};
   sw.addEventListener('updatefound',watch);
   navigator.serviceWorker.addEventListener('controllerchange',()=>{check();checkedAt=0;checkRelease()});
   watch()
- }catch{setInstallNote('重试下载离线包',installOffline)}
+ }catch{setInstallNote('Thử tải lại gói offline',installOffline)}
 }
 window.finishOpening?.();
 addEventListener('load',()=>{
@@ -383,6 +383,6 @@ addEventListener('load',()=>{
  if((coldStart&&!metered)||prefs.detail==='high')upgradeArt();
  if(window.rimArt||location.protocol==='file:'||Rooms.lan||!window.isSecureContext||!('serviceWorker' in navigator))return;
  // The full pack is optional on a slow or metered first visit.
- if(metered)setInstallNote('下载离线包 · 约 21 MB',installOffline);
+ if(metered)setInstallNote('Tải gói offline · Khoảng 21 MB',installOffline);
  else installOffline()
 },{once:true});

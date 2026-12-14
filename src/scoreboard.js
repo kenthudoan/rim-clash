@@ -4,7 +4,7 @@ const HUD=(()=>{
  const pad=$('#pad'),hud=$('#hud'),hint=$('#tip'),practice=$('#training'),signal=$('#signal'),pause=$('#pause');
  const {ceil,floor,round,min,max}=Math;
  const H=Hoops;
- const roles=['投篮','变向','冲筐','招牌','热手','背打'];
+ const roles=['Ném','Đổi hướng','Lao rổ','Tuyệt kỹ','Nóng tay','Đánh lưng'];
  const perk=$('#talent');
  const text=(el,t)=>{t=String(t);if(el.textContent!==t)el.textContent=t};
  const prop=(el,k,v)=>{if(el.style.getPropertyValue(k)!==v)el.style.setProperty(k,v)};
@@ -23,7 +23,7 @@ const HUD=(()=>{
   const {el,pic,label,number}=actions[i];
   if(name!==label.textContent){
    text(label,name);el.setAttribute('aria-label',name);
-   el.title=el.dataset.key+(i===0?' / 空格':'')+' · '+(i===5&&name==='背打'?'持球时背打，再按退出':name)
+   el.title=el.dataset.key+(i===0?' / Space':'')+' · '+(i===5&&name==='Đánh lưng'?'Đánh lưng khi có bóng, bấm lại để thoát':name)
   }
   if(graphic!==actions[i].graphic){
    const cols=i===4?4:3;
@@ -51,8 +51,8 @@ const HUD=(()=>{
  function init(s){
   game.dataset.mode=s.mode;flag(game,'lesson',false);
   const team=(p,i)=>'<div class="team '+(i?'right':'')+'"><img alt="" src="'+mediaUrl('h'+p.id)+'"><div>'+
-   '<div class="who"><i>'+(Teams.active&&(Teams.bench||i!==seat)?i?'紫':'赤':i===seat?'我':linked?'好友':s.mode==='gym'?'陪练':'CPU')+'</i><b>'+roster[p.id].title+'</b></div>'+
-   '<div class="energy"><i></i></div><div class="fuel"><em>'+icon('bolt')+'<span>冲刺</span></em>'+
+   '<div class="who"><i>'+(Teams.active&&(Teams.bench||i!==seat)?i?'Tím':'Đỏ':i===seat?'Tôi':linked?'Bạn':s.mode==='gym'?'Đối tác tập':'CPU')+'</i><b>'+roster[p.id].title+'</b></div>'+
+   '<div class="energy"><i></i></div><div class="fuel"><em>'+icon('bolt')+'<span>Bứt tốc</span></em>'+
    '<div><i></i></div><b>100</b></div><small></small></div></div>';
   const rightSide=s.mode==='rack'?'<div class="soloPanel"><b></b><div class="rackline">'+
    '<i></i>'.repeat(5)+'</div></div>':team(s.p[1],1);
@@ -67,9 +67,9 @@ const HUD=(()=>{
   show(signal,false);show(perk,false);
   text(hint,'');
   if(s.mode==='gym'){
-   slot.insertAdjacentHTML('beforeend','<button id="lab" title="专项训练" aria-label="专项训练">专项</button>');
+   slot.insertAdjacentHTML('beforeend','<button id="lab" title="Bài tập chuyên sâu" aria-label="Bài tập chuyên sâu">Bài tập</button>');
    wire('#lab',lessonMenu);
-   practice.innerHTML='<button id="nextSpot"></button><button id="partner"></button><button id="repeat">重来</button>';
+   practice.innerHTML='<button id="nextSpot"></button><button id="partner"></button><button id="repeat">Làm lại</button>';
    wire('#nextSpot',()=>gymOptions.lesson?lessonMenu():train({spot:(gymOptions.spot+1)%spots.length}));
    wire('#partner',()=>train(gymOptions.lesson?{lesson:0}:{partner:(gymOptions.partner+1)%3}));
    wire('#repeat',()=>train({}));
@@ -79,7 +79,7 @@ const HUD=(()=>{
  function practiceLabel(){
   const n=gymOptions.lesson;
   text($('#nextSpot'),(n?lessons[n][0]:spots[gymOptions.spot])+' ›');
-  text($('#partner'),n?'自由练习':['无陪练','练进攻','练防守'][gymOptions.partner]+' ›');
+  text($('#partner'),n?'Tập tự do':['Không đối tác','Tập công','Tập thủ'][gymOptions.partner]+' ›');
   flag(practice,'spar',gymOptions.partner||n);
   flag(game,'lesson',n)
  }
@@ -99,27 +99,27 @@ const HUD=(()=>{
      text(count,n);teams[i].gauge=n
     }
     const running=p.sprinting;
-    text(fuelText,p.tired?'回气':p.post?'背身'+(i===seat?' '+ceil(p.post/60)+'s':''):p.chase&&running?'追防':'冲刺');
+    text(fuelText,p.tired?'Hồi sức':p.post?'Quay lưng'+(i===seat?' '+ceil(p.post/60)+'s':''):p.chase&&running?'Truy cản':'Bứt tốc');
     flag(bar,'spent',p.tired);flag(bar,'low',!p.tired&&n<25);flag(bar,'running',running&&!p.tired);flag(bar,'back',p.post)
    }
-   const label=p.hot?'热手 '+ceil(p.hot/60)+'s':p.energy>=100?'热手就绪':'能量 '+floor(p.energy)+'%';
-   const who=on?(i?'攻左筐':'攻右筐'):s.owner<0?'':'防守';
-   text(info,p.exposed>0?'失衡 · 小心丢球':p.post&&p.pressure>5?'背打压力 '+ceil(p.pressure)+'%':rack?'命中 '+s.stats[0].made+' / '+s.stats[0].shots:(who?who+' · ':'')+label)
+   const label=p.hot?'Nóng tay '+ceil(p.hot/60)+'s':p.energy>=100?'Nóng tay sẵn sàng':'Năng lượng '+floor(p.energy)+'%';
+   const who=on?(i?'Tấn công rổ trái':'Tấn công rổ phải'):s.owner<0?'':'Phòng thủ';
+   text(info,p.exposed>0?'Mất thăng bằng · Cẩn thận mất bóng':p.post&&p.pressure>5?'Áp lực đánh lưng '+ceil(p.pressure)+'%':rack?'Trúng '+s.stats[0].made+' / '+s.stats[0].shots:(who?who+' · ':'')+label)
   }
   const sec=ceil(s.time/60);
   text(left,s.score[0]);text(right,rack?30:s.score[1]);
-  text(clock,gym?'练习':s.extra?'加时':duel&&!s.timed?s.target+'分':floor(sec/60)+':'+String(sec%60).padStart(2,'0'));
+  text(clock,gym?'Tập':s.extra?'Hiệp phụ':duel&&!s.timed?s.target+'điểm':floor(sec/60)+':'+String(sec%60).padStart(2,'0'));
   flag(clock,'urgent',!gym&&(!duel||s.timed)&&!s.extra&&sec<=10);
   flag(shot,'urgent',duel&&s.owner>=0&&s.shotClock<=240);
   if(duel){
-   text(shot,s.extra?'下一球决胜':s.owner<0?'先得 '+s.target+' 分':(s.shotClock<=240?(ceil(s.shotClock/6)/10).toFixed(1):ceil(s.shotClock/60))+'s 进攻')
+   text(shot,s.extra?'Bóng kế quyết định':s.owner<0?'Đạt trước '+s.target+' điểm':(s.shotClock<=240?(ceil(s.shotClock/6)/10).toFixed(1):ceil(s.shotClock/60))+'s Tấn công')
   }else if(gym){
-   text(shot,s.gym.lesson?s.gym.passes+' / '+s.gym.tries+' 达成':s.stats[0].made+' / '+s.stats[0].shots+' 命中')
+   text(shot,s.gym.lesson?s.gym.passes+' / '+s.gym.tries+' Đạt':s.stats[0].made+' / '+s.stats[0].shots+' Trúng')
   }else{
    const n=min(24,max(0,s.rack.index-(s.phase==='next'||s.phase==='over'?1:0)));
-   text(shot,'第 '+(n+1)+' / 25 球');
+   text(shot,'Vòng '+(n+1)+' / 25 bóng');
    const spot=floor(n/5);
-   text(rackInfo,['左底角','左侧翼','弧顶','右侧翼','右底角'][spot]+' · '+(spot+1)+' / 5');
+   text(rackInfo,['Góc trái','Cánh trái','Chính diện','Cánh phải','Góc phải'][spot]+' · '+(spot+1)+' / 5');
    balls.forEach((el,i)=>{
     const j=spot*5+i,hit=s.rack.marks[j];
     flag(el,'made',hit>0);flag(el,'miss',hit===0);flag(el,'live',j===n&&hit==null)
@@ -141,15 +141,15 @@ const HUD=(()=>{
   const cool=own?p.cd[3]:p.cd[4];
   const fake=own&&p.act?.kind==='shot'&&!p.act.released&&p.z<=0;
   const slam=own&&(ready||close&&(player.dunk<65||!H.fit(p,H.FUEL.dunk)||fence));
-  const name=own?(post?hook?'勾手':'翻身':close&&!rack?'上篮':'投篮'):rebound?'篮板':pursuit?'追帽':'盖帽';
-  button(0,rack?'投篮':name,own||rack?0:p.jumpCd,48,rack||own?3:rebound?'atk':4);
+  const name=own?(post?hook?'Móc bóng':'Xoay ném':close&&!rack?'Lên rổ':'Ném'):rebound?'Rebound':pursuit?'Truy cản':'Chắn bóng';
+  button(0,rack?'Ném':name,own||rack?0:p.jumpCd,48,rack||own?3:rebound?'atk':4);
   if(!rack){
-   button(1,own?(fake?'虚晃':post?'转身':contact?'摆脱':'变向'):loose?'卡板':'盯防',own?p.cd[0]:0,67,own?1:'block');
-   button(2,own?(ready?'扣篮':slam?'上篮':'冲筐'):loose?(b.last===seat?'补扣':'抢板'):'抢断',
+   button(1,own?(fake?'Giả ném':post?'Xoay người':contact?'Thoát kèm':'Đổi hướng'):loose?'Box-out':'Kèm',own?p.cd[0]:0,67,own?1:'block');
+   button(2,own?(ready?'Úp rổ':slam?'Lên rổ':'Lao rổ'):loose?(b.last===seat?'Úp bồi':'Bắt bóng'):'Cướp bóng',
     own?(slam?0:p.cd[1]):loose?p.jumpCd:p.cd[2],70,own||loose?2:5,own&&ready&&s.phase==='play');
-   button(3,'招牌',cool,move.cd*60,own?(player.id===0||player.id===10?6:Signatures.slams[move.style]?8:player.id===1||player.id===11?7:0):Signatures.defense.cut[move.style]?5:4);
-   button(4,p.hot?ceil(p.hot/60)+' 秒':'热手',p.hot?0:100-p.energy,100,player.id,p.hot||p.energy>=100);
-   button(5,post?'面筐':'背打',own?p.postCd:0,42,'post',post);
+   button(3,'Tuyệt kỹ',cool,move.cd*60,own?(player.id===0||player.id===10?6:Signatures.slams[move.style]?8:player.id===1||player.id===11?7:0):Signatures.defense.cut[move.style]?5:4);
+   button(4,p.hot?ceil(p.hot/60)+' giây':'Nóng tay',p.hot?0:100-p.energy,100,player.id,p.hot||p.energy>=100);
+   button(5,post?'Quay mặt':'Đánh lưng',own?p.postCd:0,42,'post',post);
    const pivot=actions[5].el;
    flag(pivot,'inactive',!own);flag(pivot,'active',post);
    if(pivot.disabled===own)pivot.disabled=!own;
@@ -181,26 +181,26 @@ const HUD=(()=>{
   const cue=(pc,touch)=>keys?pc:touch;
   if(g.result)return g.result;
   if(g.lesson===1){
-   if(n<45)return '等陪练伸手抢断';
-   if(p.post)return cue('护住了 · K 转身','护住了 · 点转身');
-   if(g.escape)return '拉开距离，保持控球';
-   return cue('现在按 L 护球或 K 摆脱','点背打护球或变向摆脱')
+   if(n<45)return 'Đợi đối tác thò tay cướp bóng';
+   if(p.post)return cue('Đã che bóng · K xoay người','Đã che bóng · Chạm Xoay người');
+   if(g.escape)return 'Tạo khoảng cách, giữ bóng';
+   return cue('Bấm L che bóng hoặc K thoát kèm','Chạm Đánh lưng hoặc Đổi hướng để thoát')
   }
   if(g.lesson===2){
    if(p.act?.kind==='shot'||s.owner<0)return '';
-   if(g.spin)return cue('按 J 投篮或 U 冲筐','投篮或冲筐得分');
-   if(p.post)return cue('按 D 推进 · J 出手 / K 转身','向右背打，翻身或转身');
-   return cue('按 L 背打护球','点背打护球')
+   if(g.spin)return cue('Bấm J ném hoặc U lao rổ','Ném hoặc lao rổ ghi điểm');
+   if(p.post)return cue('D tiến lên · J ném / K xoay','Đánh lưng sang phải, xoay ném hoặc xoay người');
+   return cue('Bấm L đánh lưng che bóng','Chạm Đánh lưng để che bóng')
   }
   if(p.act?.kind==='block'||s.owner<0)return '';
   if(g.lesson===3){
-   if(q.act)return cue('按 J 追帽！','现在点盖帽！');
-   if(roster[q.id].cm-roster[p.id].cm>22&&n<=52)return '对方更高 · 看收球提前跳';
-   if(n<=42)return '准备追防左筐 ←';
-   return cue('按住 Shift + A 追防','向左推到底追防')
+   if(q.act)return cue('Bấm J truy cản!','Chạm Chắn ngay!');
+   if(roster[q.id].cm-roster[p.id].cm>22&&n<=52)return 'Đối thủ cao hơn · Bật sớm khi họ gom bóng';
+   if(n<=42)return 'Chuẩn bị truy cản rổ trái ←';
+   return cue('Giữ Shift + A để truy cản','Đẩy cần hết sang trái để truy cản')
   }
-  if(q.act)return cue('按住 K 或按 J 盖帽','继续盯防或点盖帽');
-  return cue('按住 K 贴近射手','按住盯防，贴近射手')
+  if(q.act)return cue('Giữ K hoặc bấm J chắn','Tiếp tục kèm hoặc chạm Chắn');
+  return cue('Giữ K áp sát người ném','Giữ Kèm để áp sát người ném')
  }
  function assist(s,meter){
   if(s.mode==='gym'&&s.gym.lesson&&prefs.assist)return coaching(s);
@@ -208,31 +208,31 @@ const HUD=(()=>{
   const p=s.p[seat],u=roster[p.id],own=s.owner===seat;
   const keys=game.classList.contains('keyboard'),q=s.p[1-seat];
   const cue=(pc,touch)=>keys?pc:touch;
-  if(s.mode==='rack')return s.owner<0?'':s.rack.index%5===4?'花球 · 命中得 2 分':cue('按住 J 或空格，绿区松开','按住投篮，绿区松开');
+  if(s.mode==='rack')return s.owner<0?'':s.rack.index%5===4?'Bóng thưởng · Trúng được 2 điểm':cue('Giữ J hoặc Space, thả ở vùng xanh','Giữ Ném, thả ở vùng xanh');
   if(s.owner<0){
-   if(H.protection(s.ball))return '受保护球 · 等弹筐再抢';
+   if(H.protection(s.ball))return 'Bóng được bảo vệ · Đợi bật vành mới tranh';
    if(s.mode==='gym'&&!s.gym.free||s.ball.mode!=='free')return '';
-   return s.ball.last===seat?cue('按住 K 卡位，篮下 U 补扣','按住卡板，篮下点补扣'):cue('K 卡位，J 摘板','按住卡板，点篮板起跳')
+   return s.ball.last===seat?cue('Giữ K box-out, U úp bồi gần rổ','Giữ Box-out, chạm Úp bồi gần rổ'):cue('K Box-out, J bắt rebound','Giữ Box-out, chạm Rebound để bật')
   }
   if(p.act)return '';
-  if(!own&&q.act?.kind==='dunk'&&q.act.t<q.act.contact-3&&!p.jumpCd)return cue('现在按 J 封盖！','现在起跳封盖！');
-  if(own&&s.mode==='duel'&&s.shotClock<=168)return '时间不多，尽快出手';
+  if(!own&&q.act?.kind==='dunk'&&q.act.t<q.act.contact-3&&!p.jumpCd)return cue('Bấm J chắn ngay!','Bật chắn ngay!');
+  if(own&&s.mode==='duel'&&s.shotClock<=168)return 'Sắp hết giờ, ném ngay';
   if(own&&p.post){
-   if(p.pressure>=56)return cue('要失衡了 · J 出手 / L 退出','快失衡了，出手或退出背打');
+   if(p.pressure>=56)return cue('Sắp mất thăng bằng · J ném / L thoát','Sắp mất thăng bằng, ném hoặc thoát đánh lưng');
    const hook=H.rimDistance(p)<186&&(u.kg>=103||u.footwork==='post');
-   return cue('K 转身 · J '+(hook?'勾手':'翻身跳投'),'点转身摆脱 · '+(hook?'勾手':'翻身')+'出手')
+   return cue('K Xoay người · J '+(hook?'Móc bóng':'Xoay người bật ném'),'Chạm Xoay người để thoát · '+(hook?'Móc bóng':'Xoay ném')+'ném')
   }
-  if(own&&H.wall(s,p))return cue('路线被挡 · K 摆脱 / L 背打','路线被挡，点变向或背打');
-  if(own&&q.act?.kind==='steal'&&H.active(s,q.side))return cue('K 摆脱 · L 护球','点摆脱或背打护球');
-  if(p.tired)return '体力耗尽，回到刻度后可冲刺';
-  if(!own&&(q.x-p.x)*Motion.direction(q.side)>41)return cue('Shift + 方向追防 · J 封盖','摇杆推到底追防，点盖帽');
-  if(s.mode==='gym'&&p.fresh>12)return own?'招牌 · '+u.off.label:'招牌 · '+u.def.label;
-  if(!p.hot&&p.energy>=100&&s.mode!=='gym')return cue('按 O · ','点热手 · ')+u.heat.label;
-  if(!own&&p.stance>=7&&H.wall(s,q))return cue('封住路线 · 看准收球按 J','封住路线，等收球盖帽');
-  if(!own)return q.post?cue('按住 K 顶住背打 · J 封盖','按住盯防顶住背打'):p.fresh||s.frame<335||s.period<3?cue('按住 K 盯防，J 封盖','按住盯防，等出手再盖帽'):'';
-  if(H.canDunk(p))return cue('进入扣篮范围 · 按 U','进入扣篮范围，点扣篮');
-  if(s.mode==='duel'&&s.shotClock<=210)return '时间不多，尽快出手';
-  if(s.period<3&&s.frame<680||s.mode==='gym')return cue('按住 J 或空格，绿区松开','按住投篮，绿区松开');
+  if(own&&H.wall(s,p))return cue('Đường bị chặn · K thoát / L đánh lưng','Đường bị chặn, chạm Đổi hướng hoặc Đánh lưng');
+  if(own&&q.act?.kind==='steal'&&H.active(s,q.side))return cue('K Thoát kèm · L che bóng','Chạm Thoát kèm hoặc Đánh lưng che bóng');
+  if(p.tired)return 'Cạn thể lực, hồi tới vạch mới bứt tốc được';
+  if(!own&&(q.x-p.x)*Motion.direction(q.side)>41)return cue('Shift + Di chuyển truy cản · J chắn','Đẩy cần hết để truy cản, chạm Chắn');
+  if(s.mode==='gym'&&p.fresh>12)return own?'Tuyệt kỹ · '+u.off.label:'Tuyệt kỹ · '+u.def.label;
+  if(!p.hot&&p.energy>=100&&s.mode!=='gym')return cue('Bấm O · ','Chạm Nóng tay · ')+u.heat.label;
+  if(!own&&p.stance>=7&&H.wall(s,q))return cue('Chặn đường · Canh lúc gom bóng rồi bấm J','Chặn đường, đợi gom bóng rồi chắn');
+  if(!own)return q.post?cue('Giữ K chặn đánh lưng · J chắn','Giữ Kèm để chặn đánh lưng'):p.fresh||s.frame<335||s.period<3?cue('Giữ K kèm, J chắn','Giữ Kèm, đợi ném rồi chắn'):'';
+  if(H.canDunk(p))return cue('Đã vào tầm úp rổ · Bấm U','Đã vào tầm úp rổ, chạm Úp rổ');
+  if(s.mode==='duel'&&s.shotClock<=210)return 'Sắp hết giờ, ném ngay';
+  if(s.period<3&&s.frame<680||s.mode==='gym')return cue('Giữ J hoặc Space, thả ở vùng xanh','Giữ Ném, thả ở vùng xanh');
   return ''
  }
  function update(s,age,lag){
@@ -251,7 +251,7 @@ const HUD=(()=>{
   flag(game,'not-ready',countdown>0||paused||ended);
   const stalled=linked&&lag>700&&!ended;
   show(signal,stalled);
-  if(stalled)text(signal,'等待对方网络恢复…')
+  if(stalled)text(signal,'Đang chờ mạng đối phương…')
  }
  return {init,update,practiceLabel}
 })();

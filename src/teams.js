@@ -7,14 +7,14 @@ globalThis.Teams=(()=>{
  // first paint and its first team invitation. Never mix the two builds.
  if(revision!==Rooms.revision)return {active:false,bench:false,stale:true};
  const root=$('#relay'),badge=$('#teamLive'),R=Relay;
- const names=['赤队','紫队'];
+ const names=['Đội Đỏ','Đội Tím'];
  let room=null,self=-1,count=0,mine=0,bench=false,announced=false,active=[];
  let nextTimer=0,syncTimer=0,acks=null,queues=null,serial=0,seen=0;
  const mineAt=()=>R.locate(room,self);
  const me=()=>room.slots[mineAt()];
  const isHost=()=>self===0;
  const remaining=()=>[R.left(room,0),R.left(room,1)];
- const sideName=id=>id===0?'房主':id<0?'电脑':'球手 '+String(id).padStart(2,'0');
+ const sideName=id=>id===0?'Chủ phòng':id<0?'CPU':'Cầu thủ '+String(id).padStart(2,'0');
  function enter(size,id){
   hide();count=size;self=id;mine=choices[0];bench=false;announced=false;
   lobby.hidden=true;game.hidden=true;root.hidden=false;
@@ -23,8 +23,8 @@ globalThis.Teams=(()=>{
    matchRules=Hoops.rules({target:5});
    room=R.create(size,mine,stage,matchRules);publish()
   }else{
-   root.textContent='正在同步房间…';
-   syncTimer=setTimeout(()=>{if(!room)leaveRoom('房间同步超时，请重新加入')},15000)
+   root.textContent='Đang đồng bộ phòng…';
+   syncTimer=setTimeout(()=>{if(!room)leaveRoom('Đồng bộ phòng quá hạn. Hãy vào lại.')},15000)
   }
   clearInterval(netTimer);
   if(!isHost()){netTimer=setInterval(ping,2400);ping()}
@@ -68,7 +68,7 @@ globalThis.Teams=(()=>{
   publish();
   syncTimer=setTimeout(()=>{
    if(!room||room.phase!=='sync')return;
-   for(const id of [...acks])conn.drop(id,'同步超时，请重新加入房间')
+   for(const id of [...acks])conn.drop(id,'Đồng bộ quá hạn. Hãy vào lại phòng.')
   },14000);
   commit()
  }
@@ -107,8 +107,8 @@ globalThis.Teams=(()=>{
    bench=side===-1;seat=bench?mineAt()&1:side;
    const [a,b]=remaining();
    badge.hidden=false;
-   badge.textContent='第 '+(room.history.length+1)+' 轮　赤 '+a+' ∶ '+b+' 紫　'+
-    (bench?(u.out?'观战 · 已退场':'观战 · 候场'):names[seat]+' · 出战');
+   badge.textContent='Vòng '+(room.history.length+1)+'  · Đỏ '+a+' ∶ '+b+' Tím '+
+    (bench?(u.out?'Xem · Đã bị loại':'Xem · Chờ lượt'):names[seat]+' · Thi đấu');
    game.classList.toggle('watching',bench);
    if(!startNew)return;
    root.hidden=true;choices=active.map(v=>v.pick);
@@ -201,11 +201,11 @@ globalThis.Teams=(()=>{
  }
  function invite(){
   const url=invitation(),file=location.protocol==='file:';
-  popup('邀请队友','<div id="waiting"><div class="column"><div id="roomCode" class="big">'+code+'</div>'+
-   '<p id="linkStatus">'+count+'v'+count+' 擂台 · '+ruleText(matchRules)+'</p>'+
-   '<button id="copy" class="primary">'+icon('copy')+(file?'复制房间号':'复制邀请链接')+'</button></div>'+
+  popup('Mời đồng đội','<div id="waiting"><div class="column"><div id="roomCode" class="big">'+code+'</div>'+
+   '<p id="linkStatus">'+count+'v'+count+' Đấu loại · '+ruleText(matchRules)+'</p>'+
+   '<button id="copy" class="primary">'+icon('copy')+(file?'Sao chép mã':'Sao chép lời mời')+'</button></div>'+
    '<div id="inviteQR" hidden></div></div>');
-  if(!file)drawCode($('#inviteQR'),url,'好友扫码加入');
+  if(!file)drawCode($('#inviteQR'),url,'Bạn bè quét mã để vào');
   wire('#copy',async()=>{
    try{
     if(navigator.clipboard?.writeText)await navigator.clipboard.writeText(url);
@@ -213,16 +213,16 @@ globalThis.Teams=(()=>{
      const field=document.createElement('input');sheet.appendChild(field);field.value=url;field.select();
      const ok=document.execCommand('copy');field.remove();if(!ok)throw Error()
     }
-    if($('#copy'))$('#copy').textContent='已复制'
-   }catch{if($('#linkStatus'))$('#linkStatus').textContent='请直接分享房间号 '+code}
+    if($('#copy'))$('#copy').textContent='Đã sao chép'
+   }catch{if($('#linkStatus'))$('#linkStatus').textContent='Hãy chia sẻ mã phòng '+code}
   })
  }
  const avatar=id=>'<img alt="" draggable="false" src="'+faceAt(id).getAttribute('src')+'">';
  function pick(page=Math.floor(mine/10)){
   const list=roster.slice(page*10,page*10+10);
-  popup('选择我的球员','<div id="teamPicks">'+list.map(p=>
+  popup('Chọn cầu thủ của tôi','<div id="teamPicks">'+list.map(p=>
    '<button data-hero="'+p.id+'" aria-pressed="'+(p.id===mine)+'">'+avatar(p.id)+'<b>'+p.title+'</b>'+
-   '<span>外防 '+p.perimeter+' · 内防 '+p.interior+'</span></button>').join('')+
+   '<span>Phòng thủ ngoài '+p.perimeter+' · Phòng thủ trong '+p.interior+'</span></button>').join('')+
    '</div><div class="teamPages">'+[0,1,2,3].map(i=>'<button data-page="'+i+'" aria-pressed="'+(i===page)+'">'+
    (i*10+1)+' – '+Math.min(39,i*10+10)+'</button>').join('')+'</div>');
   for(const b of sheet.querySelectorAll('[data-hero]'))b.onclick=()=>{
@@ -231,41 +231,41 @@ globalThis.Teams=(()=>{
   for(const b of sheet.querySelectorAll('[data-page]'))b.onclick=()=>pick(+b.dataset.page)
  }
  function results(){
-  popup('本场战报','<div class="results">'+room.history.map((h,i)=>'<div><span>第 '+(i+1)+' 轮</span><b class="'+(!h.win?'goldText':'')+'">'+
+  popup('Kết quả các vòng','<div class="results">'+room.history.map((h,i)=>'<div><span>Vòng '+(i+1)+' vòng</span><b class="'+(!h.win?'goldText':'')+'">'+
    roster[h.picks[0]].title+'</b><strong>'+h.score.join(' ∶ ')+'</strong><b class="'+(h.win?'goldText':'')+'">'+
-   roster[h.picks[1]].title+'</b><span>'+(h.forfeit?'离场判负':names[h.win]+'胜')+'</span></div>').join('')+'</div>')
+   roster[h.picks[1]].title+'</b><span>'+(h.forfeit?'Xử thua do rời trận':names[h.win]+'thắng')+'</span></div>').join('')+'</div>')
  }
  function paint(){
   const inLobby=room.phase==='lobby',done=room.phase==='done',u=me(),pos=mineAt(),host=isHost();
   const last=room.history.at(-1),total=R.people(room).length;
-  const caption=inLobby?'点空位入队 · 互点席位可换位':room.phase==='sync'?'正在同步双方球员与规则…':
-   (last?(last.forfeit?'离场判负 · ':'')+last.score.join(' ∶ ')+'　'+names[last.win]+'赢下第 '+room.history.length+' 轮':'');
+  const caption=inLobby?'Chạm ô trống để vào đội · Chạm ghế của nhau để đổi chỗ':room.phase==='sync'?'Đang đồng bộ cầu thủ và luật…':
+   (last?(last.forfeit?'Xử thua do rời trận · ':'')+last.score.join(' ∶ ')+' '+names[last.win]+'thắng vòng '+room.history.length+' vòng':'');
   const rows=side=>Array.from({length:count},(_,n)=>{
    const i=n*2+side,v=room.slots[i],ai=!v&&room.fill;
    const cls=i===pos?'self':v?.out?'out':v&&v===active[side]&&!inLobby?'up':'';
-   const tag=!v?ai?'可加入':'＋ 加入':v.away?'已离开':v.out?'已退场':!inLobby?(v===active[side]?'出战':'候场'):
-    v.swap===pos?'点此互换':u.swap===i?'等待换位':v.swap>=0?'申请换位':v.ready?'已就绪':'选人中';
+   const tag=!v?ai?'Có thể vào':'＋ Tham gia':v.away?'Đã rời':v.out?'Đã bị loại':!inLobby?(v===active[side]?'Thi đấu':'Chờ lượt'):
+    v.swap===pos?'Đổi chỗ':u.swap===i?'Chờ đổi chỗ':v.swap>=0?'Xin đổi chỗ':v.ready?'Sẵn sàng':'Đang chọn';
    return '<button class="lineup '+cls+'" data-seat="'+i+'" '+(!inLobby?'disabled':'')+'><i>'+String(n+1).padStart(2,'0')+'</i>'+
-    (v?avatar(v.pick)+'<b>'+roster[v.pick].title+'</b><span>'+(i===pos?'我 · ':'')+sideName(v.id)+'</span>':
-     '<b class="vacant">'+(ai?'电脑补位':'等待队友')+'</b>')+
+    (v?avatar(v.pick)+'<b>'+roster[v.pick].title+'</b><span>'+(i===pos?'Tôi · ':'')+sideName(v.id)+'</span>':
+     '<b class="vacant">'+(ai?'CPU bổ sung':'Chờ đồng đội')+'</b>')+
     '<em class="'+(v?.ready&&!v.out?'ready':'')+'">'+tag+'</em></button>'
   }).join('');
   const teams=names.map((name,i)=>'<div class="side side'+i+'"><div class="stripe"><strong>'+name+'</strong>'+
-   '<span>'+(inLobby?R.left(room,i)+' / '+count:'剩余 '+R.left(room,i)+' 人')+'</span>'+
-   '<b>'+(done?(i===room.champ?'擂主':''):(pos&1)===i?'我的队伍':'')+'</b></div>'+rows(i)+'</div>').join('');
-  const foot=inLobby?'<button id="pickTeam">'+avatar(mine)+'<b>换球员</b></button>'+
+   '<span>'+(inLobby?R.left(room,i)+' / '+count:'Còn '+R.left(room,i)+' người')+'</span>'+
+   '<b>'+(done?(i===room.champ?'Đương kim':''):(pos&1)===i?'Đội của tôi':'')+'</b></div>'+rows(i)+'</div>').join('');
+  const foot=inLobby?'<button id="pickTeam">'+avatar(mine)+'<b>Đổi cầu thủ</b></button>'+
    '<button id="relayMap" '+(!host?'disabled':'')+'>'+stages[room.map]+'</button>'+
-   '<button id="relayRules" title="'+ruleText(room.rules)+'">'+room.rules.target+' 分 · '+(room.rules.timed?'90 秒':'不限时')+'</button>'+
-   (host?'<button id="fill" aria-pressed="'+room.fill+'">电脑补位 '+(room.fill?'开':'关')+'</button>'+
-   '<button id="teamStart" class="gold" '+(R.canStart(room)?'':'disabled')+'>'+(!room.fill&&total<count*2?'还差 '+(count*2-total)+' 人':R.canStart(room)?'开赛':'等待准备')+'</button>':
-   '<button id="teamReady" class="gold">'+(u.ready?'取消准备':'准备开球')+'</button>'):
-   done?'<strong>'+names[room.champ]+'守擂成功</strong><button id="results">战报</button>'+
-    (host?'<button class="gold" id="another">重新组队</button>':'<span>等待房主重新组队</span>'):
-    '<strong>下一轮</strong><span>'+active.map(v=>roster[v.pick].title).join('　VS　')+'</span><span>胜者留场 · 新人发球</span>';
+   '<button id="relayRules" title="'+ruleText(room.rules)+'">'+room.rules.target+' điểm · '+(room.rules.timed?'90 giây':'Không giới hạn')+'</button>'+
+   (host?'<button id="fill" aria-pressed="'+room.fill+'">CPU bổ sung '+(room.fill?'Bật':'Tắt')+'</button>'+
+   '<button id="teamStart" class="gold" '+(R.canStart(room)?'':'disabled')+'>'+(!room.fill&&total<count*2?'Còn thiếu '+(count*2-total)+' người':R.canStart(room)?'Bắt đầu':'Chờ sẵn sàng')+'</button>':
+   '<button id="teamReady" class="gold">'+(u.ready?'Hủy sẵn sàng':'Sẵn sàng')+'</button>'):
+   done?'<strong>'+names[room.champ]+'Giữ sân thành công</strong><button id="results">Kết quả</button>'+
+    (host?'<button class="gold" id="another">Lập lại đội</button>':'<span>Chờ chủ phòng lập lại đội</span>'):
+    '<strong>Vòng tiếp theo</strong><span>'+active.map(v=>roster[v.pick].title).join(' VS ')+'</span><span>Người thắng giữ sân · Người mới giao bóng</span>';
   root.style.setProperty('--count',count);
   root.style.setProperty('--arena','url("'+mediaUrl('c'+room.map)+'")');
-  root.innerHTML='<div class="teamBar"><button id="leaveTeam">‹ 退出</button><h2>'+count+'v'+count+' 组队擂台</h2>'+
-   '<span>'+caption+'</span><button id="inviteTeam">房间 '+code+(inLobby?'　邀请 ↗':'')+'</button></div>'+
+  root.innerHTML='<div class="teamBar"><button id="leaveTeam">‹ Thoát</button><h2>'+count+'v'+count+' Đấu đội</h2>'+
+   '<span>'+caption+'</span><button id="inviteTeam">Phòng '+code+(inLobby?' Mời ↗':'')+'</button></div>'+
    '<div class="teamField">'+teams+'</div><div class="teamFoot">'+foot+'</div>'
  }
  root.addEventListener('click',e=>{
@@ -274,10 +274,10 @@ globalThis.Teams=(()=>{
   sound('tap');
   if(b.id==='leaveTeam'){
    if(!isHost()||R.people(room).length<2)return leaveRoom();
-   popup('解散房间？','<p>房主退出后所有人都会离开擂台。</p><div class="buttons"><button class="primary" id="stay">留在房间</button><button class="secondary" id="disband">解散房间</button></div>');
+   popup('Giải tán phòng?','<p>Khi chủ phòng thoát, tất cả người chơi sẽ rời đấu đội.</p><div class="buttons"><button class="primary" id="stay">Ở lại phòng</button><button class="secondary" id="disband">Giải tán phòng</button></div>');
    wire('#stay',hide);wire('#disband',()=>leaveRoom());return
   }
-  if(b.id==='inviteTeam')return room.phase==='lobby'?invite():toast('本场已锁定席位');
+  if(b.id==='inviteTeam')return room.phase==='lobby'?invite():toast('Vị trí đã khóa trong trận này.');
   if(b.id==='results')return results();
   if(b.id==='another'&&isHost()&&R.rematch(room)){conn.lock(false);publish();return}
   if(room.phase!=='lobby')return;

@@ -6,7 +6,7 @@ let roundSeed=1;
 const newSeed=()=>crypto.getRandomValues(new Uint32Array(1))[0]||1;
 let series=[0,0],matchRules=Hoops.rules(),savedRules=null;
 const rulesEqual=(a,b)=>Relay.validRules(a)&&Relay.validRules(b)&&a.target===b.target&&a.timed===b.timed;
-const ruleText=r=>'先得 '+r.target+' 分'+(r.timed?' · 90 秒':' · 不限时');
+const ruleText=r=>'Đạt trước '+r.target+' điểm'+(r.timed?' · 90 giây':' · Không giới hạn');
 let conn=null, seat=0, linked=false, code='', ready=[false,false], cpuPick=1, session=0;
 let playing=false, paused=false, ended=false, state=null, countdown=0;
 const sound=(k,three=false)=>window.Sfx?.play(k,three);
@@ -20,16 +20,16 @@ function wire(sel,fn){$(sel).onclick=fn}
 function hide(){stopPreview();modal.close()}
 function popup(title,html,exit=hide){
  stopPreview();
- sheet.innerHTML='<h2>'+title+'</h2>'+ (exit?'<button class="x" aria-label="关闭">'+icon('close')+'</button>':'')+html;
+ sheet.innerHTML='<h2>'+title+'</h2>'+ (exit?'<button class="x" aria-label="Đóng">'+icon('close')+'</button>':'')+html;
  if(exit)wire('.x',exit);
  modal.oncancel=e=>{e.preventDefault();if(exit)exit()};
  if(!modal.open)modal.showModal();
  modal.scrollTop=0;
 }
 
-const rateNames=[['three','三分'],['mid','中投'],['finish','终结'],['dunk','扣篮'],['block','盖帽'],['board','篮板'],['steal','抢断'],['handle','控球'],['pace','速度'],['perimeter','外防'],['interior','内防']];
-const spots=['弧顶三分','侧翼中投','篮下扣篮','近筐上篮','底角三分','超远三分'];
-const infoOf=p=>p.team+(p.no!==''?' · '+p.no+' 号':'')+'　'+p.cm+' cm';
+const rateNames=[['three','3 điểm'],['mid','Trung ly'],['finish','Dứt điểm'],['dunk','Úp rổ'],['block','Chắn bóng'],['board','Rebound'],['steal','Cướp bóng'],['handle','Giữ bóng'],['pace','Tốc độ'],['perimeter','Phòng thủ ngoài'],['interior','Phòng thủ trong']];
+const spots=['3 điểm chính diện','Trung ly cánh','Úp rổ dưới rổ','Lên rổ cự ly gần','3 điểm góc sân','3 điểm siêu xa'];
+const infoOf=p=>p.team+(p.no!==''?' · '+'Áo '+p.no:'')+' '+p.cm+' cm';
 let drawing=0,previewCleanup=null;
 function stopPreview(){
  if(drawing)cancelAnimationFrame(drawing);
@@ -58,10 +58,10 @@ function comparePlayers(side){
  const pair=choices.map(id=>roster[id]);
  const back=()=>moves(choices[side],side);
  const delta=Math.abs(pair[0].cm-pair[1].cm);
- const title=delta?'身高相差 '+delta+' 厘米':'两人身高相同';
- popup(title,'<canvas id="scale" aria-label="'+pair.map(p=>p.name+p.cm+'厘米').join('，')+'"></canvas>'+
-  '<div class="buttons"><button id="backCompare" class="secondary">返回资料</button>'+
-  '<button id="stance" class="primary">看运球姿势</button></div>',back);
+ const title=delta?'Chênh lệch chiều cao '+delta+' cm':'Hai cầu thủ cao bằng nhau';
+ popup(title,'<canvas id="scale" aria-label="'+pair.map(p=>p.name+p.cm+'cm').join(', ')+'"></canvas>'+
+  '<div class="buttons"><button id="backCompare" class="secondary">Hồ sơ</button>'+
+  '<button id="stance" class="primary">Xem tư thế dẫn bóng</button></div>',back);
  wire('#backCompare',back);
  const canvas=$('#scale'),ctx=canvas.getContext('2d');
  const w=620,h=291,ground=247;
@@ -93,28 +93,28 @@ function comparePlayers(side){
    ctx.restore();
    ctx.fillStyle=tint;ctx.font='italic 900 24px Arial';ctx.fillText(a.cm,i?545:74,groundLine+17);
    ctx.font='bold 12px Arial';ctx.fillText('cm',i?546:74,groundLine+35);
-   ctx.fillStyle='#fff8e6';ctx.font='900 16px Microsoft YaHei, sans-serif';ctx.fillText(a.title,x,ground+20,245);
-   ctx.fillStyle='#cfd6f0';ctx.font='bold 11px Microsoft YaHei, sans-serif';ctx.fillText(a.role+'  ·  '+a.kg+' kg',x,ground+36)
+   ctx.fillStyle='#fff8e6';ctx.font='900 16px Arial, sans-serif';ctx.fillText(a.title,x,ground+20,245);
+   ctx.fillStyle='#cfd6f0';ctx.font='bold 11px Arial, sans-serif';ctx.fillText(a.role+'  ·  '+a.kg+' kg',x,ground+36)
   }
   if(live)drawing=requestAnimationFrame(draw)
  };
  const update=()=>{if(!canvas.isConnected)return;stopPreview();draw(performance.now())};
  for(const a of pair)faceAt(a.id).ready.then(ok=>{if(ok)update()});
  update();
- wire('#stance',()=>{live=!live;$('#stance').textContent=live?'看直立身高':'看运球姿势';update()})
+ wire('#stance',()=>{live=!live;$('#stance').textContent=live?'Xem chiều cao đứng':'Xem tư thế dẫn bóng';update()})
 }
 function moves(id,side=editSide){
  const p=roster[id];
  const stat=rateNames.map(([key,name])=>'<div><label>'+name+'</label><i style="--rating:'+p[key]+'%"></i><b>'+p[key]+'</b></div>').join('');
  const crest='<i class="heatMark '+(id>=12?'extra':'')+'" style="--pos:'+heatPosition(id)+'"></i>';
- const skill=(tag,label,desc,cd)=>'<div class="ability"><span>'+tag+'</span><div>'+(tag==='热手'?crest:'')+'<b>'+label+'</b>'+(cd?'<small>'+cd+' 秒</small>':'')+'<p>'+desc+'</p></div></div>';
- const practice=!linked?'<button id="tryPlayer" class="primary">用他练习</button>':'';
+ const skill=(tag,label,desc,cd)=>'<div class="ability"><span>'+tag+'</span><div>'+(tag==='Nóng tay'?crest:'')+'<b>'+label+'</b>'+(cd?'<small>'+cd+' giây</small>':'')+'<p>'+desc+'</p></div></div>';
+ const practice=!linked?'<button id="tryPlayer" class="primary">Luyện tập</button>':'';
  popup(p.full+(p.mask?' · '+p.mask:''),'<div class="bio" style="--team:'+p.color+'">'+
   '<div class="playerModel"><b>'+p.role+'</b><canvas id="model"></canvas><div>'+infoOf(p)+'</div></div>'+
   '<div class="insight"><div class="ratings">'+stat+'</div>'+
-  skill('天赋',p.passive,p.tip)+skill('进攻',p.off.label,p.off.description,p.off.cd)+
-  skill('防守',p.def.label,p.def.description,p.def.cd)+skill('热手',p.heat.label,p.heat.description,9)+'</div></div>'+
-  '<div class="buttons"><button class="secondary" id="backBio">返回选人</button><button class="secondary" id="compare">身高对比</button><button class="secondary" id="watchPlay">'+icon('play')+'招牌演示</button>'+practice+'</div>');
+  skill('Thiên phú',p.passive,p.tip)+skill('Tấn công',p.off.label,p.off.description,p.off.cd)+
+  skill('Phòng thủ',p.def.label,p.def.description,p.def.cd)+skill('Nóng tay',p.heat.label,p.heat.description,9)+'</div></div>'+
+  '<div class="buttons"><button class="secondary" id="backBio">Chọn lại</button><button class="secondary" id="compare">So chiều cao</button><button class="secondary" id="watchPlay">'+icon('play')+'Xem tuyệt kỹ</button>'+practice+'</div>');
  wire('#backBio',hide);wire('#compare',()=>comparePlayers(side));
  wire('#watchPlay',()=>Showcase.watch(id,side));
  if(!linked)wire('#tryPlayer',()=>Showcase.trainWith(id));
@@ -133,27 +133,27 @@ function explain(){
  const done=match?resume:hide;
  const k=(key,word)=>'<kbd>'+key+'</kbd> '+word;
  const rows=[
-  ['WASD','移动 · Shift 冲刺','方向键也能移动。手机摇杆轻推走、外圈冲。上方图标从左到右是行走、自动、冲刺。'],
-  ['J','投篮 / 盖帽','也可用空格。按住投篮，进入绿区时松手。防守等收球再起跳，落后可冲刺追帽。'],
-  ['K','变向 / 盯防','贴身点按可摆脱，起跳前点按可虚晃。防守按住自动跟防，站稳能挡直线突破。'],
-  ['L','背打 / 背身护球','持球点按切换背身。K 转身，J 翻身或近筐勾手。被站稳顶住会失衡，压力升高就要及时出手或转身。'],
-  ['U','冲筐 / 抢断','体力足、近筐、路线空才能扣，强起可能扣飞。防守绕到侧面，等低运球或失衡再掏。'],
-  ['I','招牌动作','随球权切换进攻和防守招牌，冷却各自计算。跳投类招牌也可以按住精投。'],
-  ['O','热手','金色能量攒满后开启 9 秒。青色冲刺条独立，见底后回到刻度处才能再冲刺。'],
-  ['K + J','篮板','球离手后按住 K 卡位，点 J 起跳摘板。进攻方靠近篮下可点 U 抢板补扣。']
+  ['WASD','Di chuyển · Shift bứt tốc','Dùng WASD hoặc phím mũi tên. Trên điện thoại, đẩy nhẹ cần để đi bộ, đẩy hết để bứt tốc. Ba chế độ: Đi bộ, Tự động, Bứt tốc.'],
+  ['J','Ném / Chắn','Có thể dùng Space. Giữ nút ném, thả khi vạch vào vùng xanh. Khi thủ, đợi đối thủ gom bóng rồi bật chắn; bứt tốc để truy cản từ sau.'],
+  ['K','Đổi hướng / Kèm','Chạm để thoát kèm, chạm trước khi bật nhảy để giả ném. Khi thủ, giữ để tự động kèm; đứng vững để chặn đột phá thẳng.'],
+  ['L','Đánh lưng / Che bóng','Khi có bóng, chạm để đánh lưng. K xoay người, J xoay ném hoặc móc bóng gần rổ. Bị chặn vững sẽ mất thăng bằng; hãy ném hoặc xoay sớm khi áp lực tăng.'],
+  ['U','Lao rổ / Cướp','Cần đủ thể lực, gần rổ và đường lao trống để úp rổ; cố úp có thể hụt. Khi thủ, vòng sang bên và cướp lúc bóng thấp hoặc đối thủ mất thăng bằng.'],
+  ['I','Tuyệt kỹ','Tuyệt kỹ công và thủ đổi theo quyền bóng, hồi chiêu riêng. Có thể giữ nút tuyệt kỹ ném bật để canh nhịp chính xác.'],
+  ['O','Nóng tay','Khi đầy năng lượng vàng, kích hoạt trong 9 giây. Thanh thể lực xanh độc lập; nếu cạn, phải hồi tới vạch mới bứt tốc lại.'],
+  ['K + J','Rebound','Sau khi bóng rời tay, giữ K để box-out, chạm J để bật bắt bóng. Bên tấn công gần rổ có thể chạm U để úp bồi.']
  ];
- const title=match&&linked?'按键 · 联机中':'操作按键';
+ const title=match&&linked?'Điều khiển · Online':'Điều khiển';
  const rack=match&&state.mode==='rack';
  const item=([key,n,t])=>'<div><b>'+k(key,n)+'</b><p>'+t+'</p></div>';
  const me=roster[choices[seat]];
- const rules=rack?'三分挑战不用移动。每点 5 球，花球 2 分，60 秒挑战满分 30 分。':
-  ruleText(match&&state.mode==='duel'?state:matchRules)+'。每次进攻 14 秒，投篮碰筐后抢到前板有 10 秒。内防影响顶防、护筐，外防影响跟防、干扰。球在筐上、圆柱内或仍可入筐的下落球被触碰，守方干扰判给投篮分值，攻方干扰换球权。';
- const extra=!rack?'<p class="nowSkill"><strong>'+me.name+' · '+me.passive+'</strong>　'+me.tip+'</p>':'';
- const tabs=rack?'':'<nav id="guideTabs" aria-label="指南分类">'+['移动与背打','技能与篮板','赛制与天赋'].map((n,i)=>
+ const rules=rack?'Thi 3 điểm không cần di chuyển. Mỗi vị trí 5 bóng, bóng thưởng 2 điểm, 60 giây để đạt tối đa 30 điểm.':
+  ruleText(match&&state.mode==='duel'?state:matchRules)+'. Mỗi lượt tấn công có 14 giây; rebound tấn công sau bóng chạm vành được 10 giây. Phòng thủ trong ảnh hưởng tì đè và bảo vệ rổ; phòng thủ ngoài ảnh hưởng kèm và gây nhiễu. Chạm bóng trên vành, trong trụ rổ hoặc đang rơi có thể vào rổ là lỗi can thiệp bóng: bên thủ phạm lỗi thì tính điểm, bên công phạm lỗi thì mất quyền bóng.';
+ const extra=!rack?'<p class="nowSkill"><strong>'+me.name+' · '+me.passive+'</strong> '+me.tip+'</p>':'';
+ const tabs=rack?'':'<nav id="guideTabs" aria-label="Mục hướng dẫn">'+['Di chuyển / Lưng','Kỹ năng / Rebound','Luật / Thiên phú'].map((n,i)=>
   '<button data-guide="'+i+'" aria-pressed="'+(i===0)+'">'+n+'</button>').join('')+'</nav>';
- popup(title,tabs+'<div id="guide" data-view="0">'+(rack?[['J / 空格','投篮','按住投篮，白线进入绿区时松手。轻点会自动出手。']]:rows).map(item).join('')+'</div>'+extra+
-  '<p class="keys">'+k('H','按键说明')+'　'+k('Esc',linked?'房间菜单':'暂停')+'　'+rules+'</p>'+
-  '<div class="buttons">'+(!match&&!linked?'<button id="tryNow" class="primary">去练习场</button><button id="tryPost" class="secondary">练背打</button>':'')+'<button id="ok" class="'+(match?'primary':'secondary')+'">'+(match?'继续游戏':'知道了')+'</button></div>',done);
+ popup(title,tabs+'<div id="guide" data-view="0">'+(rack?[['J / Space','Ném','Giữ nút ném, thả khi vạch trắng vào vùng xanh. Chạm nhẹ để tự động ném.']]:rows).map(item).join('')+'</div>'+extra+
+  '<p class="keys">'+k('H','Hướng dẫn')+' '+k('Esc',linked?'Menu phòng':'Tạm dừng')+' '+rules+'</p>'+
+  '<div class="buttons">'+(!match&&!linked?'<button id="tryNow" class="primary">Vào sân tập</button><button id="tryPost" class="secondary">Tập đánh lưng</button>':'')+'<button id="ok" class="'+(match?'primary':'secondary')+'">'+(match?'Tiếp tục':'Đã hiểu')+'</button></div>',done);
  document.querySelectorAll('[data-guide]').forEach(tab=>tab.onclick=()=>{
   const page=tab.dataset.guide;
   $('#guide').dataset.view=page;
@@ -205,10 +205,10 @@ function changeMap(id,send=false){
  else if(send&&linked&&!seat)sendSetup()
 }
 function maps(){
- if(linked&&(Teams.active?!Teams.host:seat))return toast('球场由房主选择');
- if(ready[seat])return toast('请先取消准备');
- popup('选择球场','<div id="maps">'+stages.map((name,i)=>'<button class="mapCard '+(stage===i?'chosen':'')+'" data-stage="'+i+'"><img alt="" src="'+mediaUrl('c'+i)+'"><b>'+name+'</b></button>').join('')+'</div>'+
- '<button id="randomMap" class="secondary">'+icon('shuffle')+'随机球场</button>');
+ if(linked&&(Teams.active?!Teams.host:seat))return toast('Chủ phòng chọn sân.');
+ if(ready[seat])return toast('Hãy hủy sẵn sàng trước.');
+ popup('Chọn sân','<div id="maps">'+stages.map((name,i)=>'<button class="mapCard '+(stage===i?'chosen':'')+'" data-stage="'+i+'"><img alt="" src="'+mediaUrl('c'+i)+'"><b>'+name+'</b></button>').join('')+'</div>'+
+ '<button id="randomMap" class="secondary">'+icon('shuffle')+'Sân ngẫu nhiên</button>');
  const set=id=>{changeMap(id,true);sound('select');hide()};
  document.querySelectorAll('.mapCard').forEach((b,i)=>b.onclick=()=>set(i));
  wire('#randomMap',()=>set((stage+1+Math.floor(Math.random()*(stages.length-1)))%stages.length))
@@ -216,12 +216,12 @@ function maps(){
 wire('#mapPick',maps);
 
 const groups=[
- ['全部',p=>true],
- ['射手',p=>p.three>=90],
- ['后卫',p=>[1,2,5,7,11,12,13,16,17,19,20,28,29,30,31,32,33,34,38].includes(p.id)],
- ['锋线',p=>[0,4,8,10,12,17,18,21,22,23,26,27,35,36,38].includes(p.id)],
- ['内线',p=>[3,6,9,14,15,23,24,25,26,36,37].includes(p.id)],
- ['觉醒',p=>p.mask]
+ ['Tất cả',p=>true],
+ ['Xạ thủ',p=>p.three>=90],
+ ['Hậu vệ',p=>[1,2,5,7,11,12,13,16,17,19,20,28,29,30,31,32,33,34,38].includes(p.id)],
+ ['Tiền phong',p=>[0,4,8,10,12,17,18,21,22,23,26,27,35,36,38].includes(p.id)],
+ ['Nội tuyến',p=>[3,6,9,14,15,23,24,25,26,36,37].includes(p.id)],
+ ['Thức tỉnh',p=>p.mask]
 ];
 let page=0,filter=0;
 const pageSize=10;
@@ -241,12 +241,12 @@ function cards(){
  document.querySelectorAll('#categories button').forEach((el,i)=>el.onclick=()=>{filter=i;page=0;cards();sound('tap')});
  $('#roster').innerHTML=rows.slice(page*pageSize,page*pageSize+pageSize).map(p=>{
   const a=choices[0]===p.id,b=choices[1]===p.id;
-  const name=({3:'阿德',5:'亚历山大',14:'姚明',17:'麦迪',24:'大梦',26:'诺维茨基',32:'威少'})[p.id]||p.name;
+  const name=({3:'LMA',5:'SGA',14:'Yao Ming',17:'T-Mac',24:'Hakeem',26:'Dirk',32:'Russ'})[p.id]||p.name;
   const mark=a?'<i>1P</i>':'';
   return '<button data-id="'+p.id+'" aria-label="'+p.title+'" aria-pressed="'+(choices[editSide]===p.id)+'" class="pick '+(a||b?'active ':'')+
     (a&&b?'mirror ':'')+(p.mask?'special':'')+'" style="--glow:'+(a?'#ff542e':'#a46aff')+'">'+
     '<span class="crop">'+pickArt(p.id)+'<b>'+name+'</b></span>'+
-    (p.mask?'<span class="awake">觉醒</span>':'')+mark+(b?'<i class="com" style="--glow:#9750ef">'+tags[1]+'</i>':'')+'</button>'
+    (p.mask?'<span class="awake">Thức tỉnh</span>':'')+mark+(b?'<i class="com" style="--glow:#9750ef">'+tags[1]+'</i>':'')+'</button>'
  }).join('');
  document.querySelectorAll('.pick').forEach(el=>el.onclick=()=>{
   if(performance.now()<ignorePress)return;
@@ -279,9 +279,9 @@ function refresh(){
   return '<div class="star '+(i?'right':'')+'" style="--flip:'+flip+'"><img src="'+sprite.getAttribute('src')+'" alt=""></div>'
  }).join('');
  $('#plates').innerHTML=choices.map((id,i)=>{
-  const p=roster[id];return '<div class="plate '+(i?'right':'')+'"><button class="identity" aria-label="选择'+tags[i]+'球员"><i>'+tags[i]+'</i><b>'+p.name+'</b></button>'+
+  const p=roster[id];return '<div class="plate '+(i?'right':'')+'"><button class="identity" aria-label="Chọn cầu thủ '+tags[i]+'"><i>'+tags[i]+'</i><b>'+p.name+'</b></button>'+
   '<div class="ename"><strong>'+(p.no!==''?'#'+p.no:p.team)+'</strong>'+p.en+'</div>'+
-  '<button class="moves" aria-label="'+p.title+'技能">'+icon('bolt')+(p.mask?'觉醒 · ':'')+p.off.label+'　›</button></div>';
+  '<button class="moves" aria-label="'+p.title+' · kỹ năng">'+icon('bolt')+(p.mask?'Thức tỉnh · ':'')+p.off.label+' ›</button></div>';
  }).join('');
  document.querySelectorAll('.plate').forEach((el,i)=>{
   el.querySelector('.identity').onclick=()=>chooseSide(i);
@@ -290,27 +290,27 @@ function refresh(){
  cards();
  $('#shootout').hidden=linked;
  $('#mine').classList.toggle('on',!editSide);$('#rival').classList.toggle('on',!!editSide);
- $('#mine').textContent=linked?(seat?'房主':'我方 1P'):'我方';
- $('#rival').textContent=linked?(seat?'我方 2P':'好友'):'对手';
+ $('#mine').textContent=linked?(seat?'Chủ phòng':'Đội tôi 1P'):'Đội tôi';
+ $('#rival').textContent=linked?(seat?'Đội tôi 2P':'Bạn'):'Đối thủ';
  $('#level span').textContent=modes[difficulty][0];
  $('#level').hidden=linked;
  $('#rules').hidden=training()&&!linked;
- $('#rules').textContent=matchRules.target+' 分';
+ $('#rules').textContent=matchRules.target+' điểm';
  $('#rules').title=ruleText(matchRules);
  $('.actions').classList.toggle('practice',!linked&&training());
  $('.actions').classList.toggle('linked',linked);
- $('#play').innerHTML=icon('play')+(linked?(ready[seat]?'取消准备':'准备开球'):training()?'进入练习':'单人开球');
- $('#online').innerHTML=icon(linked?'close':'duo')+(linked?'退出房间':'好友联机');
- if(offer)$('#play').textContent='正在同步…';
- if(linked)$('#roomFlag').textContent=(session?scoreline():code)+'　'+(ready[1-seat]?'对手已准备':'等待对手准备');
+ $('#play').innerHTML=icon('play')+(linked?(ready[seat]?'Hủy sẵn sàng':'Sẵn sàng'):training()?'Luyện tập':'Chơi đơn');
+ $('#online').innerHTML=icon(linked?'close':'duo')+(linked?'Rời phòng':'Đấu bạn bè');
+ if(offer)$('#play').textContent='Đang đồng bộ…';
+ if(linked)$('#roomFlag').textContent=(session?scoreline():code)+' '+(ready[1-seat]?'Đối thủ đã sẵn sàng':'Chờ đối thủ');
  $('#roomFlag').hidden=!linked
 }
 function chooseSide(side){
- if(linked&&side!==seat)return toast('好友自行选人');
+ if(linked&&side!==seat)return toast('Bạn bè tự chọn cầu thủ của mình.');
  editSide=side;focusPlayer();sound('tap');refresh()
 }
 function select(id){
- if(ready[seat])return toast('请先取消准备');
+ if(ready[seat])return toast('Hãy hủy sẵn sàng trước.');
  if(!linked&&choices[1-editSide]===id)choices[1-editSide]=choices[editSide];
  choices[editSide]=id;sound('select');refresh();
  document.querySelectorAll('.star')[editSide].classList.add('next');
@@ -324,14 +324,14 @@ wire('#full',async()=>{
    await document.documentElement.requestFullscreen();
    if(navigator.maxTouchPoints)await screen.orientation?.lock?.('landscape').catch(()=>{});
   }
-  else toast('请使用浏览器菜单进入全屏')
- }catch{toast('当前浏览器不允许全屏')}
+  else toast('Dùng menu trình duyệt để bật toàn màn hình.')
+ }catch{toast('Trình duyệt không cho phép toàn màn hình.')}
 });
 
 const joystick=$('#joystick');
 const prefs={music:true,track:-1,musicVolume:47,fxVolume:84,haptic:false,pad:0,sensitivity:1,detail:'auto',assist:true,keyMode:'auto',pace:'auto'};
-const keyModes={auto:'自动',on:'常显',off:'隐藏'};
-const padSizes=['标准','大','小'];
+const keyModes={auto:'Tự động',on:'Luôn hiện',off:'Ẩn'};
+const padSizes=['Chuẩn','Lớn','Nhỏ'];
 const canBuzz=typeof navigator.vibrate==='function'&&navigator.maxTouchPoints>0;
 try{
  const saved=JSON.parse(localStorage.getItem('rim-rush-settings')||'{}');
@@ -377,32 +377,32 @@ function pulse(duration){
 
 Renderer.tune(prefs.detail);
 function settingsRow(){
- return '<div id="feedback"><button id="allSound"></button><button id="bgm"></button><button id="tunes">选曲 / 音量</button>'+
+ return '<div id="feedback"><button id="allSound"></button><button id="bgm"></button><button id="tunes">Nhạc / Âm lượng</button>'+
   (canBuzz?'<button id="buzz"></button>':'')+
   '<button id="padSize"></button><button id="joystickSpeed"></button><button id="quality"></button><button id="helpTip"></button><button id="keyMode"></button></div>'
 }
 function feedbackMenu(){
  const head=sheet.querySelector('h2');
- head.insertAdjacentHTML('beforeend','<button id="layoutButton">'+icon('gear')+'自定义按键</button>');
+ head.insertAdjacentHTML('beforeend','<button id="layoutButton">'+icon('gear')+'Tùy chỉnh nút</button>');
  wire('#layoutButton',()=>TouchLayout.open());
  const update=(key,label,on)=>{
   const b=$(key);
-  b.textContent=label+'　'+(on?'开':'关');b.setAttribute('aria-pressed',String(on))
+  b.textContent=label+' '+(on?'Bật':'Tắt');b.setAttribute('aria-pressed',String(on))
  };
  function sync(){
-  update('#allSound','声音',!muted);update('#bgm','音乐',prefs.music&&!muted);
-  if(canBuzz)update('#buzz','震感',prefs.haptic);
+  update('#allSound','Âm thanh',!muted);update('#bgm','Nhạc',prefs.music&&!muted);
+  if(canBuzz)update('#buzz','Rung',prefs.haptic);
 
-   update('#helpTip','提示',prefs.assist);
-   $('#keyMode').textContent='键位 '+keyModes[prefs.keyMode];
-   $('#keyMode').title='切换电脑键位显示方式';
+   update('#helpTip','Gợi ý',prefs.assist);
+   $('#keyMode').textContent='Phím '+keyModes[prefs.keyMode];
+   $('#keyMode').title='Đổi cách hiển thị phím máy tính';
    $('#keyMode').setAttribute('aria-pressed',String(game.classList.contains('keyboard')));
-   $('#joystickSpeed').textContent='摇杆 '+(prefs.sensitivity===1?'标准':prefs.sensitivity>1?'灵敏':'细腻');
-   $('#quality').textContent='画质 '+({auto:'自动',economy:'流畅',high:'高清'})[prefs.detail];
+   $('#joystickSpeed').textContent='Cần di chuyển '+(prefs.sensitivity===1?'Chuẩn':prefs.sensitivity>1?'Nhạy':'Mượt');
+   $('#quality').textContent='Đồ họa '+({auto:'Tự động',economy:'Mượt',high:'Cao'})[prefs.detail];
   if($('#padSize')){
    const v=padSizes[prefs.pad];
-   $('#padSize').textContent='按键 '+v;
-   $('#padSize').setAttribute('aria-label','当前按键尺寸'+v+'，点按切换尺寸')
+   $('#padSize').textContent='Nút '+v;
+   $('#padSize').setAttribute('aria-label','Cỡ nút hiện tại:'+v+', chạm để đổi cỡ')
   }
  }
  wire('#allSound',()=>{setMute(!muted);sync();sound('tap')});
@@ -427,7 +427,7 @@ function feedbackMenu(){
  wire('#helpTip',()=>{prefs.assist=!prefs.assist;remember();sync()});
  sync()
 }
-let offlineNote=window.rimArt?'单文件版':Rooms.lan?'局域网版':'本地预览';
+let offlineNote=window.rimArt?'Bản một tệp':Rooms.lan?'Bản LAN':'Bản xem thử';
 let offlineAction=null;
 function updateOfflineLabel(){
  const label=$('#offlineNote');
@@ -435,7 +435,7 @@ function updateOfflineLabel(){
  label.textContent=offlineNote;label.disabled=!offlineAction;label.onclick=offlineAction
 }
 function settingsMenu(){
- popup('游戏设置',settingsRow()+'<p>摇杆上方从左到右是行走、自动、冲刺。自动档轻推走、外圈冲。自动画质不改变判定速度。<br>'+$('#releaseVersion').textContent+'　·　<button id="offlineNote"></button></p><button class="primary" id="doneSettings">完成</button>');
+ popup('Cài đặt',settingsRow()+'<p>Ba chế độ trên cần di chuyển: Đi bộ, Tự động, Bứt tốc. Ở chế độ tự động, đẩy nhẹ để đi bộ, đẩy hết để bứt tốc. Chất lượng đồ họa tự động không đổi tốc độ xử lý trận.<br>'+$('#releaseVersion').textContent+' · <button id="offlineNote"></button></p><button class="primary" id="doneSettings">Xong</button>');
  feedbackMenu();updateOfflineLabel();wire('#doneSettings',hide)
 }
 wire('#settings',settingsMenu);
@@ -447,22 +447,22 @@ wire('#random',()=>{
  select(id);focusPlayer();cards()
 });
 const modes=[
- ['入门','对手反应较慢，适合熟悉投篮时机。'],
- ['标准','对手会盯防、抢篮板和使用招牌动作。'],
- ['高手','对手会逼抢和追帽，注意变向和假动作。'],
- ['练习场','不限时，换点位练投篮、扣篮或盖帽。']
+ ['Dễ','Đối thủ phản ứng chậm, phù hợp tập canh nhịp ném.'],
+ ['Chuẩn','Đối thủ biết kèm, bắt rebound và dùng tuyệt kỹ.'],
+ ['Khó','Đối thủ áp sát cướp và truy cản, hãy đổi hướng và giả động tác.'],
+ ['Sân tập','Không giới hạn giờ, đổi vị trí để tập ném, úp rổ hoặc chắn bóng.']
 ];
 const training=()=>!linked&&difficulty===3;
 const gymOptions={spot:0,partner:0,free:false,lesson:0};
 const lessons=[
- ['自由练习','选择点位和陪练，自由练习出手。'],
- ['摆脱抢断','对手伸手时背身护球，或用变向拉开距离。'],
- ['背身得分','背身推向篮筐，翻身出手，或转身过人再得分。'],
- ['冲刺追帽','从后方追向左筐，对手收球后起跳封盖。'],
- ['干扰三分','按住盯防缩短距离，在出手时形成强干扰或盖帽。']
+ ['Tập tự do','Chọn vị trí và đối tác để tự do tập ném.'],
+ ['Thoát cướp bóng','Khi đối thủ thò tay, đánh lưng che bóng hoặc đổi hướng tạo khoảng cách.'],
+ ['Ghi điểm đánh lưng','Tì lưng tiến tới rổ, xoay ném hoặc xoay vượt người rồi ghi điểm.'],
+ ['Bứt tốc truy cản','Đuổi từ sau về rổ trái, bật chắn sau khi đối thủ gom bóng.'],
+ ['Cản ném 3 điểm','Giữ nút kèm để thu hẹp khoảng cách, gây nhiễu mạnh hoặc chắn lúc đối thủ ném.']
 ];
 function levelMenu(){
- popup('单人模式','<div class="modes">'+modes.map(([name,hint],i)=>
+ popup('Chế độ chơi đơn','<div class="modes">'+modes.map(([name,hint],i)=>
   '<button data-level="'+i+'" aria-pressed="'+(difficulty===i)+'"><b>'+name+'</b><span>'+hint+'</span></button>').join('')+'</div>');
  document.querySelectorAll('.modes button').forEach((b,i)=>b.onclick=()=>{
   difficulty=i;hide();sound('select');refresh()
@@ -475,23 +475,23 @@ function sendSetup(){
 }
 function openRules(){
  const locked=linked&&(Teams.active?!Teams.host:seat!==0);
- if(locked)return toast('房主设置 · '+ruleText(matchRules));
- if(offer)return toast('正在同步本场规则');
+ if(locked)return toast('Chủ phòng thiết lập · '+ruleText(matchRules));
+ if(offer)return toast('Đang đồng bộ luật trận');
  const list=[3,5,7,11,15,21];
- popup(Teams.active?'每轮抢分':'对局规则','<div id="ruleForm">'+
-  '<div class="ruleChoices">'+list.map(n=>'<button data-goal="'+n+'">'+n+' 分</button>').join('')+'</div>'+
-  '<label>自定义目标　<span>1 – 99 分</span><input type="number" step="1" inputmode="numeric" min="1" max="99" id="goal" value="'+matchRules.target+'"></label>'+
-  '<label for="timed">90 秒限时<input type="checkbox" id="timed"></label>'+
-  '<p id="ruleInfo"></p><button class="primary" id="applyRules">确认赛制</button></div>');
+ popup(Teams.active?'Điểm mỗi vòng':'Luật trận','<div id="ruleForm">'+
+  '<div class="ruleChoices">'+list.map(n=>'<button data-goal="'+n+'">'+n+' điểm</button>').join('')+'</div>'+
+  '<label>Điểm mục tiêu <span>1 – 99 điểm</span><input type="number" step="1" inputmode="numeric" min="1" max="99" id="goal" value="'+matchRules.target+'"></label>'+
+  '<label for="timed">90 giây giới hạn<input type="checkbox" id="timed"></label>'+
+  '<p id="ruleInfo"></p><button class="primary" id="applyRules">Xác nhận luật</button></div>');
  const input=$('#goal'),time=$('#timed'),apply=$('#applyRules');
  time.checked=matchRules.timed;
  const show=()=>{
   const n=input.valueAsNumber;
   apply.disabled=!Hoops.validTarget(n);
   for(const b of sheet.querySelectorAll('[data-goal]'))b.setAttribute('aria-pressed',Number(b.dataset.goal)===n);
-  $('#ruleInfo').textContent=apply.disabled?'请输入 1 到 99 之间的整数。':
-   (Teams.active?'每轮先得 ':'先得 ')+n+' 分获胜。'+(time.checked?'到时领先者胜，平分加赛一球。':'不限总时长，每次进攻 14 秒。')+
-   (linked?'修改后需重新准备。':'')
+  $('#ruleInfo').textContent=apply.disabled?'Nhập số nguyên từ 1 đến 99.':
+   (Teams.active?'Mỗi vòng đạt trước ':'Đạt trước ')+n+' điểm để thắng.'+(time.checked?'Hết giờ, bên dẫn điểm thắng. Nếu hòa, đấu thêm một bóng.':'Không giới hạn tổng thời gian, mỗi lượt tấn công 14 giây.')+
+   (linked?'Sau khi đổi luật, cần sẵn sàng lại.':'')
  };
  input.oninput=()=>{time.checked=false;show()};
  for(const b of sheet.querySelectorAll('[data-goal]'))b.onclick=()=>{
@@ -543,15 +543,15 @@ async function drawCode(box,link,label){
 }
 function phoneWelcome(){
  const base=new URL('.',location.href).href;
- popup('手机扫码开玩','<div id="phones"><div class="column">'+
-  '<p><strong>两部手机对战</strong><br>两台手机和电脑连同一个 Wi-Fi，扫右侧二维码进入游戏。</p>'+
-  '<p>点「好友联机」。一人建房，另一人输房间号。双方点准备后开球。</p>'+
+ popup('Quét QR để chơi trên điện thoại','<div id="phones"><div class="column">'+
+  '<p><strong>Đấu giữa hai điện thoại</strong><br>Kết nối hai điện thoại và máy tính cùng Wi-Fi, quét mã QR bên phải để vào game.</p>'+
+  '<p>Chọn Đấu bạn bè. Một người tạo phòng, người kia nhập mã phòng. Cả hai sẵn sàng để bắt đầu.</p>'+
   '<div id="wifiAddress"></div>'+
-  '<button class="primary" id="wifiHost">电脑当房主</button>'+
-  '<button class="secondary" id="wifiHere">进入选人页</button></div>'+
+  '<button class="primary" id="wifiHost">Máy tính làm chủ phòng</button>'+
+  '<button class="secondary" id="wifiHere">Vào chọn cầu thủ</button></div>'+
   '<div id="inviteQR"></div></div>');
  $('#wifiAddress').textContent=base;
- drawCode($('#inviteQR'),base,'请保持启动窗口打开');
+ drawCode($('#inviteQR'),base,'Giữ cửa sổ khởi động mở');
  wire('#wifiHost',()=>connect(''));wire('#wifiHere',hide)
 }
 // Keep the public signaling library off the initial path. The local relay
@@ -589,20 +589,20 @@ function requestPeer(){
 function roomMenu(initial='',msg=''){
  requestPeer();if(location.protocol!=='file:')requestQR();
  const touch=navigator.maxTouchPoints>0;
- const numberPad=touch?'<div id="digits" aria-label="房间号键盘">'+
-   ['1','2','3','4','5','6','7','8','9','清空','0','退格'].map(k=>'<button type="button">'+k+'</button>').join('')+'</div>':'';
- popup(Rooms.lan?'同一 Wi-Fi 联机':'好友联机','<div id="roomForm"><div class="column"><p id="hint"></p>'+
-  '<div id="format" aria-label="房间人数"><button data-size="1" aria-pressed="true">1v1</button><button data-size="3" aria-pressed="false">3v3 擂台</button><button data-size="5" aria-pressed="false">5v5 擂台</button></div>'+
-  '<button class="primary" id="create">创建房间</button><label for="number">已有房间号</label>'+
-  '<input id="number" aria-label="六位房间号" inputmode="'+(touch?'none':'numeric')+'" maxlength="6" placeholder="输入 6 位房间号" autocomplete="off">'+
-  '<button class="secondary" id="join">加入房间</button></div>'+numberPad+'</div>');
+ const numberPad=touch?'<div id="digits" aria-label="Bàn phím mã phòng">'+
+   ['1','2','3','4','5','6','7','8','9','Xóa hết','0','Xóa'].map(k=>'<button type="button">'+k+'</button>').join('')+'</div>':'';
+ popup(Rooms.lan?'Đấu qua Wi-Fi':'Đấu bạn bè','<div id="roomForm"><div class="column"><p id="hint"></p>'+
+  '<div id="format" aria-label="Số người"><button data-size="1" aria-pressed="true">1v1</button><button data-size="3" aria-pressed="false">3v3 Đấu loại</button><button data-size="5" aria-pressed="false">5v5 Đấu loại</button></div>'+
+  '<button class="primary" id="create">Tạo phòng</button><label for="number">Đã có mã phòng</label>'+
+  '<input id="number" aria-label="Mã phòng 6 chữ số" inputmode="'+(touch?'none':'numeric')+'" maxlength="6" placeholder="Nhập mã 6 chữ số" autocomplete="off">'+
+  '<button class="secondary" id="join">Vào phòng</button></div>'+numberPad+'</div>');
  const field=$('#number');
- const hint=Rooms.lan?'同一 Wi-Fi 下，打开同一个网址，凭房间号加入。':
-  location.protocol==='file:'?'打开同一版本，联网后用 6 位房间号加入。':'选赛制开房，或用房间号加入。可扫码或分享链接。';
- $('#hint').textContent=msg||(initial?'收到房间邀请，点击「加入房间」即可进入。':hint);
- if(msg&&/版本不同|更新游戏/.test(msg)&&!Rooms.lan){
+ const hint=Rooms.lan?'Cùng Wi-Fi, mở cùng địa chỉ và nhập mã phòng để tham gia.':
+  location.protocol==='file:'?'Mở cùng phiên bản, kết nối mạng và nhập mã phòng 6 chữ số.':'Chọn thể thức để tạo phòng hoặc nhập mã để tham gia. Có thể quét QR hay chia sẻ liên kết.';
+ $('#hint').textContent=msg||(initial?'Đã nhận lời mời. Chọn Vào phòng để tham gia.':hint);
+ if(msg&&/Khác phiên bản|cập nhật game/.test(msg)&&!Rooms.lan){
   const refreshBuild=document.createElement('a');
-  refreshBuild.textContent='检查更新';refreshBuild.href=updateLink(initial);
+  refreshBuild.textContent='Kiểm tra cập nhật';refreshBuild.href=updateLink(initial);
   $('#hint').append(' ',refreshBuild)
  }
  field.value=initial;
@@ -614,7 +614,7 @@ function roomMenu(initial='',msg=''){
  };
  for(const b of document.querySelectorAll('#digits button'))b.onclick=()=>{
   const k=b.textContent;
-  field.value=k==='清空'?'':k==='退格'?field.value.slice(0,-1):(field.value+k).slice(0,6);
+  field.value=k==='Xóa hết'?'':k==='Xóa'?field.value.slice(0,-1):(field.value+k).slice(0,6);
   sound('tap');show()
  };
  show();
@@ -623,12 +623,12 @@ function roomMenu(initial='',msg=''){
   size=Number(b.dataset.size);
   if(size>1)requestTeams();
   for(const el of document.querySelectorAll('#format button'))el.setAttribute('aria-pressed',el===b);
-  $('#hint').textContent=size===1?hint:'选队轮流单挑，胜者留场。房主可开启电脑补位。'
+  $('#hint').textContent=size===1?hint:'Chọn đội và luân phiên đấu 1v1, người thắng ở lại sân. Chủ phòng có thể bật CPU lấp chỗ trống.'
  };
  wire('#create',()=>connect('',size));
  wire('#join',()=>{
   const n=field.value.trim();
-  if(!/^\d{6}$/.test(n)){$('#hint').textContent='请输入 6 位数字';if(!touch)field.focus();return}
+  if(!/^\d{6}$/.test(n)){$('#hint').textContent='Nhập đúng 6 chữ số';if(!touch)field.focus();return}
   connect(n)
  });
  field.onkeydown=e=>{if(e.key==='Enter')$('#join').click()};
@@ -680,8 +680,8 @@ async function connect(n,size=1){
  const localFile=location.protocol==='file:';
  code=n;seat=n?1:0;cpuPick=choices[1];
  const roomLink=invitation;
- popup(n?'加入房间':'创建房间','<div id="waiting"><div class="column"><div id="roomCode" class="big"></div><p id="linkStatus">正在连接房间服务…</p>'+
-  '<button id="copy" hidden class="primary">'+icon('copy')+(localFile?'复制房间号':'复制邀请链接')+'</button><button id="cancel" class="secondary">取消</button>'+
+ popup(n?'Vào phòng':'Tạo phòng','<div id="waiting"><div class="column"><div id="roomCode" class="big"></div><p id="linkStatus">Đang kết nối dịch vụ phòng…</p>'+
+  '<button id="copy" hidden class="primary">'+icon('copy')+(localFile?'Sao chép mã':'Sao chép lời mời')+'</button><button id="cancel" class="secondary">Hủy</button>'+
   '</div><div id="inviteQR" hidden></div></div>',()=>leaveRoom());
  wire('#cancel',()=>leaveRoom());
  wire('#copy',async()=>{
@@ -694,15 +694,15 @@ async function connect(n,size=1){
     sheet.appendChild(field);field.select();field.setSelectionRange(0,v.length);
     const ok=document.execCommand('copy');field.remove();if(!ok)throw Error('copy')
    }
-   if($('#copy'))$('#copy').textContent=localFile?'房间号已复制':'邀请链接已复制'
-  }catch{if($('#linkStatus'))$('#linkStatus').textContent='复制失败，请分享上方房间号'}
+   if($('#copy'))$('#copy').textContent=localFile?'Đã sao chép mã phòng':'Đã sao chép liên kết mời'
+  }catch{if($('#linkStatus'))$('#linkStatus').textContent='Không sao chép được, hãy chia sẻ mã phòng ở trên.'}
  });
  if((!Rooms.lan&&!window.Peer)||((size>1||n)&&!Teams.enter)){
   const entry=$('#waiting');
-  $('#linkStatus').textContent='正在载入联机模块…';
+  $('#linkStatus').textContent='Đang tải module chơi mạng…';
   const loaded=await Promise.all([requestPeer(),size>1||n?requestTeams():true]);
   if(!entry.isConnected||!modal.open)return;
-  if(!loaded.every(Boolean)){leaveRoom(Teams.stale?'游戏版本不同，请更新游戏后再开房':'联机模块载入失败，请检查网络后重新建房或加入');return}
+  if(!loaded.every(Boolean)){leaveRoom(Teams.stale?'Khác phiên bản game. Hãy cập nhật game rồi tạo phòng.':'Không tải được module chơi mạng. Kiểm tra mạng rồi tạo hoặc vào lại phòng.');return}
  }
  let handle;
  try{
@@ -711,7 +711,7 @@ async function connect(n,size=1){
    $('#linkStatus').textContent=msg;
    if(num&&!n){
     code=num;$('#roomCode').textContent=num;$('#copy').hidden=false;
-    if(!localFile)drawCode($('#inviteQR'),roomLink(),'好友扫码加入')
+    if(!localFile)drawCode($('#inviteQR'),roomLink(),'Bạn bè quét mã để vào')
    }
   },onOpen(num,count,id){
    code=num;linked=true;editSide=seat;ready=[false,false];session=0;series=[0,0];
@@ -723,7 +723,7 @@ async function connect(n,size=1){
    queueMicrotask(()=>{handle.send({t:'pick',id:choices[seat]});if(!seat)sendSetup()})
   },onJoin:id=>Teams.join(id),onPart:id=>Teams.part(id),onClose(msg){if(!handle||conn===handle)leaveRoom(msg)},onData:receive});
   conn=handle
- }catch{leaveRoom('联机模块未能启动，请用新版浏览器重试')}
+ }catch{leaveRoom('Không khởi động được chế độ mạng. Hãy thử bằng trình duyệt mới.')}
 }
 // Commit a round only after the guest acknowledges the exact picks. A last
 // moment cancellation can otherwise leave one browser on the selection screen.
@@ -737,14 +737,14 @@ function toggleReady(){
 function checkStart(){
  if(seat||!ready.every(Boolean)||playing||offer)return;
  offer={no:++offerNo,pair:choices.slice(),session:session+1,stage,rules:matchRules,seed:newSeed()};
- $('#play').textContent='正在同步…';
+ $('#play').textContent='Đang đồng bộ…';
  conn.send({t:'offer',...offer})
 }
 function startMessage(m){
  if(seat&&m.t==='offer'&&Number.isSafeInteger(m.no)&&m.session===session+1){
   const ok=ready[1]&&Array.isArray(m.pair)&&m.pair.length===2&&m.pair.every(validId)&&
    Number.isInteger(m.seed)&&m.seed>0&&m.seed<=4294967295&&rulesEqual(m.rules,matchRules)&&m.stage===stage&&m.pair[1]===choices[1]&&Number.isInteger(m.stage)&&!!stages[m.stage];
-  if(ok){offer=m;$('#play').textContent='正在同步…'}
+  if(ok){offer=m;$('#play').textContent='Đang đồng bộ…'}
   conn.send({t:'ack',no:m.no,ok,session:m.session,id:choices[1],ready:ready[1]});
  }
  if(!offer||m.session!==offer.session||m.no!==offer.no)return;
@@ -778,4 +778,4 @@ function commonMessage(m){
  }
  return false
 }
-function scoreline(){return '系列赛　'+series[0]+' ∶ '+series[1]}
+function scoreline(){return 'Loạt trận '+series[0]+' ∶ '+series[1]}

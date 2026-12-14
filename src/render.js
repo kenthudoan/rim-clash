@@ -167,19 +167,19 @@ function createRenderer(canvas,demo=false){
    case 'steal':case 'block':
     vibration=e.type==='block'?5:2.4;
     scatter(x,y,25,color,9);ring(x,y,color,99);
-    ring(x,y,white,65,11);badge(s,i,e.tag||'抢断',mint,52,true);break;
-   case 'board':badge(s,i,e.off?'前场板':'篮板',mint,31);ring(x,y,color,41,14);break;
-   case 'stop':badge(s,i,'卡住路线',yellow,31);break;
+    ring(x,y,white,65,11);badge(s,i,e.tag||'Cướp bóng',mint,52,true);break;
+   case 'board':badge(s,i,e.off?'Rebound công':'Rebound',mint,31);ring(x,y,color,41,14);break;
+   case 'stop':badge(s,i,'Chặn đường',yellow,31);break;
    case 'pivot':
     ring(x,y,'#50efdb',84,15,.24);
     badge(s,i,e.tag,'#83ffe7',37);break;
-   case 'tip':badge(s,i,'切球 · 抢地板球',mint,40);break;
+   case 'tip':badge(s,i,'Cắt bóng · Tranh bóng sàn',mint,40);break;
    case 'iron':badge(s,i,e.tag,'#ffb678',42);break;
-   case 'pressure':badge(s,i,'顶防 · 快出手','#ffaa64',35);break;
-   case 'stand':badge(s,i,'顶住了',mint,38);break;
+   case 'pressure':badge(s,i,'Bị tì · Ném nhanh','#ffaa64',35);break;
+   case 'stand':badge(s,i,'Đã chặn',mint,38);break;
    case 'violation':badge(s,i,e.tag+' · '+e.reason,'#ffca69',60);break;
-   case 'spent':badge(s,i,'体力不足','#ffa779',37);break;
-   case 'safe':badge(s,i,'护球',white,23);break;
+   case 'spent':badge(s,i,'Thiếu thể lực','#ffa779',37);break;
+   case 'safe':badge(s,i,'Che bóng',white,23);break;
    case 'rim':case 'bank':
     net[i]=.71;scatter(x,y,8,yellow,4);break;
    case 'slam':
@@ -372,7 +372,7 @@ function createRenderer(canvas,demo=false){
   if(s.phase==='play'&&s.owner>=0&&(goal<.016||goal>.984)){
    const side=goal<.5?-1:1;
    const x=view.x+view.w*(.5+.395*side),y=view.y+view.h*.408;
-   pin(x,y,s.attack===seat?yellow:'#b0e4ff',side===1?'右筐 →':'← 左筐',size*.95)
+   pin(x,y,s.attack===seat?yellow:'#b0e4ff',side===1?'Rổ phải →':'← Rổ trái',size*.95)
   }
   if(!H.meter(s,seat))aim=null;
   for(const p of s.p){
@@ -398,7 +398,7 @@ function createRenderer(canvas,demo=false){
     c.globalAlpha=1
    }else if(!a||['dash','guard','fake','catch'].includes(a.kind)){
     const tint=p.hot?yellow:sides[i];
-    const label=s.observing?(i?'紫队':'赤队'):j?(demo?P[p.id].name:'我'):s.mode==='gym'?'陪练':s.cpu?'CPU':i?'2P':'1P';
+    const label=s.observing?(i?'Đội Tím':'Đội Đỏ'):j?(demo?P[p.id].name:'Tôi'):s.mode==='gym'?'Đối tác tập':s.cpu?'CPU':i?'2P':'1P';
     const extra=demo&&j?max(0,(label.length-2)*size*.45):0;
     c.save();c.translate(x,top-5);
     poly([-25-extra,-size*.68,23+extra,-size*.68,18+extra,size*.54,-20-extra,size*.54],tint,ink,1.9);
@@ -407,7 +407,7 @@ function createRenderer(canvas,demo=false){
    }
    if(j&&own&&s.mode!=='rack'&&!meter&&(!a||a.kind==='dash')){
     const info=H.rating(s,p),blocked=H.wall(s,p),dunk=H.canDunk(p)&&!blocked;
-    const text=p.post?'背身':blocked?'受阻':dunk?'可扣':info.close?'上篮':info.worth+' 分';
+    const text=p.post?'Quay lưng':blocked?'Bị chặn':dunk?'Có thể úp':info.close?'Lên rổ':info.worth+' điểm';
     const col=p.post?'#70ffde':blocked||info.shade>.5?'#ff9f5a':dunk?yellow:info.d>720?'#ffc385':mint;
     const yy=clamp(floor(p)+41,roof,view.y+view.h*.92);
     pin(x,yy,col,text,size*.86)
@@ -443,7 +443,7 @@ function createRenderer(canvas,demo=false){
    if(hit)light(0,marker,w*1.68,mint,.69);
    line(-w*.5-7,marker,w*.5+7,marker,ink,6.2);
    line(-w*.5-7,marker,w*.5+7,marker,white,3.8);
-   const msg=meter.auto?'点投':hit?'松手':meter.shade>.48?'干扰':meter.worth+' 分';
+   const msg=meter.auto?'Chạm ném':hit?'Thả':meter.shade>.48?'Gây nhiễu':meter.worth+' điểm';
    type(msg,0,-24,size,hit?mint:meter.shade>.48?'#ff9569':white,'center',.24,.06);
    c.restore()
   }
@@ -457,9 +457,9 @@ function createRenderer(canvas,demo=false){
    const n=Math.ceil(count/36),k=(count%36)/36;
    const rack=s.mode==='rack';
    c.save();c.translate(0,h*.396);c.scale(1+k*.14,1+k*.14);
-   type(n<2?'开球':n-1,0,0,n<2?51:77,yellow,'center',.14);
+   type(n<2?'Giao bóng':n-1,0,0,n<2?51:77,yellow,'center',.14);
    c.restore();
-   const how=s.observing?'擂台观战 · '+(s.owner?'紫队':'赤队')+'先攻':rack?'五点投篮 · 每组最后一球双倍':seat===s.owner?(seat?'← 进攻左筐':'进攻右筐 →'):'先防守 · 按住盯防';
+   const how=s.observing?'Xem đấu đội · '+(s.owner?'Đội Tím':'Đội Đỏ')+'tấn công trước':rack?'Ném 5 vị trí · Bóng cuối mỗi nhóm gấp đôi điểm':seat===s.owner?(seat?'← Tấn công rổ trái':'Tấn công rổ phải →'):'Thủ trước · Giữ Kèm';
    pin(0,h*.535,white,how,18)
   }
   const e=announce;
@@ -467,7 +467,7 @@ function createRenderer(canvas,demo=false){
    const k=ease(e.t/11);c.globalAlpha=clamp((65-e.t)/13);
    const drift=e.type==='basket'?(e.side?1:-1)*min(192,W/ui*.183):0;
    c.translate(drift,h*.271);c.scale(.9+.1*k,.9+.1*k);
-   const headline=e.type==='overtime'?'加时决胜':e.type==='turn'?e.tag:e.tag+'  +'+e.points;
+   const headline=e.type==='overtime'?'Quyết thắng hiệp phụ':e.type==='turn'?e.tag:e.tag+'  +'+e.points;
    const tint=e.type==='turn'?white:e.perfect?mint:yellow;
    poly([-155,-28,167,-28,137,28,-173,28],'#090c1ce5');
    line(-135,-30,162,-30,tint,2);line(-168,30,137,30,tint,2);

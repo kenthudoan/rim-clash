@@ -142,29 +142,29 @@
   };
   const seen=(type,side)=>s.events.some(e=>e.type===type&&e.side===side);
   if(g.lesson===1){
-   if(seen('steal',1))return check(false,'','晚了一步，再试一次');
+   if(seen('steal',1))return check(false,'','Chậm một nhịp, thử lại');
    if(n>=49&&n<=102){
     if(p.post&&q.act?.kind==='steal')g.protected=true;
     if(d?.kind==='dash'&&!d.finish&&d.t<16)g.escape=true
    }
    if(n>=105||s.owner!==0)return check(s.owner===0&&(g.escape||g.protected),
-    g.escape?'摆脱成功':'背身护住了','看准伸手时机再试')
+    g.escape?'Thoát kèm thành công':'Đánh lưng che bóng thành công','Canh lúc đối thủ thò tay rồi thử lại')
   }else if(g.lesson===2){
    if(d?.kind==='dash'&&d.form==='spin')g.spin=true;
    if(d?.kind==='shot'&&d.backdown)g.protected=true;
-   if(seen('basket',0))return check(g.spin||g.protected,g.spin?'转身得分':'背身得分','先背身，再出手');
-   if(seen('miss',0)||n>470)return check(false,'','再试一次，绿区松手')
+   if(seen('basket',0))return check(g.spin||g.protected,g.spin?'Xoay người ghi điểm':'Ghi điểm đánh lưng','Đánh lưng trước rồi ném');
+   if(seen('miss',0)||n>470)return check(false,'','Thử lại, thả ở vùng xanh')
   }else if(g.lesson===3){
-   if(seen('block',0))return check(true,'封盖成功','');
+   if(seen('block',0))return check(true,'Chắn bóng thành công','');
    if(seen('steal',0)||seen('basket',1)||seen('miss',1)||n>330)
-    return check(false,'','等收球再起跳封盖')
+    return check(false,'','Đợi gom bóng rồi bật chắn')
   }else if(g.lesson===4){
    if(seen('release',1)&&s.release.shade>.48)g.contest=true;
-   if(seen('block',0))return check(true,'封盖成功','');
+   if(seen('block',0))return check(true,'Chắn bóng thành công','');
    if(seen('steal',0)||seen('basket',1)||seen('miss',1)||n>280)
-    return check(g.contest,'强干扰达成','再贴近射手一点')
+    return check(g.contest,'Đã gây nhiễu mạnh','Áp sát người ném thêm chút')
   }
-  if(g.lesson&&s.phase!=='play')check(false,'','再试一次')
+  if(g.lesson&&s.phase!=='play')check(false,'','Thử lại')
  }
  function resetGym(s,opts={}){
   if(s.mode!=='gym')return;
@@ -215,8 +215,8 @@
    if(a.id===17&&a.hot&&b.worth===3)a.cd[3]=0
   }
   Object.assign(b,{mode:'net',x:C.rim[i],y:0,z:C.height,vx:0,vy:0,vz:b.dunk?-17:-9,age:0});
-  const tag=b.awarded?'防守干扰球':b.putback?'补扣':b.dunk?({crush:'双手暴扣',glider:'滑翔扣篮',reverse:'反手暴扣',lob:'反身空接',windmill:'风车扣篮',two:'双手灌篮',hammer:'双手重扣',inferno:'暗炎战斧'}[b.style]||'战斧劈扣'):
-   b.lay?(['jelly','rose'].includes(b.style)?'拉杆上篮':b.style==='scoop'?'反手上篮':b.banked?'擦板上篮':'挑篮'):b.rattled?'颠筐入网':b.banked?'擦板命中':b.perfect?'完美出手':swish?'空心入网':'命中';
+  const tag=b.awarded?'Lỗi can thiệp bóng (thủ)':b.putback?'Úp bồi':b.dunk?({crush:'Úp mạnh hai tay',glider:'Úp rổ lướt',reverse:'Úp mạnh ngược tay',lob:'Alley-oop ngược',windmill:'Úp rổ cối xay gió',two:'Úp rổ hai tay',hammer:'Úp mạnh hai tay',inferno:'Tomahawk hắc viêm'}[b.style]||'Úp rổ tomahawk'):
+   b.lay?(['jelly','rose'].includes(b.style)?'Lên rổ né chắn':b.style==='scoop'?'Lên rổ ngược tay':b.banked?'Lên rổ bật bảng':'Hất bóng'):b.rattled?'Nảy vành vào rổ':b.banked?'Ném bảng trúng':b.perfect?'Ném hoàn hảo':swish?'Vào rổ không chạm vành':'Trúng';
   s.last={frame:s.frame,side:i,points:pts,tag,swish,style:b.style,kind:'basket'};
   emit(s,'basket',i,b,{points:pts,tag,swish,dunk:b.dunk,perfect:b.perfect,three:b.worth===3});
   if(rack)return rackNext(s,pts);
@@ -390,7 +390,7 @@
    if(p.id===26&&!atRim){form='knee';rise+=7}
    if(p.id===37&&hook){tempo=24;loft+=5}
    p.shield=max(p.shield,p.pressure>60?3:8);p.turn=62;
-   emit(s,'pivot',i,p,{tag:hook?'背身勾手':'翻身跳投'})
+   emit(s,'pivot',i,p,{tag:hook?'Móc bóng đánh lưng':'Xoay người bật ném'})
   }else if(style==='lay'||style==='scoop'){
    reach=abs(C.rim[i]-p.x)-(style==='lay'?116:63);
    lane=-p.y*.83;tempo=26;rise=63;form='finish'
@@ -460,8 +460,8 @@
   });
   s.owner=-1;s.ball=b;
   a.released=true;a.after=0;a.n=a.t+24;
-  const mark=perfect?'完美':a.auto?'点投':delta<=r.size+1.6?'接近':diff<0?'偏早':'偏晚';
-  const space=r.d>790?'超远距离':tight?'强干扰':r.shade>.19?'轻干扰':'空位';
+  const mark=perfect?'Hoàn hảo':a.auto?'Chạm ném':delta<=r.size+1.6?'Gần chuẩn':diff<0?'Hơi sớm':'Hơi muộn';
+  const space=r.d>790?'Siêu xa':tight?'Gây nhiễu mạnh':r.shade>.19?'Gây nhiễu nhẹ':'Trống';
   s.release={frame:s.frame,side:i,mark,space,perfect,worth,style,auto:a.auto,delta:diff,shade:r.shade};
   if(perfect)energy(p,3);
   emit(s,'release',i,b,{mark,space,perfect,worth,style})
@@ -592,7 +592,7 @@
       const b=s.ball;
       a.bricked=true;s.stats[i].dunkMisses++;
       b.x-=a.dir*(C.ring-3);b.z=C.height+5;b.rimHit=true;
-      emit(s,'rim',i,b);emit(s,'iron',i,b,{tag:a.crowd>.38?'对抗扣飞':'扣篮砸筐'});
+      emit(s,'rim',i,b);emit(s,'iron',i,b,{tag:a.crowd>.38?'Úp rổ hụt do va chạm':'Úp rổ chạm vành'});
       rimOut(s,b,a.dir)
      }else emit(s,'slam',i,s.ball,{style:a.form})
     }
@@ -641,7 +641,7 @@
    p.shield=readSpin?4:max(p.shield,counter?n+9:spin?14:n);
    if(readSpin)p.exposed=26;
    if(counter)energy(p,4);
-   emit(s,'pivot',i,p,{tag:counter?'闪过抢断':spin?'转身摆脱':'变向摆脱'})
+   emit(s,'pivot',i,p,{tag:counter?'Né cướp bóng':spin?'Xoay người thoát kèm':'Đổi hướng thoát kèm'})
   }
   p.face=f;p.shield=max(p.shield,readSpin?4:strong?12:cross?12:7);
   if(cross){
@@ -815,7 +815,7 @@
    s.stats[i].deflections++;s.owner=-1;
    clear(p);clear(q);q.stop=10;p.stop=5;
    Object.assign(b,{mode:'free',loose:true,tip:i,age:0,last:j,attempt:false,vx:p.face*2.45,vy:(q.y>=p.y?1:-1)*5.15,vz:2.4});
-   s.last={frame:s.frame,side:i,kind:'tip',tag:'切球争抢'};
+   s.last={frame:s.frame,side:i,kind:'tip',tag:'Cắt bóng · Tranh bóng'};
    emit(s,'tip',i,b);return
   }
   clear(p);clear(q);
@@ -824,7 +824,7 @@
   energy(p,19);energy(q,7);give(s,i,48);
   if(['deny','gamble','trap','poke'].includes(d.form)||p.id===22||p.id===16&&p.hot)p.burst=74;
   emit(s,'steal',i,p,{style:d.form});
-  s.last={frame:s.frame,side:i,tag:d.form==='intercept'?'长臂抄截':'抢断',kind:'steal'}
+  s.last={frame:s.frame,side:i,tag:d.form==='intercept'?'Cắt bóng sải dài':'Cướp bóng',kind:'steal'}
  }
  function defenseSkill(s,p){
   const move=P[p.id].def;
@@ -850,13 +850,13 @@
  // NBA rule 11, restricted to contacts supported by our court. A jump,
  // proximity or a block input by itself never triggers the whistle.
  function protection(b){
-  if(b.mode==='roll')return '压筐';
+  if(b.mode==='roll')return 'Trên vành';
   // An outward bounce is still protected until it exits the cylinder.
-  if((b.mode==='flight'||b.mode==='free'&&b.rimHit)&&b.z>=C.height&&hypot(b.x-C.rim[b.last],b.y)<=C.ring)return '圆柱体';
+  if((b.mode==='flight'||b.mode==='free'&&b.rimHit)&&b.z>=C.height&&hypot(b.x-C.rim[b.last],b.y)<=C.ring)return 'Trong trụ rổ';
   if(b.mode!=='flight'||!b.attempt||b.blocked)return '';
   if(!canScore(b))return '';
-  if(b.banked&&(b.glassHigh||b.z>=C.height||b.vz>0))return '碰板后';
-  return b.vz<0?'下降球':''
+  if(b.banked&&(b.glassHigh||b.z>=C.height||b.vz>0))return 'Sau chạm bảng';
+  return b.vz<0?'Bóng đang rơi':''
  }
  function touches(p,b,frame){
   const a=p.act;
@@ -877,7 +877,7 @@
   const away=active(s,def)&&touches(s.p[def],b,s.frame);
   if(!home&&!away)return false;
   for(const i of [off,def])if(i===off?home:away)s.stats[i].goaltends++;
-  const tag=home&&away?'双方干扰 · 中圈争球':home?'进攻干扰球':'防守干扰球';
+  const tag=home&&away?'Hai bên can thiệp · Tranh bóng giữa sân':home?'Lỗi can thiệp bóng (công)':'Lỗi can thiệp bóng (thủ)';
   emit(s,'violation',home?off:def,b,{tag,reason});
   if(home&&away){
    statMiss(s,off);
@@ -934,7 +934,7 @@
   }
   statMiss(s,j);energy(p,21);energy(q,8);
   const reverse=F.blockStyle(d)==='snatch'||u.block>=88&&(q.x-p.x)*q.face>0;
-  const tag=caught?'反手抓帽':d.pursuit||['shadow','chase'].includes(F.blockStyle(d))?'追身封盖':reverse?'反手封盖':d.form==='swat'?'狼王大帽':'封盖';
+  const tag=caught?'Bắt bóng ngược tay':d.pursuit||['shadow','chase'].includes(F.blockStyle(d))?'Chắn bóng truy cản':reverse?'Chắn ngược tay':d.form==='swat'?'Sói đầu đàn chắn bóng':'Chắn bóng';
   s.last={frame:s.frame,side:i,tag,kind:'block'};
   emit(s,'block',i,b,{tag,caught,reverse});
   if(caught){
@@ -986,7 +986,7 @@
   }
   if(rebound){
    s.stats[i].rebounds++;if(off)s.stats[i].offensive++;
-   s.last={frame:s.frame,side:i,tag:off?'前场篮板':'防守篮板',kind:'board'};
+   s.last={frame:s.frame,side:i,tag:off?'Rebound tấn công':'Rebound phòng thủ',kind:'board'};
    emit(s,'board',i,b,{off});energy(p,10)
   }else emit(s,'loose',i,b);
   landWithBall(s,p,putback);
@@ -1054,7 +1054,7 @@
    board(s);
    if(s.owner<0&&b.age>=360){
     if(s.mode==='gym')stoppage(s,'next',25,0);
-    else deadBall(s,s.attack,'争球换发')
+    else deadBall(s,s.attack,'Tranh bóng · Đổi quyền giao')
    }
   }
  }
@@ -1235,7 +1235,7 @@
    if(p.post)leavePost(p,24);
    else if(!p.postCd&&fit(p,FUEL.post)){
     use(p,FUEL.post);p.post=180;p.shield=max(p.shield,9);p.pressure=0;
-    emit(s,'pivot',i,p,{tag:'背身护球'})
+    emit(s,'pivot',i,p,{tag:'Đánh lưng che bóng'})
    }else if(!p.postCd)emit(s,'spent',i,p)
   }
   if(held(fresh,4)&&p.energy>=100&&!rack&&!p.hot){
@@ -1345,7 +1345,7 @@ const q=s.p[1-i],near=active(s,q.side)&&dist(p,q.x,q.y,1.66)<139;
   if(s.phase!=='play')return s;
   if(!s.time&&!s.extra&&(s.mode==='rack'||timed&&s.timed)&&!flying(s))finishTime(s);
   if(s.phase==='play'&&timed&&!s.shotClock&&(s.owner!==-1||s.ball.mode==='free'))
-   deadBall(s,s.attack,'进攻超时');
+   deadBall(s,s.attack,'Hết giờ tấn công');
   if(s.phase==='play'&&s.mode==='gym'&&!s.gym.lesson&&s.gym.partner&&!s.gym.free&&s.owner===(s.gym.partner===1?1:0))stoppage(s,'next',32,0);
   return s
  }

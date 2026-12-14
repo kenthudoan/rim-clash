@@ -23,7 +23,7 @@ globalThis.Showcase=(()=>{
   const game=Hoops.create(id,other,{mode:'gym',gym,seed:366});
   const [p,q]=game.p;
   const hold=!def&&!slams[user.off.style];
-  const hint=chase?'向左冲刺追防':cut?'按住盯防，等球落低':box?'先站住篮下位置':jump?'看准对手抬手':'等对方起跳';
+  const hint=chase?'Bứt tốc sang trái truy cản':cut?'Giữ Kèm, đợi bóng xuống thấp':box?'Chiếm vị trí dưới rổ trước':jump?'Canh lúc đối thủ nâng bóng':'Đợi đối thủ bật nhảy';
   let skill=-1,release=-1,impact=-1,outcome='',snag=false;
   function tick(){
    const t=game.frame,b=game.ball,me={},ai={};
@@ -76,13 +76,13 @@ globalThis.Showcase=(()=>{
   const user=Players[id],label=(def?user.def:user.off).label;
   const title=user.title+' · '+label;
   const back=()=>moves(id,side);
-  const practice=linked?'':'<button class="primary" id="myTurn">我来试试</button>';
+  const practice=linked?'':'<button class="primary" id="myTurn">Thử ngay</button>';
   popup(title,
-   '<button id="cinema" aria-label="暂停演示"><canvas id="demoCourt"></canvas>'+
-   '<span class="demoTag">'+(def?'防守':'进攻')+'演示</span><i></i><b></b><em></em></button>'+
-   '<div class="buttons"><button class="secondary" id="backPlay">返回资料</button>'+
-   '<button class="secondary" id="slowPlay">半速</button>'+
-   '<button class="secondary" id="nextPlay">'+(def?'看进攻':'看防守')+'</button>'+practice+'</div>',back);
+   '<button id="cinema" aria-label="Dừng minh họa"><canvas id="demoCourt"></canvas>'+
+   '<span class="demoTag">'+(def?'Phòng thủ':'Tấn công')+'Minh họa</span><i></i><b></b><em></em></button>'+
+   '<div class="buttons"><button class="secondary" id="backPlay">Hồ sơ</button>'+
+   '<button class="secondary" id="slowPlay">Nửa tốc độ</button>'+
+   '<button class="secondary" id="nextPlay">'+(def?'Xem tấn công':'Xem phòng thủ')+'</button>'+practice+'</div>',back);
   const surface=$('#cinema'),canvas=$('#demoCourt'),prompt=surface.querySelector('b'),action=surface.querySelector('i');
   const bar=surface.querySelector('em');
   const screen=createRenderer(canvas,true);
@@ -96,24 +96,24 @@ globalThis.Showcase=(()=>{
   const duration=schedule.outcome?schedule.impact+(def?24:40):190;
   let paused=false,done=false,slow=half,last=0,carry=0,result={};
   function showRate(){
-   $('#slowPlay').textContent=slow?'原速':'半速';
-   surface.querySelector('.demoTag').textContent=(def?'防守':'进攻')+'演示'+(slow?' · 0.5×':'')
+   $('#slowPlay').textContent=slow?'Tốc độ thường':'Nửa tốc độ';
+   surface.querySelector('.demoTag').textContent=(def?'Phòng thủ':'Tấn công')+'Minh họa'+(slow?' · 0.5×':'')
   }
   function badge(){
-   action.innerHTML=done?'重播':icon(paused?'play':'pause');
+   action.innerHTML=done?'Phát lại':icon(paused?'play':'pause');
    action.classList.toggle('replay',done);
-   surface.setAttribute('aria-label',done?'重播演示':paused?'继续演示':'暂停演示')
+   surface.setAttribute('aria-label',done?'Phát lại minh họa':paused?'Tiếp tục minh họa':'Dừng minh họa')
   }
   function caption(){
    const {skill,release,outcome}=result;
-   if(outcome)return {steal:'抢断成功',block:'封盖成功',basket:'命中 +'+s.score[0],board:'卡位拿板'}[outcome];
+   if(outcome)return {steal:'Cướp bóng thành công',block:'Chắn bóng thành công',basket:'Trúng +'+s.score[0],board:'Box-out bắt bóng'}[outcome];
    if(skill==null||skill<0){
-    if(def)return take.hint+' · 招牌 I';
-    return ['弧顶','侧翼','篮下','近筐','底角','超远'][take.position]+' · '+(take.hold?'按住':'点按')+'招牌 I'
+    if(def)return take.hint+' · Tuyệt kỹ I';
+    return ['Chính diện','Cánh','Dưới rổ','Gần rổ','Góc sân','Siêu xa'][take.position]+' · '+(take.hold?'Giữ':'Chạm')+'Tuyệt kỹ I'
    }
-   if(take.box&&s.frame>skill+44)return '保持卡位，点篮板 J 起跳';
-   if(take.hold)return release<0?'按住招牌 I，绿区松手':'松开招牌 I';
-   return take.box?'招牌 I 卡位':'点按招牌 I'
+   if(take.box&&s.frame>skill+44)return 'Giữ box-out, bấm J bật bắt bóng';
+   if(take.hold)return release<0?'Giữ Tuyệt kỹ I, thả ở vùng xanh':'Thả Tuyệt kỹ I';
+   return take.box?'Tuyệt kỹ I box-out':'Chạm Tuyệt kỹ I'
   }
   function frame(now){
    if(!modal.open||!canvas.isConnected)return;
