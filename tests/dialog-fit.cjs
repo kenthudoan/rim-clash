@@ -69,13 +69,14 @@ const url=process.env.GAME_URL||'http://127.0.0.1:38177/rim-rush/';
     const hud=document.querySelector('#practiceHud'),clock=document.querySelector('#practiceClock');
     return {issues,row:top(rect(document.querySelector('#training'))),score:top(rect(clock)),
      spar:hud.classList.contains('spar'),stacked:hud.classList.contains('stacked'),available:hud.clientWidth,
+     clockWidth:clock.offsetWidth,controlsWidth:document.querySelector('#training').offsetWidth,
      partner:state.gym.partner,lesson:state.gym.lesson,full:document.querySelector('#partner').getAttribute('aria-label')}
    });
    assert.deepEqual(geometry.issues,[],width+'x'+height+' '+stage);
    assert.equal(geometry.spar,!!geometry.partner,width+'x'+height+' effective simulation partner');
    if(!geometry.partner&&!geometry.lesson){
     assert.equal(geometry.full,'Không đối tác');
-    assert.equal(geometry.stacked,false,width+'x'+height+' unnecessary fallback: '+JSON.stringify(geometry));
+    assert.equal(geometry.stacked,false,width+'x'+height+' '+stage+' unnecessary fallback: '+JSON.stringify(geometry));
     assert.ok(Math.abs(geometry.row-geometry.score)<=1,width+'x'+height+' solo HUD must share the first row: '+JSON.stringify(geometry))
    }else assert.ok(geometry.row>geometry.score,width+'x'+height+' opponent row must precede the controls');
   };

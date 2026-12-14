@@ -1169,6 +1169,14 @@ body.in-game{position:fixed;inset:0;overflow:hidden;touch-action:none}
  #practiceHud .hudLong{display:none}
  #practiceHud .hudShort{display:inline}
 }
+/* Dense safe-width tier: reserve the same readable type and tap height.
+   Reclaim horizontal spacing rather than moving a whole control row when a
+   different practice location has a slightly longer Vietnamese label. */
+@container (max-width:500px){
+ #practiceHud{--hud-gap:3px}
+ #practiceHud #training button{padding-inline:3px}
+ #practiceClock #lab{padding-inline:4px}
+}
 #modal:has(#feedback){width:min(580px,calc(100dvmax - 2 * var(--pad)))}
 #sheet:has(#feedback){
  --menu-gap:clamp(5px,1.55dvmin,12px);
