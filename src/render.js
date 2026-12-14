@@ -281,7 +281,7 @@ function createRenderer(canvas,demo=false){
   }
  }
  function pin(x,y,col,label,sz=17){
-  c.save();c.font='900 '+sz+'px "Rim Barlow",Arial,sans-serif';
+  c.save();c.font='1000 '+sz+'px "Segoe UI",Arial,"Noto Sans","Rim Barlow",sans-serif';
   const measured=c.measureText(String(label)).width;c.restore();
   const width=clamp(measured+18,38,300),h=sz*1.6;
   c.beginPath();c.roundRect(x-width*.5,y-h*.5,width,h,5);

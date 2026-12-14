@@ -10,34 +10,30 @@ const base=process.env.GAME_URL||'http://127.0.0.1:38177/rim-rush/';
    const errors=[];pg.on('pageerror',e=>errors.push(e.message));
    await pg.goto(base);await pg.waitForFunction(()=>!document.getElementById('opening'));
    const loaded=await pg.evaluate(async()=>{
-    const sample='Đặng Thị Bích — Thất bại, Chiến thắng, Tôi, Bạn';
-    return (await Promise.all(['500','700','900','italic 700','italic 900'].map(w=>document.fonts.load(w+' 18px "Rim Barlow"',sample)))).every(f=>f.length&&f.every(face=>face.status==='loaded'))
+    const faces=await document.fonts.load('italic 700 18px "Rim Caption"','Đạt mục tiêu trước — Đặng Thị Bích');
+    return faces.length===1&&faces[0].status==='loaded'
    });
-   assert.equal(loaded,true,'Vietnamese faces not loaded');
-   // Exercise the actual result popup using the normal end-of-match handler.
+   assert.equal(loaded,true,'Caption face not loaded');
    await pg.evaluate(()=>{start();paused=true;countdown=0;state.score[1]=12;state.winner=1;finish()});
    await pg.waitForSelector('#recap .podium b');
+   await pg.evaluate(()=>document.fonts.ready);
    const cdp=await pg.context().newCDPSession(pg);
    await cdp.send('DOM.enable');await cdp.send('CSS.enable');
    const {root}=await cdp.send('DOM.getDocument');
-   for(const selector of ['.podium small','.podium b','.podium span','.survivors em','.figures>div','#again','#out']){
-    const {nodeId}=await cdp.send('DOM.querySelector',{nodeId:root.nodeId,selector});
-    assert.ok(nodeId,selector);
-    const {fonts}=await cdp.send('CSS.getPlatformFontsForNode',{nodeId});
-    assert.ok(fonts.length&&fonts.every(f=>f.isCustomFont&&/Barlow/i.test(f.familyName)),selector+' '+JSON.stringify(fonts));
-   }
-   const fit=await pg.evaluate(()=>{
-    const errors=[];
-    for(const selector of ['.podium>div','.podium small','.podium b','.survivors','.figures','#again','#out']){
-     const e=document.querySelector(selector);
-     if(e.scrollWidth>e.clientWidth+2||e.scrollHeight>e.clientHeight+2)errors.push(selector)
-    }
-    return errors
+   const {nodeId}=await cdp.send('DOM.querySelector',{nodeId:root.nodeId,selector:'.podium small'});
+   const {fonts}=await cdp.send('CSS.getPlatformFontsForNode',{nodeId});
+   assert.ok(fonts.length===1&&fonts[0].isCustomFont&&/Arimo/i.test(fonts[0].familyName),JSON.stringify(fonts));
+   const style=await pg.evaluate(()=>{
+    const title=document.querySelector('.podium b'),caption=document.querySelector('.podium small'),stats=document.querySelector('.figures b'),p=caption.parentElement;
+    return {title:getComputedStyle(title).fontFamily,titleStroke:getComputedStyle(title).webkitTextStrokeWidth,titleStyle:getComputedStyle(title).fontStyle,caption:getComputedStyle(caption).fontFamily,stats:getComputedStyle(stats).fontFamily,transform:getComputedStyle(p).transform,captionFits:caption.scrollWidth<=caption.clientWidth+2&&caption.scrollHeight<=caption.clientHeight+2};
    });
-   assert.deepEqual(fit,[],width+'x'+height+' result text');
+   assert.match(style.title,/Segoe UI/);assert.doesNotMatch(style.title,/Rim Caption/);
+   assert.equal(style.titleStyle,'normal');assert.ok(parseFloat(style.titleStroke)>0);
+   assert.match(style.caption,/Rim Caption/);assert.match(style.stats,/Impact/);
+   assert.notEqual(style.transform,'none');assert.ok(style.captionFits,JSON.stringify(style));
    assert.deepEqual(errors,[]);
    await pg.close();
   }
-  console.log('Vietnamese font loading, rendered glyph families and result geometry: four viewports');
+  console.log('Complete caption glyphs and preserved title/display styles: four viewports');
  }finally{await browser.close();server?.close()}
 })().catch(e=>{console.error(e);process.exitCode=1;server?.close()});

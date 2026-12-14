@@ -80,7 +80,7 @@ function comparePlayers(side){
    ctx.fillRect(14,y,w-28,.7);
    if(cm>0&&cm%20===0){
     ctx.fillStyle='#252538';ctx.fillRect(w*.5-19,y-6,38,12);
-    ctx.font='bold 11px "Rim Barlow",Arial,sans-serif';ctx.fillStyle='#bbc4dd';ctx.fillText(cm,w*.5,y)
+    ctx.font='bold 11px Arial';ctx.fillStyle='#bbc4dd';ctx.fillText(cm,w*.5,y)
    }
   }
   for(let i=0;i<2;i++){
@@ -91,10 +91,10 @@ function comparePlayers(side){
    ctx.save();ctx.translate(x,ground);
    Athletes.draw(ctx,p,f,faceAt(p.id),live,live?null:Athletes.standing(p));
    ctx.restore();
-   ctx.fillStyle=tint;ctx.font='italic 900 24px "Rim Barlow",Arial,sans-serif';ctx.fillText(a.cm,i?545:74,groundLine+17);
-   ctx.font='bold 12px "Rim Barlow",Arial,sans-serif';ctx.fillText('cm',i?546:74,groundLine+35);
-   ctx.fillStyle='#fff8e6';ctx.font='900 16px "Rim Barlow",Arial,sans-serif';ctx.fillText(a.title,x,ground+20,245);
-   ctx.fillStyle='#cfd6f0';ctx.font='bold 11px "Rim Barlow",Arial,sans-serif';ctx.fillText(a.role+'  ·  '+a.kg+' kg',x,ground+36)
+   ctx.fillStyle=tint;ctx.font='italic 900 24px Arial';ctx.fillText(a.cm,i?545:74,groundLine+17);
+   ctx.font='bold 12px Arial';ctx.fillText('cm',i?546:74,groundLine+35);
+   ctx.fillStyle='#fff8e6';ctx.font='900 16px Arial,"Rim Barlow",sans-serif';ctx.fillText(a.title,x,ground+20,245);
+   ctx.fillStyle='#cfd6f0';ctx.font='bold 11px Arial,"Rim Barlow",sans-serif';ctx.fillText(a.role+'  ·  '+a.kg+' kg',x,ground+36)
   }
   if(live)drawing=requestAnimationFrame(draw)
  };

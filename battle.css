@@ -62,7 +62,7 @@ body.in-game{position:fixed;inset:0;overflow:hidden;touch-action:none}
 .mapCard img{width:100%;aspect-ratio:1.93;object-fit:cover;display:block}
 .mapCard b{position:absolute;bottom:0;left:0;right:0;text-align:left;padding:12% 6% 5%;background:linear-gradient(transparent,#050617ee);transform:none;text-shadow:0 2px 2px black;font-size:clamp(12px,2dvmax,18px)}
 .mapCard.chosen{border-color:var(--gold);color:var(--gold)}
-.mapCard.chosen:after{content:'✓';position:absolute;right:0;top:0;padding:2px 6px;font-weight:900;color:#180b04;background:var(--gold)}
+.mapCard.chosen:after{content:'✓';position:absolute;right:0;top:0;padding:2px 6px;font-weight:1000;color:#180b04;background:var(--gold)}
 #randomMap{align-self:center;min-width:40%}
 @media(max-height:580px),(max-width:580px){
  #mapPick{font-size:11px;padding:3px 9px 3px 3px;bottom:4%}
@@ -140,8 +140,8 @@ body.in-game{position:fixed;inset:0;overflow:hidden;touch-action:none}
 .podium:before,.podium:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(119deg,#170a2550 0 3px,transparent 4px 13px);z-index:-3}
 .podium:after{z-index:-1;background:linear-gradient(105deg,#0d101ddd 18%,transparent 68%)}
 .podium>div{display:grid;gap:.14em;transform:skew(-9deg);color:#fff;text-shadow:1px 2px 3px #0b041c}
-.podium small{font:italic 900 clamp(12px,2.9dvmin,18px) var(--font);letter-spacing:.12em;opacity:.92}
-.podium b{font-size:clamp(32px,9.5dvmin,60px);color:#fff;line-height:1.24;font-weight:900;-webkit-text-stroke:.04em}
+.podium small{font:italic 700 clamp(12px,2.9dvmin,18px)/1.32 var(--caption);letter-spacing:.04em;opacity:.92;white-space:normal;overflow-wrap:break-word}
+.podium b{font-size:clamp(32px,9.5dvmin,60px);color:#fff;line-height:1.24;font-weight:1000;-webkit-text-stroke:.04em}
 .won .podium b{color:var(--gold)}
 .podium span{font-size:clamp(12px,3.1dvmin,17px)}
 .podium img{height:166%;position:absolute;top:3%;right:2%;z-index:-2;mask-image:linear-gradient(to right,transparent,#000 11%,#000 91%,transparent)}
@@ -166,7 +166,7 @@ body.in-game{position:fixed;inset:0;overflow:hidden;touch-action:none}
  #maps .mapCard img{aspect-ratio:2.27}
  #maps .mapCard b{font-size:clamp(12px,3.4dvmin,16px)}
 }
-#delay{position:absolute;top:calc(max(2dvmin,env(safe-area-inset-top)) + min(5.65dvmax,10dvmin));left:calc(50% + max(26px,3dvmax));font:700 clamp(10px,1.12dvmax,16px) var(--font);text-shadow:0 1px 3px black;color:#74ffbd;background:#09091cbf;border-radius:4px;padding:3px 5px;pointer-events:none}
+#delay{position:absolute;top:calc(max(2dvmin,env(safe-area-inset-top)) + min(5.65dvmax,10dvmin));left:calc(50% + max(26px,3dvmax));font:700 clamp(10px,1.12dvmax,16px) Arial;text-shadow:0 1px 3px black;color:#74ffbd;background:#09091cbf;border-radius:4px;padding:3px 5px;pointer-events:none}
 #delay:empty{display:none}#delay[data-level=fair]{color:#ffcf3c}#delay[data-level=poor]{color:#ff8c78}
 
 /* Selection and player dossier */
@@ -176,7 +176,7 @@ body.in-game{position:fixed;inset:0;overflow:hidden;touch-action:none}
 #categories small{font:italic 900 1.07em var(--latin);padding:0 .5em;color:#ffe191}
 #random{margin-left:0}
 .strip{display:flex;align-items:center;gap:max(10px,1dvmax);margin:clamp(13px,2dvmin,24px) auto clamp(16px,3dvmin,38px);max-width:min(1470px,190dvmin)}
-.strip>button{height:10dvmin;border-radius:6px;font:700 clamp(22px,4dvmin,48px) var(--font);min-width:2.9dvmax;color:#fff3ca;background:#242538;align-items:center}
+.strip>button{height:10dvmin;border-radius:6px;font:700 clamp(22px,4dvmin,48px) Arial;min-width:2.9dvmax;color:#fff3ca;background:#242538;align-items:center}
 .strip>button:disabled{opacity:.27}
 #roster{flex:1;margin:0;gap:clamp(5px,.8dvmax,14px);touch-action:none;grid-template-columns:repeat(10,minmax(0,1fr))}
 .pick{aspect-ratio:1.12}
@@ -278,8 +278,8 @@ body.in-game{position:fixed;inset:0;overflow:hidden;touch-action:none}
 .team>div{width:clamp(104px,19.5dvmax,15.7em);display:grid;gap:.25em;position:relative}
 .team .who{display:flex;align-items:center;gap:.4em;flex-wrap:nowrap}
 .team.right .who{flex-direction:row-reverse}
-.who b{font-size:1.11em;font-weight:900;white-space:nowrap}
-.who i{background:var(--tone);font:italic 900 .84em var(--font);border-radius:4px;padding:.12em .45em;color:#130e1e;text-shadow:none;white-space:nowrap}
+.who b{font-size:1.11em;font-weight:1000;white-space:nowrap}
+.who i{background:var(--tone);font:italic 700 .84em/1.22 var(--caption);border-radius:4px;padding:.12em .45em;color:#130e1e;text-shadow:none;white-space:nowrap}
 .team .energy{background:#16182ed9;border:1.5px solid #0f1023;border-radius:3px;overflow:hidden;box-shadow:inset 0 0 0 1px #ffffff26;height:.57em;transform:skew(-15deg)}
 .team .energy i{display:block;transform-origin:left center;height:100%;background:linear-gradient(180deg,#fff8cd30,transparent 70%),var(--tone)}
 .team.right .energy i{transform-origin:right center}
@@ -325,7 +325,7 @@ body.in-game{position:fixed;inset:0;overflow:hidden;touch-action:none}
 #pad span{position:absolute;bottom:-1.35em;font-weight:900;font-size:max(.78em,12px);text-shadow:1px 1px #000,-1px -1px #01021a}
 #pad button kbd{display:none;pointer-events:none}
 #pad button i{position:absolute;inset:1px;border-radius:50%;background-image:var(--art-skills,url(assets/skills.webp));background-size:300% 300%;background-position:var(--pos);box-shadow:inset 0 0 0 1px #0006;pointer-events:none}
-#pad button b{display:grid;place-items:center;position:absolute;inset:0;border-radius:50%;pointer-events:none;font:italic 900 1.35em var(--font);color:#fff;text-shadow:0 2px 3px #020111}
+#pad button b{display:grid;place-items:center;position:absolute;inset:0;border-radius:50%;pointer-events:none;font:italic 900 1.35em Arial;color:#fff;text-shadow:0 2px 3px #020111}
 #pad button.locked b{background:#060d20a0}
 #pad button.locked{border-color:#827e91}
 #pad button.charged{outline-color:#fff1ac;animation:pulse .75s infinite alternate}
@@ -456,7 +456,7 @@ body.in-game{position:fixed;inset:0;overflow:hidden;touch-action:none}
 #now>div{flex:1;min-width:0}
 #deck #nowName{color:#fff;border:0;background:none;padding:0;display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;height:1.25em;font-size:1.05em;font-weight:900}
 #deck small{display:block;font-size:max(.8em,10px);color:#c6c9dc;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#now>button{font:bold 1.67em/1 var(--font);padding:0;width:1.83em;height:1.56em;background:#ffffff0c;flex-shrink:0}
+#now>button{font:bold 1.67em/1 Arial;padding:0;width:1.83em;height:1.56em;background:#ffffff0c;flex-shrink:0}
 #songs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.4em}
 #songs [data-track]{padding:0;overflow:hidden;isolation:isolate;position:relative;height:4.65em;justify-content:flex-start;align-items:flex-end;text-align:left}
 #songs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
@@ -491,7 +491,7 @@ body.in-game{position:fixed;inset:0;overflow:hidden;touch-action:none}
 .fuel div{flex:1;position:relative;height:.7em;min-width:27px;transform:skew(-13deg);border:1px solid #0a0d1e;background:#0e1227db;box-shadow:0 0 0 1px #ffffff19 inset;overflow:hidden;border-radius:.2em}
 .fuel div:after{content:"";position:absolute;left:24%;top:0;height:100%;border-left:2px solid #11102a9e}
 .fuel i{display:block;height:100%;transform-origin:left center;background:linear-gradient(#ffffff6e,transparent 60%),var(--charge)}
-.fuel b{font:900 1.04em/1 var(--font);min-width:1.72em;text-align:right}
+.fuel b{font:900 1.04em/1 Arial;min-width:1.72em;text-align:right}
 .team.right .fuel{flex-direction:row-reverse}
 .team.right .fuel div:after{right:24%;left:auto}
 .team.right .fuel i{transform-origin:right center}
@@ -522,7 +522,7 @@ body.in-game{position:fixed;inset:0;overflow:hidden;touch-action:none}
 #keyHelp{position:absolute;bottom:var(--low);left:var(--gutter);display:grid;justify-items:start;text-align:left;padding:.67em .93em;gap:.46em;background:linear-gradient(112deg,#0a1229e3,#0e1227ba);border-radius:.63em;border:1px solid #bfc8ff45;box-shadow:0 2px 0 #070b1d70;color:#f2f4ff;font:750 clamp(11px,min(1.15dvmax,1.95dvmin),18px)/1.2 var(--font)}
 #keyHelp .speedKeys{color:#79fbe5}
 #keyHelp span{pointer-events:none;white-space:nowrap}
-#keyHelp kbd,#sheet kbd{display:inline-flex;align-items:center;justify-content:center;min-width:1.47em;height:1.49em;border:1px solid #bbc6ea70;color:#f5f9ff;border-radius:.32em;box-shadow:0 1.5px 0 #a8b4db69;background:linear-gradient(170deg,#454c66,#252c44);padding:0 .37em;font:900 .94em/1 var(--font);letter-spacing:.03em}
+#keyHelp kbd,#sheet kbd{display:inline-flex;align-items:center;justify-content:center;min-width:1.47em;height:1.49em;border:1px solid #bbc6ea70;color:#f5f9ff;border-radius:.32em;box-shadow:0 1.5px 0 #a8b4db69;background:linear-gradient(170deg,#454c66,#252c44);padding:0 .37em;font:900 .94em/1 Arial;letter-spacing:.03em}
 #keyHelp .speedKeys kbd{color:#74ffe0;border-color:#67f0df80}
 #keyHelp .shotKeys,#game[data-mode=rack] #keyHelp .speedKeys,#game[data-mode=rack] #keyHelp .moveKeys{display:none}
 #game[data-mode=rack] #keyHelp .shotKeys{display:block}
@@ -661,8 +661,8 @@ body.in-game{position:fixed;inset:0;overflow:hidden;touch-action:none}
  #cinema{height:54dvmin}
 }
 
-#releaseVersion{font:700 clamp(10px,1.3dvmin,15px)/1 var(--font);letter-spacing:.02em;margin-left:.95em;padding:.32em .52em;color:#e1ddec;background:#101122b5;border:1px solid #d7ceff40;border-radius:.4em}
-#help kbd{display:none;border-radius:.3em;background:#41415d;box-shadow:0 1px 0 #78759a;border:1px solid #a998ca77;color:#fff5ca;font:900 1em/1.45 var(--font);min-width:1.6em}
+#releaseVersion{font:700 clamp(10px,1.3dvmin,15px)/1 Arial;letter-spacing:.02em;margin-left:.95em;padding:.32em .52em;color:#e1ddec;background:#101122b5;border:1px solid #d7ceff40;border-radius:.4em}
+#help kbd{display:none;border-radius:.3em;background:#41415d;box-shadow:0 1px 0 #78759a;border:1px solid #a998ca77;color:#fff5ca;font:900 1em/1.45 Arial;min-width:1.6em}
 .showsKeys #help kbd{display:inline-block}
 #sheet #tryPost{color:#91ffe6}
 @media(max-width:900px),(max-height:530px){
@@ -740,7 +740,7 @@ body.in-game{position:fixed;inset:0;overflow:hidden;touch-action:none}
 .teamBar,.teamFoot{display:flex;align-items:center;gap:1.1em;min-height:0}
 #relay button{color:white;font:850 1em/1.14 var(--font);white-space:nowrap;min-width:0}
 #relay button:disabled{filter:none;opacity:1}
-.teamBar h2{font:900 1.47em/1 var(--font);transform:skew(-8deg);letter-spacing:-.025em;margin:0}
+.teamBar h2{font:1000 1.47em/1 var(--font);transform:skew(-8deg);letter-spacing:-.025em;margin:0}
 .teamBar span{color:#dce0f2;font-size:.86em;text-wrap:balance;flex:1;text-align:center}
 #relay .teamBar button{height:78%;padding:0 1.15em;font-size:.9em;border-radius:.48em;background:#282740bc;border:1px solid #ffffff2b}
 #relay #inviteTeam{color:#ffe581;border-color:#f2ca6688;background:#282025cd;letter-spacing:.035em;font-weight:950}
@@ -884,7 +884,7 @@ body.in-game{position:fixed;inset:0;overflow:hidden;touch-action:none}
 #layoutPanel #layoutKeys{color:#aafbff;background:#142d40;border-color:#376873}
 #layoutPanel label{white-space:nowrap;font-size:1.1em;color:#ffda73;min-width:2.5em;font-weight:950}
 #layoutPanel output{font:900 1.18em/1 var(--font);min-width:3.2em;color:#ffda73;font-variant-numeric:tabular-nums}
-#layoutPanel #smaller,#layoutPanel #bigger{font:bold 1.56em/1 var(--font);width:clamp(34px,9.5dvmin,56px);padding:0;border-radius:.3em}
+#layoutPanel #smaller,#layoutPanel #bigger{font:bold 1.56em/1 Arial;width:clamp(34px,9.5dvmin,56px);padding:0;border-radius:.3em}
 #layoutTrack{touch-action:none;cursor:pointer;min-width:55px;flex:1;max-width:440px;height:100%;margin:0 .4em}
 #layoutPanel #layoutSize{font:inherit;pointer-events:none;min-height:24px;width:100%;user-select:none;appearance:none;-webkit-appearance:none;height:100%;margin:0;border:0;background:linear-gradient(90deg,#ffcb3c var(--fill),#44516a var(--fill)) center / 100% 6px no-repeat}
 #layoutSize::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:1.54em;height:1.54em;background:#ffe698;border:3px solid white;border-radius:50%;box-shadow:0 1px 5px #0008}
@@ -919,7 +919,7 @@ body.in-game{position:fixed;inset:0;overflow:hidden;touch-action:none}
 /* Vietnamese typography: fit longer localized labels without changing hit areas,
    scene coordinates, safe-area math, or the portrait-to-landscape transform. */
 :lang(vi) {
- --font: "Rim Barlow",Arial,sans-serif;
+ --font: "Segoe UI", Arial, "Noto Sans", "Rim Barlow", system-ui, sans-serif;
 }
 :lang(vi) #opening b,:lang(vi) h1 span,:lang(vi) h2 {letter-spacing:0;line-height:1.18}
 #opening small{letter-spacing:.025em}
@@ -1033,13 +1033,8 @@ body.in-game{position:fixed;inset:0;overflow:hidden;touch-action:none}
  #layoutPanel label{max-width:6.4em;font-size:.8em}
 }
 
-/* Match recap: true italic glyphs, no mixed Impact fallback, no faux outlines. */
-.podium>div{transform:none;max-width:67%;min-width:0;gap:.18em;padding-block:.2em}
-.podium small{font:italic 700 clamp(12px,2.9dvmin,18px)/1.25 var(--font);letter-spacing:.025em;overflow-wrap:break-word}
-.podium b{font:italic 900 clamp(32px,9.5dvmin,60px)/1.24 var(--font);-webkit-text-stroke:0;letter-spacing:0}
-.podium span{font-style:italic;line-height:1.25}
-.survivors{align-items:center;line-height:1.3}
-.survivors>span{min-width:0;overflow-wrap:break-word}
-.survivors em{display:inline-block;font-family:var(--font);font-weight:900;font-style:italic;font-size:1.02em;margin-inline-end:.3em;line-height:1.25}
-.figures b{font:italic 900 clamp(22px,5.6dvmin,35px)/1.18 var(--font);font-variant-numeric:tabular-nums}
-#recap .buttons button{line-height:1.25;-webkit-text-stroke:0}
+/* Preserve display, numeric and body typography. Only the original Arial
+   italic metadata role receives a complete, metric-compatible Vietnamese face.
+   Keep the title, artwork, skew, stroke, scale and result hierarchy unchanged. */
+.podium>div{max-width:70%;min-width:0}
+.podium small{max-width:100%}

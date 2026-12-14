@@ -14,7 +14,7 @@ const script=source=>'<script>\n'+source.replace(/<\/script/gi,'<\\/script')+'\n
 const loader=script('window.rimStands="'+base64('assets/stands.mp3')+'";window.rimSongs='+JSON.stringify(songs)+';window.rimArt=Object.fromEntries(Object.entries('+JSON.stringify(images)+').map(([k,b])=>[k,URL.createObjectURL(new Blob([Uint8Array.from(atob(b),s=>s.charCodeAt(0))],{type:"image/webp"}))]));');
 // Use the same blobs for CSS and the asynchronous button decode checks.
 const iconStyles=script('for(const k of ["skills","ultimate","heat"]){document.documentElement.style.setProperty("--art-"+k,"url("+window.rimArt[k]+")")}');
-const licenses=[...['peerjs','qrcode'].map(key=>read('vendor/'+key+'.LICENSE')),read('assets/Barlow-OFL.txt')].join('\n');
+const licenses=[...['peerjs','qrcode'].map(key=>read('vendor/'+key+'.LICENSE')),read('assets/Barlow-OFL.txt'),read('assets/Arimo-OFL.txt')].join('\n');
 const html=read('index.html').replace('<script data-room=', '<script src=').replace('<script data-qr=', '<script src=').replace(/<link rel="(?:preload|manifest|apple-touch-icon)".*\n/g,'')
  .replace(/(src|href)="(assets\/[^"]+)"/g,(_,a,n)=>a+'="'+inline(n)+'"')
  .replace(/<link rel="stylesheet" href="(.+?)">/g,(_,n)=>'<style>\n'+read(n).replace('url(assets/c0.webp)','none')

@@ -1,7 +1,7 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const root=path.join(__dirname,'..');
-const fonts=["Barlow-Medium.ttf","Barlow-Bold.ttf","Barlow-Black.ttf","Barlow-BoldItalic.ttf","Barlow-BlackItalic.ttf"];
+const fonts=["Barlow-Medium.ttf","Barlow-Bold.ttf","Barlow-Black.ttf","Barlow-BoldItalic.ttf","Barlow-BlackItalic.ttf","Arimo-Italic.ttf"];
 // 146 Vietnamese letters (all cases and tones, including ASCII vowels)
 // and eight combining marks. Validate actual cmap glyph IDs, not CSS fallback.
 const chars=new Set();
@@ -34,6 +34,11 @@ test('Every bundled font has all 154 Vietnamese codepoints',()=>{
 test('Font faces, source and offline manifest stay in sync',()=>{
  const css=fs.readFileSync(path.join(root,'style.css'),'utf8'),bundle=fs.readFileSync(path.join(root,'bundle-version.js'),'utf8');
  for(const name of fonts){assert.ok(css.includes('assets/'+name),name);assert.ok(bundle.includes('assets/'+name),name)}
- assert.doesNotMatch(css,/Impact|Microsoft YaHei|PingFang SC/);
- assert.doesNotMatch(fs.readFileSync(path.join(root,'battle.css'),'utf8'),/Impact|Microsoft YaHei|PingFang SC/);
+ assert.match(css,/--font:"Segoe UI",Arial,"Noto Sans","Rim Barlow"/);
+ assert.match(css,/--latin:Impact,"Arial Black"/);
+ assert.match(css,/--caption:"Rim Caption"/);
+ const battle=fs.readFileSync(path.join(root,'battle.css'),'utf8');
+ assert.match(battle,/\.podium small\{font:italic 700[^}]*var\(--caption\)/);
+ assert.match(battle,/\.podium b\{font-size:clamp\(32px,9\.5dvmin,60px\);color:#fff;line-height:1\.24;font-weight:1000;-webkit-text-stroke:\.04em\}/);
+ assert.doesNotMatch(css,/Microsoft YaHei|PingFang SC/);
 });
