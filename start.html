@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="vi">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1025">
 <link rel="icon" href="assets/logo.svg">
-<title>街球对决 · 进入球场</title>
+<title>RIM RUSH · Vào sân</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 100%,#25215d,transparent 72%),#090b1c;color:#fcf9ef;text-align:center;font:600 16px/1.55 system-ui,sans-serif}
@@ -18,10 +18,10 @@ button,a{display:inline-block;background:#ffbc28;text-decoration:none;border:0;c
 a{background:#282744;color:#fcf9ef}
 </style>
 <main>
- <h1>街球<em>对决</em></h1>
- <p><kbd>L</kbd>背打　<kbd>K</kbd>转身　<kbd>J</kbd>翻身投篮</p>
- <p id="notice" role="status">正在检查游戏版本…</p>
- <div id="options" hidden><button type="button">重试更新</button> <a href="./">先玩当前版本</a></div>
+ <h1>Đấu <em>bóng</em></h1>
+ <p><kbd>L</kbd>Đánh lưng　<kbd>K</kbd>Xoay người　<kbd>J</kbd>Xoay người ném</p>
+ <p id="notice" role="status">Đang kiểm tra phiên bản…</p>
+ <div id="options" hidden><button type="button">Thử cập nhật</button> <a href="./">Chơi bản hiện tại</a></div>
 </main>
 <script>
 'use strict';
@@ -75,14 +75,14 @@ async function enter(){
  const old=await sw.getRegistration(root.href).catch(()=>null);
  if(!old||old.scope!==root.href)return proceed();
  if(await identify(old.active)===build)return proceed();
- notice.textContent='正在更新至 v'+build.split('-')[0]+'，完成后自动进入球场…';
+ notice.textContent='Đang cập nhật lên v'+build.split('-')[0]+', sẽ tự vào sân khi hoàn tất…';
  const reg=await sw.register('./sw.js?rr='+build,{scope:'./',updateViaCache:'none'});
  const worker=reg.installing||reg.waiting||reg.active;
  if(worker)await activated(worker);
  if(await identify(reg.active)!==build)throw Error('Release still propagating');
  proceed()
 }
-const slow=setTimeout(()=>showOptions('网络较慢，正在等待新版。也可以先玩当前版本。'),12000);
-enter().catch(()=>showOptions('暂时无法校验新版。请联网重试，已下载的版本仍可用。'));
+const slow=setTimeout(()=>showOptions('Mạng chậm, đang chờ bản mới. Bạn vẫn có thể chơi bản hiện tại.'),12000);
+enter().catch(()=>showOptions('Chưa kiểm tra được bản mới. Hãy kết nối mạng và thử lại; bản đã tải vẫn dùng được.'));
 </script>
 </html>

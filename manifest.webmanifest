@@ -1,8 +1,8 @@
 {
- "name":"街球对决 · RIM RUSH",
- "short_name":"街球对决",
- "description":"横屏 1 对 1 篮球，三分挑战、练习场和好友房间。",
- "lang":"zh-CN",
+ "name":"RIM RUSH",
+ "short_name":"RIM RUSH",
+ "description":"Bóng rổ 1v1 màn hình ngang, thi 3 điểm, luyện tập và phòng bạn bè.",
+ "lang":"vi",
  "start_url":"./start.html",
  "scope":"./",
  "id":"./",

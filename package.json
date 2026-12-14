@@ -1,7 +1,7 @@
 {
   "name": "rim-rush",
   "version": "3.0.3",
-  "description": "街球对决｜横屏单挑、三分挑战与跨设备 3v3 / 5v5 组队擂台",
+  "description": "RIM RUSH — Bóng rổ đường phố 1v1, thi 3 điểm và đấu đội 3v3 / 5v5 đa thiết bị.",
   "private": true,
   "engines": {
     "node": ">=18"

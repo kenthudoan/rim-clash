@@ -33,7 +33,7 @@ function monitorPeer(socket){
  }
 }
 function openLan(ip='127.0.0.1',port=38178){
- if(ip!=='127.0.0.1'&&!addresses().includes(ip))throw new Error('仅能选择本机的局域网地址');
+ if(ip!=='127.0.0.1'&&!addresses().includes(ip))throw new Error('Chỉ được chọn địa chỉ LAN của máy này.');
  const rooms=new Map(),wss=new WebSocketServer({noServer:true,maxPayload:16384,perMessageDeflate:false});
  const origin=()=>ip+':'+server.address().port;
  const server=http.createServer((request,response)=>{
@@ -47,7 +47,7 @@ function openLan(ip='127.0.0.1',port=38178){
   }
   fs.readFile(path.join(root,file),(err,data)=>{
    if(err){response.writeHead(404);return response.end()}
-   if(file==='/index.html')data=data.toString().replace('<html lang="zh-CN">','<html lang="zh-CN" data-lan>');
+   if(file==='/index.html')data=data.toString().replace('<html lang="vi">','<html lang="vi" data-lan>');
    response.writeHead(200,{'Content-Type':mime[path.extname(file)],'Cache-Control':'no-cache','X-Content-Type-Options':'nosniff'});
    response.end(data)
   })
@@ -70,15 +70,15 @@ function openLan(ip='127.0.0.1',port=38178){
   socket.on('message',(data,binary)=>{
    if(binary||socket.readyState!==WebSocket.OPEN)return socket.close();
    let packet;
-   try{packet=JSON.parse(data)}catch{return fail('游戏版本不同，请刷新后重新开房')}
-   if(!Array.isArray(packet))return fail('请刷新游戏后重新开房');
+   try{packet=JSON.parse(data)}catch{return fail('Khác phiên bản game. Tải lại rồi tạo phòng.')}
+   if(!Array.isArray(packet))return fail('Tải lại game rồi tạo phòng.');
    const [kind,value,arg]=packet;
    if(room){
     // Sender identity is taken from this socket. Guests have no relay controls.
     if(!id&&kind==='lock'){room.locked=!!value;return}
     if(!id&&kind==='drop'){
      const peer=room.guests.get(value);
-     if(peer){send(peer,['error','已离开房间，请重新加入']);peer.close()}
+     if(peer){send(peer,['error','Đã rời phòng. Hãy tham gia lại.']);peer.close()}
      return
     }
     if(kind!=='play'||!value||typeof value!=='object')return;
@@ -89,7 +89,7 @@ function openLan(ip='127.0.0.1',port=38178){
     return
    }
    clearTimeout(timer);
-   if(typeof arg!=='string'||!/^[a-zA-Z0-9.-]{1,64}$/.test(arg))return fail('游戏版本不同，请刷新后重新开房');
+   if(typeof arg!=='string'||!/^[a-zA-Z0-9.-]{1,64}$/.test(arg))return fail('Khác phiên bản game. Tải lại rồi tạo phòng.');
    if(kind==='host'&&[1,3,5].includes(value)){
     let code;
     do{code=String(crypto.randomInt(100000,1000000))}while(rooms.has(code));
@@ -99,12 +99,12 @@ function openLan(ip='127.0.0.1',port=38178){
     if(value>1)pair(socket,0);
     return
    }
-   if(kind!=='join'||!rooms.has(value))return fail('房间不存在或已关闭，请核对房间号');
+   if(kind!=='join'||!rooms.has(value))return fail('Phòng không tồn tại hoặc đã đóng. Kiểm tra lại mã phòng.');
    const found=rooms.get(value);
-   if(found.version!==arg)return fail('游戏版本不同，请双方刷新后重新开房');
-   if(found.locked)return fail('本场擂台已开始，请等房主重新开局');
-   if(found.guests.size>=found.size*2-1)return fail('房间已满，请换一个房间号');
-   if(found.host.readyState!==WebSocket.OPEN)return fail('房主已离开');
+   if(found.version!==arg)return fail('Khác phiên bản game. Cả hai hãy tải lại rồi tạo phòng.');
+   if(found.locked)return fail('Trận đấu đội đã bắt đầu, hãy chờ chủ phòng mở trận mới.');
+   if(found.guests.size>=found.size*2-1)return fail('Phòng đã đầy, hãy chọn mã phòng khác.');
+   if(found.host.readyState!==WebSocket.OPEN)return fail('Chủ phòng đã rời');
    room=found;id=room.next++;room.guests.set(id,socket);
    pair(socket,id);
    if(room.size===1)pair(room.host,0);
@@ -119,7 +119,7 @@ function openLan(ip='127.0.0.1',port=38178){
    rooms.delete(room.code);
    if(id)room.host.close();
    for(const user of room.guests.values()){
-    send(user,['error','房主已离开或连接中断']);user.close()
+    send(user,['error','Chủ phòng đã rời hoặc mất kết nối']);user.close()
    }
   })
  });
@@ -136,25 +136,25 @@ if(require.main===module){
  const preferred=process.argv.find(arg=>arg.startsWith('--ip='))?.slice(5);
  const candidates=addresses();
  const ips=wifi?(preferred?candidates.filter(ip=>ip===preferred):candidates.slice(0,1)):['127.0.0.1'];
- if(!ips.length){console.error('没有找到局域网地址。请连接 Wi-Fi 后重试。');process.exitCode=1}
+ if(!ips.length){console.error('Không tìm thấy địa chỉ LAN. Kết nối Wi-Fi rồi thử lại.');process.exitCode=1}
  for(const ip of ips){
   const server=openLan(ip,38178);
   server.on('error',err=>{
    process.exitCode=1;
-   if(err.code==='EADDRINUSE')console.error('局域网端口已占用。如果已开房，请返回原来的启动窗口。');
-   else console.error('启动失败',ip,err.code)
+   if(err.code==='EADDRINUSE')console.error('Cổng LAN đang được dùng. Nếu đã tạo phòng, hãy trở lại cửa sổ khởi động cũ.');
+   else console.error('Khởi động thất bại',ip,err.code)
   });
   server.on('listening',()=>{
    const addr='http://'+ip+':38178/rim-rush/';
    const code=qr(0,'M');code.addData(addr);code.make();
    console.log('\n'+code.createASCII(1,2));
-   console.log('街球对决   /   '+addr);
-   console.log('所有设备连接同一 Wi-Fi，扫同一个码进入。保持此窗口打开，按 Ctrl+C 停止。');
+   console.log('RIM RUSH   /   '+addr);
+   console.log('Kết nối mọi thiết bị cùng Wi-Fi, quét cùng mã để vào. Giữ cửa sổ này mở; Ctrl+C để dừng.');
    // Only the Windows launcher requests an interactive local welcome screen.
    if(wifi&&process.platform==='win32'&&process.argv.includes('--show')){
     const {execFile}=require('node:child_process');
     execFile('explorer.exe',[addr+'#phones'],{windowsHide:true},()=>{});
-    console.log('若扫码页未打开，可在电脑浏览器访问 '+addr+'#phones')
+    console.log('Nếu trang QR chưa mở, hãy vào địa chỉ này trên trình duyệt máy tính: '+addr+'#phones')
    }
   })
  }

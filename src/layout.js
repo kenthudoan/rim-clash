@@ -4,7 +4,7 @@
 const TouchLayout=(()=>{
  const touch=$('#touch'),gears=$('#pace'),help=$('#keyHelp');
  const compact=matchMedia('(pointer:coarse),(any-pointer:coarse),(max-width:900px),(max-height:530px)');
- const labels={joystick:'摇杆',shoot:'投篮',burst:'变向',rush:'冲筐',skill:'招牌',heat:'热手',post:'背打'};
+ const labels={joystick:'Cần di chuyển',shoot:'Ném',burst:'Đổi hướng',rush:'Lao rổ',skill:'Tuyệt kỹ',heat:'Nóng tay',post:'Đánh lưng'};
  const keys=Object.keys(labels);
  const columns=[['shoot','skill'],['burst','rush'],['post','heat']];
  const sizes={shoot:1.29,skill:1.06,burst:1,rush:1,post:.95,heat:.95};
@@ -133,7 +133,7 @@ const TouchLayout=(()=>{
   let draft=copy(prefs.layout),preset=prefs.pad,mode=prefs.keyMode;
   let selected='shoot',drag=null,view,g;
   const art={shoot:3,burst:1,rush:2,skill:6};
-  const actions={shoot:'投篮 / 盖帽',rush:'冲筐 / 抢断',burst:'变向 / 盯防',post:'背打 / 面筐'};
+  const actions={shoot:'Ném / Chắn',rush:'Lao rổ / Cướp',burst:'Đổi hướng / Kèm',post:'Đánh lưng / Quay mặt'};
   const buttons=keys.map(id=>{
    const n=art[id]||0;
    const pos=(n%3*50)+'% '+(Math.floor(n/3)*50)+'%';
@@ -145,13 +145,13 @@ const TouchLayout=(()=>{
    hide();
    if(playing===inMatch)back()
   };
-  popup('自定义按键','<div id="layoutPanel">'+
+  popup('Tùy chỉnh nút','<div id="layoutPanel">'+
    '<canvas aria-hidden="true"></canvas><div class="bound" aria-hidden="true"></div>'+
-   '<div class="layoutBar"><div><strong>自定义按键</strong><small>'+(linked&&playing?'联机比赛继续计时':'拖动换位置，点选调大小')+'</small>'+
-   '<button id="layoutReset">恢复默认</button><button id="layoutCancel">取消</button><button id="layoutSave">保存</button></div>'+
-   '<div><label for="layoutSize">投篮</label><button id="smaller" aria-label="缩小">−</button>'+
-   '<div id="layoutTrack"><input type="range" min="75" max="145" step="5" id="layoutSize" aria-label="按键大小"></div>'+
-   '<button id="bigger" aria-label="放大">+</button><output for="layoutSize"></output><button id="layoutKeys"></button></div></div>'+
+   '<div class="layoutBar"><div><strong>Tùy chỉnh nút</strong><small>'+(linked&&playing?'Trận online vẫn tính giờ':'Kéo để đổi vị trí, chạm để chỉnh cỡ')+'</small>'+
+   '<button id="layoutReset">Mặc định</button><button id="layoutCancel">Hủy</button><button id="layoutSave">Lưu</button></div>'+
+   '<div><label for="layoutSize">Ném</label><button id="smaller" aria-label="Thu nhỏ">−</button>'+
+   '<div id="layoutTrack"><input type="range" min="75" max="145" step="5" id="layoutSize" aria-label="Cỡ nút"></div>'+
+   '<button id="bigger" aria-label="Phóng to">+</button><output for="layoutSize"></output><button id="layoutKeys"></button></div></div>'+
    '<div class="layoutGear" aria-hidden="true"></div>'+buttons+
    '<div class="layoutHint" role="status"></div></div>',leave);
   modal.classList.add('layoutOpen');
@@ -179,7 +179,7 @@ const TouchLayout=(()=>{
   function repaint(){
    const show=mode==='on'||mode==='auto'&&controls.autoKeys();
    panel.classList.toggle('showLabels',show);
-   $('#layoutKeys').textContent='键位 '+keyModes[mode];
+   $('#layoutKeys').textContent='Phím '+keyModes[mode];
    const v=draft[selected]?.size||100;
    range.value=v;
    range.style.setProperty('--fill',(v-75)/.7+'%');
@@ -206,7 +206,7 @@ const TouchLayout=(()=>{
    item.size=clamp(percent,75,145);
    g=geometry(view,draft,preset);
    repaint();
-   hint.textContent=Math.abs(g.circles[selected].d-was)<.01?'已到当前屏幕的尺寸限制':''
+   hint.textContent=Math.abs(g.circles[selected].d-was)<.01?'Đã đạt giới hạn kích thước màn hình':''
   }
   for(const id of keys){
    const el=pieces[id];
@@ -223,7 +223,7 @@ const TouchLayout=(()=>{
     if(e.pointerId!==drag?.id)return;
     const p=panelPoint(e);
     if(!g.move(id,p.x-drag.x,p.y-drag.y)){
-     hint.textContent='给旁边的按键留点空隙';return
+     hint.textContent='Chừa khoảng trống cho nút bên cạnh';return
     }
     const c=g.circles[id],{l,r,t,b}=g.bounds[id];
     const item=draft[id]||{size:100};
@@ -257,14 +257,14 @@ const TouchLayout=(()=>{
   };
   range.oninput=()=>size(+range.value);
   wire('#smaller',()=>size(+range.value-5));wire('#bigger',()=>size(+range.value+5));
-  wire('#layoutReset',()=>{draft={};preset=0;mode='auto';resize();hint.textContent='已恢复默认，点保存生效'});
+  wire('#layoutReset',()=>{draft={};preset=0;mode='auto';resize();hint.textContent='Đã khôi phục mặc định, bấm Lưu để áp dụng'});
   wire('#layoutKeys',()=>{mode=({auto:'on',on:'off',off:'auto'})[mode];repaint()});
   wire('#layoutCancel',leave);
   wire('#layoutSave',()=>{
    prefs.layout=draft;prefs.pad=preset;prefs.keyMode=mode;
    game.dataset.pad=String(preset);controls.setKeyMode(mode);
    const saved=remember();
-   apply();leave();toast(saved?'按键布局已保存':'浏览器未允许保存，本次有效')
+   apply();leave();toast(saved?'Đã lưu bố cục nút':'Trình duyệt không cho lưu; chỉ áp dụng lần này')
   });
   const watch=new ResizeObserver(resize);
   watch.observe(panel);

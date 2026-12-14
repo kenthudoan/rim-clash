@@ -15,17 +15,17 @@ function musicUI(){
  const target=musicKey(),track=Deck.tracks[target];
  const button=$('#jukebox');
  button.setAttribute('aria-pressed',String(enabled));
- button.title=enabled?'球场音乐 · '+(track?.title||state.name):'球场音乐';
+ button.title=enabled?'Nhạc sân bóng · '+(track?.title||state.name):'Nhạc sân bóng';
  if(!modal.open||!$('#deck'))return;
  const name=target===-2?state.name:track.title;
  $('#nowName').textContent=name;
- $('#nowMode').textContent=!enabled?'音乐已关':state.localError|| (state.error?'暂用备用节拍 · 点曲名重试':target===-2?
-  ('本地歌单 · '+(state.pos+1)+' / '+state.count):
-  (state.loading?'载入中…':prefs.track===-1?stages[stage]+' · '+track.bpm+' BPM':track.style+' · '+track.bpm+' BPM'));
+ $('#nowMode').textContent=!enabled?'Đã tắt nhạc':state.localError|| (state.error?'Đang dùng nhạc dự phòng · Chạm tên bài để thử lại':target===-2?
+  ('Nhạc của tôi · '+(state.pos+1)+' / '+state.count):
+  (state.loading?'Đang tải…':prefs.track===-1?stages[stage]+' · '+track.bpm+' BPM':track.style+' · '+track.bpm+' BPM'));
  $('#nowName').title=name;
  $('#now').classList.toggle('live',state.playing);
  $('#bgmLive').innerHTML=icon(enabled?'pause':'play');
- $('#bgmLive').setAttribute('aria-label',enabled?'暂停音乐':'播放音乐');
+ $('#bgmLive').setAttribute('aria-label',enabled?'Tạm dừng nhạc':'Phát nhạc');
  $('#follow').setAttribute('aria-pressed',String(prefs.track===-1));
  for(const b of document.querySelectorAll('[data-track]'))b.setAttribute('aria-pressed',String(+b.dataset.track===target));
  $('#myList').hidden=!state.count;
@@ -49,16 +49,16 @@ function chooseTrack(id){
 function musicMenu(exit=hide){
  const list=Deck.tracks.map(t=>'<button data-track="'+t.id+'" aria-pressed="false">'+
   '<img src="'+mediaUrl('c'+(t.id===9?2:t.id))+'" alt=""><span>'+t.title+'<small>'+t.style+'</small></span></button>').join('');
- popup('球场音乐','<div id="deck">'+
-  '<div class="selector"><button id="follow">随球场切歌</button><button id="bgmLive"></button></div>'+
+ popup('Nhạc sân bóng','<div id="deck">'+
+  '<div class="selector"><button id="follow">Nhạc theo sân</button><button id="bgmLive"></button></div>'+
   '<div id="now"><i><b></b><b></b><b></b><b></b></i><div><button id="nowName"></button><small id="nowMode"></small></div>'+
-  '<button id="songPrev" aria-label="上一首">‹</button><button id="songNext" aria-label="下一首">›</button></div>'+
+  '<button id="songPrev" aria-label="Bài trước">‹</button><button id="songNext" aria-label="Bài sau">›</button></div>'+
   '<div id="songs">'+list+'</div>'+
-  '<div class="mixers"><label>音乐<input id="musicSlider" type="range" min="0" max="100" value="'+prefs.musicVolume+'"><b id="volumeText"></b></label>'+
-  '<label>音效<input id="fxSlider" type="range" min="0" max="100" value="'+prefs.fxVolume+'"><b id="fxText"></b></label></div>'+
+  '<div class="mixers"><label>Nhạc<input id="musicSlider" type="range" min="0" max="100" value="'+prefs.musicVolume+'"><b id="volumeText"></b></label>'+
+  '<label>Âm thanh<input id="fxSlider" type="range" min="0" max="100" value="'+prefs.fxVolume+'"><b id="fxText"></b></label></div>'+
   '<div id="imports"><input id="songFiles" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.flac" multiple hidden>'+
-  '<button id="importMusic">'+icon('note')+'选本地音乐</button><span id="userHint">可多选，文件仅在本机播放，不上传。</span>'+
-  '<button id="myList">本地歌单</button><button id="discard">清空歌单</button></div></div>',exit);
+  '<button id="importMusic">'+icon('note')+'Chọn nhạc trên máy</button><span id="userHint">Có thể chọn nhiều bài. Tệp chỉ phát trên máy, không tải lên.</span>'+
+  '<button id="myList">Nhạc của tôi</button><button id="discard">Xóa danh sách</button></div></div>',exit);
  const toggle=()=>{
   prefs.music=muted||!prefs.music;
   if(prefs.music&&muted)setMute(false);
@@ -82,7 +82,7 @@ function musicMenu(exit=hide){
  });
  $('#songFiles').onchange=e=>{
   if(Deck.setLocal(e.currentTarget.files))chooseTrack(-2);
-  else toast('请选择音频文件');
+  else toast('Hãy chọn tệp âm thanh');
   e.currentTarget.value=''
  };
  for(const k of ['music','fx']){

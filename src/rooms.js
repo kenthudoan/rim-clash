@@ -5,14 +5,14 @@
   const namespace = 'rimrush-hoops-v2-';
   const label = 'rimrush-game-v2';
   const revision = '3.0.3-e63bd24f628a';
-  const full = '房间已满，请换一个房间号';
-  const busy = '本场擂台已开始，请等房主重新开局';
+  const full = 'Phòng đã đầy, hãy chọn mã phòng khác.';
+  const busy = 'Trận đấu đội đã bắt đầu, hãy chờ chủ phòng mở trận mới.';
   const validSize = n => [1, 3, 5].includes(n);
-  const mismatch = '游戏版本不同，请双方刷新或更新游戏文件后重新开房';
-  const offline = '连不上房间服务，请检查网络后重试';
-  const timeout = '两端无法建立连接，请切换网络或连接同一 Wi-Fi 后重试';
-  const lost = '对手已离开或连接中断，请重新开房';
-  const invalid = '请输入 6 位数字房间号';
+  const mismatch = 'Khác phiên bản game. Cả hai hãy tải lại hoặc cập nhật game rồi tạo lại phòng.';
+  const offline = 'Không kết nối được dịch vụ phòng. Kiểm tra mạng rồi thử lại.';
+  const timeout = 'Không thể kết nối hai máy. Hãy đổi mạng hoặc dùng chung Wi-Fi rồi thử lại.';
+  const lost = 'Đối thủ đã rời hoặc mất kết nối. Hãy tạo lại phòng.';
+  const invalid = 'Nhập mã phòng gồm 6 chữ số.';
   const noop = () => {};
   const random = () => crypto.getRandomValues(new Uint32Array(1))[0];
 
@@ -42,7 +42,7 @@
       if (reason) onClose(reason);
     }
     // A browser can put the page in its back/forward cache with the UI still on screen.
-    const leave = event => stop(event?.persisted ? '已离开游戏，请重新开房' : '');
+    const leave = event => stop(event?.persisted ? 'Đã rời game. Hãy tạo lại phòng.' : '');
 
     function discard(conn) {
       clearTimeout(pending.get(conn));
@@ -52,7 +52,7 @@
       if (connections.get(id) === conn) {
         connections.delete(id);
         if (host && size > 1) onPart(id);
-        else stop(host || size === 1 ? lost : '房主已离开或连接中断');
+        else stop(host || size === 1 ? lost : 'Chủ phòng đã rời hoặc mất kết nối');
       } else if (!host && !opened) stop(timeout);
     }
     function evict(conn, reason) {
@@ -65,7 +65,7 @@
       if (done || !conn?.open) return false;
       // Bound queues per channel. A sleeping spectator cannot stall the court.
       if ((conn.dataChannel?.bufferedAmount || 0) > 512 * 1024) {
-        evict(conn, '网络拥堵，请换一个稳定的网络重试');
+        evict(conn, 'Mạng quá tải. Hãy dùng mạng ổn định hơn rồi thử lại.');
         return false;
       }
       try { conn.send(frame); return !done; }
@@ -151,11 +151,11 @@
       if (done) return;
       if (!host && !/^\d{6}$/.test(number)) return stop(invalid);
       if (!window.Peer || !window.RTCPeerConnection) {
-        return stop('当前浏览器不支持联机，请使用新版 Chrome 或 Safari');
+        return stop('Trình duyệt không hỗ trợ chơi mạng. Hãy dùng Chrome hoặc Safari bản mới.');
       }
       if (host && !number) number = String(100000 + random() % 900000);
       const id = namespace + (host ? number : 'guest-' + random() + '-' + random());
-      onStatus(host ? '正在创建房间…' : '正在查找房间…', '');
+      onStatus(host ? 'Đang tạo phòng…' : 'Đang tìm phòng…', '');
       const defaults = window.peerjs?.util?.defaultConfig?.iceServers || [];
       try {
         peer = new Peer(id, {
@@ -175,10 +175,10 @@
         retryCount = 0;
         clearTimeout(deadline);
         if (host) {
-          if (!opened) onStatus('等待好友加入…', number);
+          if (!opened) onStatus('Đang chờ bạn tham gia…', number);
           if (size > 1) announce(0);
         } else {
-          onStatus('正在连接房主…', number);
+          onStatus('Đang kết nối chủ phòng…', number);
           attach(peer.connect(namespace + number, { label, reliable: true, serialization: 'json' }));
         }
       });
@@ -190,9 +190,9 @@
       peer.on('error', error => {
         if (done || settled() || current !== peer) return;
         if (error.type === 'peer-unavailable') {
-          if (!host) stop('房间不存在或已关闭，请核对房间号');
+          if (!host) stop('Phòng không tồn tại hoặc đã đóng. Kiểm tra lại mã phòng.');
         } else if (error.type === 'unavailable-id') {
-          if (registered || ++retryCount > 3) return stop('房间号已被占用，请重新开房');
+          if (registered || ++retryCount > 3) return stop('Mã phòng đã được sử dụng. Hãy tạo lại phòng.');
           clearTimeout(deadline);
           if (host) number = '';
           // PeerJS destroys the old instance immediately after reporting a collision.
@@ -209,7 +209,7 @@
         // Losing the directory does not invalidate an established WebRTC channel.
         if (done || settled() || current !== peer) return;
         if (!host || !registered || ++retryCount > 3) return stop(offline);
-        onStatus('正在恢复房间连接…', number);
+        onStatus('Đang khôi phục kết nối phòng…', number);
         clearTimeout(deadline);
         deadline = setTimeout(() => stop(offline), 15000);
         reconnect = setTimeout(() => {
@@ -229,8 +229,8 @@
                       onClose=noop, onJoin=noop, onPart=noop}={}) {
     let paired=false, closed=false;
     const socket=new WebSocket('ws://'+location.host+'/duel');
-    const timer=setTimeout(()=>stop('局域网房间连接超时，请检查电脑端服务'),10000);
-    const leave=event=>stop(event?.persisted?'已离开游戏，请重新开房':'');
+    const timer=setTimeout(()=>stop('Kết nối phòng LAN quá hạn. Hãy kiểm tra máy chủ trên máy tính.'),10000);
+    const leave=event=>stop(event?.persisted?'Đã rời game. Hãy tạo lại phòng.':'');
     function stop(reason) {
       if(closed)return;
       closed=true;
@@ -241,7 +241,7 @@
     }
     function transmit(frame) {
       if(!paired||closed||socket.readyState!==1)return false;
-      if(socket.bufferedAmount>512*1024){stop('网络拥堵，请恢复连接后再试');return false}
+      if(socket.bufferedAmount>512*1024){stop('Mạng quá tải. Hãy thử lại khi kết nối ổn định.');return false}
       socket.send(JSON.stringify(frame));return true
     }
     window.addEventListener('pagehide',leave);
@@ -261,13 +261,13 @@
       }
       clearTimeout(timer);
       if(!/^\d{6}$/.test(value))return stop(invalid);
-      if(kind==='room')onStatus('等待同一 Wi-Fi 的好友加入…',value);
+      if(kind==='room')onStatus('Đang chờ bạn cùng Wi-Fi tham gia…',value);
       if(kind==='paired'){
         if(!validSize(from)||build!==revision)return stop(mismatch);
         paired=true;onOpen(value,from,id)
       }
     };
-    socket.onerror=()=>stop('局域网连接失败，请检查电脑端服务');
+    socket.onerror=()=>stop('Kết nối LAN thất bại. Hãy kiểm tra dịch vụ trên máy tính.');
     socket.onclose=()=>stop(lost);
     return {close:leave,send:(value,to)=>transmit(['play',value,to]),
       lock:v=>!code&&transmit(['lock',!!v]),drop:id=>!code&&transmit(['drop',id])}

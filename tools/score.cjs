@@ -12,15 +12,15 @@ const flat=t=>min(1,max(0,t));
 const wave=t=>sin(t*tau);
 const tri=t=>4*abs(t-floor(t)-.5)-1;
 const library=[
- ['天台决胜',112,'drive'],
- ['落日律动',108,'coast'],
- ['主场应援',132,'organ'],
- ['雨夜追分',144,'neon'],
- ['看台热浪',126,'clave'],
- ['圣诞三分',120,'bells'],
- ['火树银花',118,'drum'],
- ['樱桥月色',98,'soul'],
- ['失重加速',140,'orbit'],['全场防守',100,'defense']
+ ['Quyết đấu sân thượng',112,'drive'],
+ ['Nhịp hoàng hôn',108,'coast'],
+ ['Cổ vũ sân nhà',132,'organ'],
+ ['Bám điểm đêm mưa',144,'neon'],
+ ['Sức nóng khán đài',126,'clave'],
+ ['Ba điểm Giáng sinh',120,'bells'],
+ ['Pháo hoa rực rỡ',118,'drum'],
+ ['Trăng trên cầu hoa',98,'soul'],
+ ['Tăng tốc không trọng lực',140,'orbit'],['Phòng thủ toàn sân',100,'defense']
 ];
 function studio(id,bars=24){
  const [title,bpm,style]=library[id];

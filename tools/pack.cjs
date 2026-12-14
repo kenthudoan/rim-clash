@@ -2,7 +2,7 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'..');
-const out=path.resolve(process.argv[2]||path.join(root,'dist','街球对决.html'));
+const out=path.resolve(process.argv[2]||path.join(root,'dist','Rim-Rush-VI.html'));
 if(!out.endsWith('.html')||out===path.join(root,'index.html'))throw Error('Choose a separate .html output');
 const read=name=>fs.readFileSync(path.join(root,name.split('?')[0]),'utf8').replaceAll('\r\n','\n');
 const base64=name=>fs.readFileSync(path.join(root,name)).toString('base64');

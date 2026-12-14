@@ -3,11 +3,11 @@
 'use strict';
 const Deck=(()=>{
  const tracks=[
-  ['天台决胜','铜管摇滚',112],['落日律动','海岸放克',108],
-  ['主场应援','Hava Nagila',132],['雨夜追分','电子嘻哈',144],
-  ['看台热浪','Mexican Hat Dance',126],['圣诞三分','Jingle Bells',120],
-  ['火树银花','弦乐大鼓',118],['樱桥月色','电钢琴',98],
-  ['失重加速','太空舞曲',140],['全场防守','DEFENSE',100]
+  ['Quyết đấu sân thượng','Brass rock',112],['Nhịp hoàng hôn','Funk bờ biển',108],
+  ['Cổ vũ sân nhà','Hava Nagila',132],['Bám điểm đêm mưa','Hip-hop điện tử',144],
+  ['Sức nóng khán đài','Mexican Hat Dance',126],['Ba điểm Giáng sinh','Jingle Bells',120],
+  ['Pháo hoa rực rỡ','Dàn dây và trống',118],['Trăng trên cầu hoa','Piano điện',98],
+  ['Tăng tốc không trọng lực','Dance vũ trụ',140],['Phòng thủ toàn sân','DEFENSE',100]
  ].map(([title,style,bpm],id)=>({title,style,bpm,id}));
  let ctx,output,duck,channel,player,insert,personal=[],pos=0,url='',localError='';
  let on=false,active=-1,version=0,loop,buffer,cache=-1,start=0,offset=0;
@@ -79,7 +79,7 @@ const Deck=(()=>{
    player=new Audio();
    player.preload='auto';player.playsInline=true;
    if(!basic)try{insert=ctx.createMediaElementSource(player);insert.connect(duck)}
-   catch{localError='此浏览器无法混音，请切到内置曲目';mark();return}
+   catch{localError='Trình duyệt không hỗ trợ hòa âm, hãy chọn nhạc có sẵn.';mark();return}
    player.onended=()=>{if(active===-2)nextLocal(1)};
   }
   if((!basic&&!insert)||localError)return;
@@ -98,10 +98,10 @@ const Deck=(()=>{
    if(current!==url||!on)return;
    loading=false;
    if(!local){
-    localError=e.name==='NotAllowedError'?'轻触曲名播放':'浏览器无法播放音频';
+    localError=e.name==='NotAllowedError'?'Chạm tên bài để phát':'Trình duyệt không phát được âm thanh';
     mark();return
    }
-   localError=e.name==='NotAllowedError'?'轻触曲名播放':'这首歌无法解码，请换成 MP3 或 AAC';mark()
+   localError=e.name==='NotAllowedError'?'Chạm tên bài để phát':'Không giải mã được bài này. Hãy dùng MP3 hoặc AAC.';mark()
   })
  }
  function setLocal(list){

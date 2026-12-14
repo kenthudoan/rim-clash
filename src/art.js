@@ -30,7 +30,7 @@ function imageAt(name,priority='auto'){
  img.src=mediaUrl(name);
  return img
 }
-const stages=['天台夜场','海滨落日','冠军主场','霓虹雨巷','高架街区','雪山极光','山城灯火','月下樱桥','地球轨道'];
+const stages=['Sân thượng đêm','Hoàng hôn ven biển','Sân nhà vô địch','Phố mưa neon','Phố dưới cầu','Cực quang núi tuyết','Phố núi lên đèn','Cầu hoa anh đào','Quỹ đạo Trái Đất'];
 const stageArt=[],thumbs=[];
 let stage=0;
 const getStage=id=>stageArt[id]||(stageArt[id]=imageAt('court'+(id||''),'low'));
