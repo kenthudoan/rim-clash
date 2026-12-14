@@ -1,5 +1,5 @@
 'use strict';
-const BUILD='3.0.3-8999f5fc5eba';
+const BUILD='3.0.3-a2d335d5d490';
 importScripts('./bundle-version.js?rr='+BUILD);
 if(BUNDLE_BUILD!==BUILD)throw Error('Waiting for matching Pages deployment');
 const root=self.registration.scope;
