@@ -4,7 +4,7 @@
   'use strict';
   const namespace = 'rimrush-hoops-v2-';
   const label = 'rimrush-game-v2';
-  const revision = '3.0.3-af41cfc34b30';
+  const revision = '3.0.3-b02ca13fbb23';
   const full = 'Phòng đã đầy, hãy chọn mã phòng khác.';
   const busy = 'Trận đấu đội đã bắt đầu, hãy chờ chủ phòng mở trận mới.';
   const validSize = n => [1, 3, 5].includes(n);

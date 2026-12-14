@@ -630,7 +630,9 @@ body.in-game{position:fixed;inset:0;overflow:hidden;touch-action:none}
 }
 
 /* Leave space for the drills shortcut next to the scoreboard on 4:3 tablets. */
-#training{font-size:clamp(10px,min(2.7dvmin,1.5dvmax),18px)}
+/* Scale the translated control row with court width. At 1366px the
+   original 18px ceiling can consume the last gap next to the drills button. */
+#training{font-size:clamp(10px,min(2.7dvmin,1.10dvmax),18px)}
 #training button{min-height:clamp(27px,8dvmin,37px)}
 @media(max-aspect-ratio:14/10) and (orientation:landscape),(min-aspect-ratio:10/14) and (orientation:portrait){
  #training{gap:.33em}

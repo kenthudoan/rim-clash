@@ -64,7 +64,7 @@ const url=process.env.GAME_URL||'http://127.0.0.1:38177/rim-rush/';
    });
    assert.deepEqual(geometry.issues,[],width+'x'+height+' '+stage);
    if(width>=1280&&width>height&&await pg.evaluate(()=>!state.gym.partner&&!state.gym.lesson))
-    assert.ok(Math.abs(geometry.row-geometry.score)<=1,width+'x'+height+' solo HUD should retain original first row');
+    assert.ok(Math.abs(geometry.row-geometry.score)<=1,width+'x'+height+' solo HUD should retain original first row: '+JSON.stringify(geometry));
   };
   await practiceFit('practice HUD');
   assert.equal(await pg.locator('#lab').textContent(),'Bài tập');
