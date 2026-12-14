@@ -141,8 +141,8 @@ function pauseMenu(){
  controls.reset();paused=!linked;
  const gym=state.mode==='gym',rack=state.mode==='rack';
  const me=roster[choices[seat]];
- const extra=gym?'<div class="drillbar">'+spots.map((s,i)=>'<button data-spot="'+i+'" aria-pressed="'+(gymOptions.spot===i)+'">'+s+'</button>').join('')+
-  '<button id="free" aria-pressed="'+gymOptions.free+'"></button><button id="newStats">Đặt lại thống kê</button></div>':
+ const extra=gym?'<div class="drillbar">'+spots.map((s,i)=>'<button data-spot="'+i+'" title="'+s+'" aria-label="'+s+'" aria-pressed="'+(gymOptions.spot===i)+'">'+shortSpots[i]+'</button>').join('')+
+  '<button id="free" aria-pressed="'+gymOptions.free+'"></button><button id="newStats" title="Đặt lại thống kê" aria-label="Đặt lại thống kê">Đặt lại</button></div>':
   rack?'<p>Trong 60 giây, mỗi vị trí ném 5 bóng, bóng thưởng 2 điểm. Giữ nút ném rồi thả khi vạch trắng vào vùng xanh.</p>':
   '<p class="mySkill"><strong>'+me.off.label+'</strong> '+me.off.description+'<br><strong>'+me.def.label+'</strong> '+me.def.description+'</p>';
  popup(linked?'Đấu bạn bè':gym?'Sân tập':rack?'Thi 3 điểm':'Đã tạm dừng',
@@ -152,7 +152,9 @@ function pauseMenu(){
  if(gym){
   document.querySelectorAll('[data-spot]').forEach((b,i)=>b.onclick=()=>{train({spot:i,lesson:0});resume()});
   const free=$('#free');
-  free.textContent=gymOptions.free?'Tự trả bóng':'Tranh rebound';
+  free.textContent=gymOptions.free?'Tự trả bóng':'Tranh bóng';
+   free.title=gymOptions.free?'Tự trả bóng sau cú ném':'Tự do tranh bóng bật rổ (rebound)';
+   free.setAttribute('aria-label',free.title);
   free.onclick=()=>{train({free:!gymOptions.free,lesson:0});resume();toast(gymOptions.free?'Đã bật tranh rebound tự do':'Chơi đơn tự trả bóng khi ném trượt')};
   wire('#newStats',()=>start())
  }

@@ -10,6 +10,56 @@ const url=process.env.GAME_URL||'http://127.0.0.1:38177/rim-rush/';
   const pg=await browser.newPage({viewport:{width,height},isMobile:width<600,hasTouch:width<1000,serviceWorkers:'block'});
   const errors=[];pg.on('pageerror',e=>errors.push(e.message));
   await pg.goto(url);await pg.waitForFunction(()=>!document.getElementById('opening'));
+  // Actual settings and practice controls, including short landscape.
+  const compact=async(stage,selector,dialog=true)=>{
+   await pg.evaluate(()=>document.fonts.ready);
+   const bad=await pg.evaluate(({selector,dialog})=>{
+    const issues=[];
+    if(dialog&&(modal.scrollHeight>modal.clientHeight+1||modal.scrollWidth>modal.clientWidth+1))
+     issues.push(['dialog',modal.scrollWidth,modal.clientWidth,modal.scrollHeight,modal.clientHeight]);
+    for(const el of document.querySelectorAll(selector)){
+     const box=el.getBoundingClientRect(),r=document.createRange();r.selectNodeContents(el);
+     const text=r.getBoundingClientRect(),style=getComputedStyle(el);
+     if(style.whiteSpace!=='nowrap'||text.left<box.left+1||text.right>box.right-1||
+        text.top<box.top+1||text.bottom>box.bottom-1||el.scrollWidth>el.clientWidth+1||
+        el.scrollHeight>el.clientHeight+1)issues.push([el.id||el.textContent,'label outside safe area']);
+     if(box.left<-.5||box.top<-.5||box.right>innerWidth+.5||box.bottom>innerHeight+.5)
+      issues.push([el.id||el.textContent,'outside screen']);
+    }
+    return issues
+   },{selector,dialog});
+   assert.deepEqual(bad,[],width+'x'+height+' '+stage);
+  };
+  await pg.locator('#settings').click();
+  await compact('settings','#feedback button,#doneSettings');
+  for(const id of ['#padSize','#joystickSpeed','#quality','#keyMode']){
+   for(let i=0;i<3;i++){
+    await pg.locator(id).click();
+    await compact('setting cycle '+id,'#feedback button,#doneSettings')
+   }
+  }
+  if(process.env.PICS){fs.mkdirSync(process.env.PICS,{recursive:true});await pg.screenshot({path:process.env.PICS+'/settings-'+width+'x'+height+'.png'})}
+  await pg.locator('#doneSettings').click();
+  await pg.locator('#level').click();await pg.locator('[data-level="3"]').click();await pg.locator('#play').click();
+  await pg.waitForFunction(()=>playing&&state.mode==='gym'&&state.frame>2);
+  await compact('practice HUD','#lab',false);
+  assert.equal(await pg.locator('#lab').textContent(),'Bài tập');
+  if(process.env.PICS)await pg.screenshot({path:process.env.PICS+'/practice-hud-'+width+'x'+height+'.png'});
+  await pg.locator('#pause').click();
+  await compact('practice pause','.drillbar button,#feedback button,#resume,#how,#quit');
+  assert.equal(await pg.locator('[data-spot]').count(),6);
+  if(process.env.PICS)await pg.screenshot({path:process.env.PICS+'/practice-pause-'+width+'x'+height+'.png'});
+  await pg.locator('[data-spot="5"]').click();
+  await pg.waitForFunction(()=>!paused&&state.gym.spot===5);
+  await pg.locator('#pause').click();await pg.locator('#free').click();
+  await pg.waitForFunction(()=>!paused&&state.gym.free);
+  await pg.locator('#pause').click();await pg.locator('#free').click();
+  await pg.waitForFunction(()=>!paused&&!state.gym.free);
+  await pg.locator('#lab').click();await pg.waitForSelector('#lessonGrid');
+  await pg.locator('#backCourt').click();
+  await pg.locator('#pause').click();await pg.locator('#quit').click();
+  await pg.waitForFunction(()=>!playing&&!modal.open);
+  console.log(width+'x'+height+' — compact settings, practice controls and HUD passed');
   await pg.evaluate(()=>openRules());await pg.evaluate(()=>document.fonts.ready);
   const fit=()=>pg.evaluate(()=>{
    const bad=[],sheet=document.querySelector('#sheet'),modal=document.querySelector('#modal');

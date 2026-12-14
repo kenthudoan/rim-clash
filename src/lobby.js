@@ -29,6 +29,8 @@ function popup(title,html,exit=hide){
 
 const rateNames=[['three','3 điểm'],['mid','Tầm trung'],['finish','Dứt điểm'],['dunk','Úp rổ'],['block','Chắn bóng'],['board','Rebound'],['steal','Cướp bóng'],['handle','Giữ bóng'],['pace','Tốc độ'],['perimeter','Thủ ngoài'],['interior','Thủ trong']];
 const spots=['3 điểm chính diện','Tầm trung cánh','Úp rổ dưới rổ','Lên rổ cự ly gần','3 điểm góc sân','3 điểm siêu xa'];
+// Compact control labels; keep full names for accessible labels and hints.
+const shortSpots=['3 điểm giữa','Tầm trung','Úp rổ','Lên rổ gần','3 điểm góc','3 điểm xa'];
 const infoOf=p=>p.team+(p.no!==''?' · '+'Áo '+p.no:'')+' '+p.cm+' cm';
 let drawing=0,previewCleanup=null;
 function stopPreview(){
@@ -377,7 +379,7 @@ function pulse(duration){
 
 Renderer.tune(prefs.detail);
 function settingsRow(){
- return '<div id="feedback"><button id="allSound"></button><button id="bgm"></button><button id="tunes">Nhạc / Âm lượng</button>'+
+ return '<div id="feedback"><button id="allSound"></button><button id="bgm"></button><button id="tunes" title="Chọn nhạc và chỉnh âm lượng">Nhạc / Âm lượng</button>'+
   (canBuzz?'<button id="buzz"></button>':'')+
   '<button id="padSize"></button><button id="joystickSpeed"></button><button id="quality"></button><button id="helpTip"></button><button id="keyMode"></button></div>'
 }
@@ -397,7 +399,10 @@ function feedbackMenu(){
    $('#keyMode').textContent='Phím '+keyModes[prefs.keyMode];
    $('#keyMode').title='Đổi cách hiển thị phím máy tính';
    $('#keyMode').setAttribute('aria-pressed',String(game.classList.contains('keyboard')));
-   $('#joystickSpeed').textContent='Cần di chuyển '+(prefs.sensitivity===1?'Chuẩn':prefs.sensitivity>1?'Nhạy':'Mượt');
+   const sensitivity=prefs.sensitivity===1?'Chuẩn':prefs.sensitivity>1?'Nhạy':'Mượt';
+   $('#joystickSpeed').textContent='Cần: '+sensitivity;
+   $('#joystickSpeed').title='Cần di chuyển: '+sensitivity;
+   $('#joystickSpeed').setAttribute('aria-label','Độ nhạy cần di chuyển: '+sensitivity);
    $('#quality').textContent='Đồ họa '+({auto:'Tự động',economy:'Mượt',high:'Cao'})[prefs.detail];
   if($('#padSize')){
    const v=padSizes[prefs.pad];
@@ -435,7 +440,7 @@ function updateOfflineLabel(){
  label.textContent=offlineNote;label.disabled=!offlineAction;label.onclick=offlineAction
 }
 function settingsMenu(){
- popup('Cài đặt',settingsRow()+'<p>Ba chế độ trên cần di chuyển: Đi bộ, Tự động, Bứt tốc. Ở chế độ tự động, đẩy nhẹ để đi bộ, đẩy hết để bứt tốc. Chất lượng đồ họa tự động không đổi tốc độ xử lý trận.<br>'+$('#releaseVersion').textContent+' · <button id="offlineNote"></button></p><button class="primary" id="doneSettings">Xong</button>');
+ popup('Cài đặt',settingsRow()+'<p>Cần di chuyển: Đi bộ, Tự động, Bứt tốc. Ở chế độ Tự động, đẩy nhẹ để đi bộ, đẩy hết để bứt tốc. Đồ họa không ảnh hưởng tốc độ trận đấu.<br>'+$('#releaseVersion').textContent+' · <button id="offlineNote"></button></p><button class="primary" id="doneSettings">Xong</button>');
  feedbackMenu();updateOfflineLabel();wire('#doneSettings',hide)
 }
 wire('#settings',settingsMenu);

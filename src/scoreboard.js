@@ -78,7 +78,8 @@ const HUD=(()=>{
  }
  function practiceLabel(){
   const n=gymOptions.lesson;
-  text($('#nextSpot'),(n?lessons[n][0]:spots[gymOptions.spot])+' ›');
+  text($('#nextSpot'),(n?lessons[n][0]:shortSpots[gymOptions.spot])+' ›');
+   $('#nextSpot').title=n?lessons[n][0]:spots[gymOptions.spot];
   text($('#partner'),n?'Tập tự do':['Không đối tác','Tập công','Tập thủ'][gymOptions.partner]+' ›');
   flag(practice,'spar',gymOptions.partner||n);
   flag(game,'lesson',n)
